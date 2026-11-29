@@ -102,6 +102,8 @@ header.top{display:flex;align-items:center;gap:14px;margin-bottom:22px}
 .qnum{font-family:'Space Grotesk';font-weight:700;font-size:84px;line-height:.9;
   background:linear-gradient(135deg,#fff,var(--electric-2) 60%,var(--electric));-webkit-background-clip:text;background-clip:text;color:transparent}
 .qnum small{display:block;white-space:nowrap;font-size:13px;letter-spacing:1.4px;text-transform:uppercase;color:var(--orange);-webkit-text-fill-color:var(--orange);margin-bottom:8px;font-family:Inter;font-weight:700}
+/* brother's name on Bigs & Littles cards */
+.qprompt{font-family:'Space Grotesk';font-size:22px;font-weight:700;color:var(--text);margin-top:10px}
 .qhint{color:var(--muted);font-size:13px;text-align:right}
 .fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .field{display:flex;flex-direction:column;gap:6px}
@@ -267,23 +269,26 @@ textarea.blank{display:block;width:100%;resize:none;overflow:hidden;margin:2px 0
 <div id="modal"></div>
 
 <script>
-const SETS = [{"label": "First 10", "entries": [{"lines": [{"t": "name", "a": "Owen Alexander Seibold"}, {"t": "major", "a": "5th year Industrial and Systems Engineering, Concentration in Analytics and Data Science, Minor in Mathematics, 3 internships"}, {"t": "home", "a": "Hopewell Valley/Princeton, NJ"}, {"t": "title", "a": "Fall 2022 Honor Pledge"}, {"t": "ga", "a": "2293"}]}, {"lines": [{"t": "name", "a": "Calvin Peter DiPrete"}, {"t": "major", "a": "5th year Computer Science"}, {"t": "home", "a": "Evans, GA"}, {"t": "ga", "a": "2299"}]}, {"lines": [{"t": "name", "a": "Michael Louis Mangione"}, {"t": "major", "a": "4.5th year Mechanical Engineering, Minor in Biomedical Engineering"}, {"t": "home", "a": "Valhalla / Mt. Pleasant, NY"}, {"t": "ga", "a": "2300"}]}, {"lines": [{"t": "name", "a": "Robert Hayes Price"}, {"t": "major", "a": "5th year Construction Science and Management T&M Minor"}, {"t": "home", "a": "Atlanta, GA"}, {"t": "ga", "a": "2306"}]}, {"lines": [{"t": "name", "a": "Sandon Patrick Brown"}, {"t": "major", "a": "5th year Graduating Super Senior Mechanical Engineering Denning T&M Minor in Business and Engineering, FYSA"}, {"t": "home", "a": "Greenville, SC"}, {"t": "ga", "a": "2308"}]}, {"lines": [{"t": "name", "a": "Ser Pedro Ititaro Rodelli Kawamura"}, {"t": "major", "a": "5th year Industrial Engineering, Minor in CS and Math, FYSA"}, {"t": "home", "a": "Orlando, FL / São Paulo, Brasil"}, {"t": "ga", "a": "2310"}]}, {"lines": [{"t": "name", "a": "Bailey Gilbert"}, {"t": "major", "a": "5th year Industrial Design"}, {"t": "home", "a": "ATLannuh, Gawjia"}, {"t": "ga", "a": "2311"}]}, {"lines": [{"t": "name", "a": "Greyson Scott McReynolds"}, {"t": "major", "a": "2nd Semester Master’s in Computer Science"}, {"t": "home", "a": "Cumming, GA"}, {"t": "title", "a": "Fall 2023 Honor Pledge"}, {"t": "ga", "a": "2314"}], "atl": "Jersey G"}, {"lines": [{"t": "name", "a": "Tyler Stephens"}, {"t": "major", "a": "4th year Industrial and Systems Engineering"}, {"t": "home", "a": "Wyckoff, NJ"}, {"t": "ga", "a": "2316"}]}, {"lines": [{"t": "name", "a": "Eli Johnson"}, {"t": "major", "a": "4th year EE"}, {"t": "home", "a": "Libertyville, IL"}, {"t": "ga", "a": "2317"}]}]}, {"label": "Second 10", "entries": [{"lines": [{"t": "name", "a": "Lucas Guarenti Zangari"}, {"t": "major", "a": "5th year HCI BS/MS BS CS Info-Internetworks & Intelligence", "s": ["HCI BS/MS"]}, {"t": "home", "a": "St. Louis, MO / Braselton, GA"}, {"t": "ga", "a": "2318"}], "atl": "LZ"}, {"lines": [{"t": "name", "a": "Ben Cl"}]}, {"lines": [{"t": "name", "a": "Jake Harrison Caravano"}, {"t": "major", "a": "4th year Mechanical Engineering, Concentration in Design"}, {"t": "home", "a": "Stony Point, NY"}, {"t": "title", "a": "Fall 2023 Super Pledge"}, {"t": "ga", "a": "2320"}]}, {"lines": [{"t": "name", "a": "Ryan Menghi"}, {"t": "major", "a": "4th year Industrial Engineering"}, {"t": "home", "a": "Long Island, NY"}, {"t": "ga", "a": "2322"}]}, {"lines": [{"t": "name", "a": "Charles Betts Holloway IV"}, {"t": "major", "a": "4th year Industrial Engineering, Minor in History"}, {"t": "home", "a": "Marietta, GA"}, {"t": "ga", "a": "2323"}]}, {"lines": [{"t": "name", "a": "Ser Mickey Liu"}, {"t": "major", "a": "5th year Business Finance"}, {"t": "home", "a": "Greenville, SC"}, {"t": "ga", "a": "2326"}]}, {"lines": [{"t": "name", "a": "Brandon Brigner"}, {"t": "major", "a": "4th year MS Chemistry"}, {"t": "home", "a": "DMV"}, {"t": "ga", "a": "2327"}]}, {"lines": [{"t": "name", "a": "Ser Chase Andrew Renick"}, {"t": "major", "a": "5th year BS in Mathematics, Concentration in Probability and Statistics, MS in Quantitative and Computational Finance"}, {"t": "home", "a": "Murray, KY (population 18,964)"}, {"t": "title", "a": "Fall 2023 Omega Man"}, {"t": "ga", "a": "2328"}]}, {"lines": [{"t": "name", "a": "Cameron David Jackson"}, {"t": "major", "a": "4th year Robotics"}, {"t": "home", "a": "Southborough, MA"}, {"t": "title", "a": "Spring 2024 Honor Pledge"}, {"t": "ga", "a": "2329"}]}, {"lines": [{"t": "name", "a": "Henry John Poulin"}, {"t": "major", "a": "4th year Computer Engineering"}, {"t": "home", "a": "Bangor, ME"}, {"t": "title", "a": "Spring 2024 Best Pledge"}, {"t": "ga", "a": "2330"}]}]}, {"label": "Third 10", "entries": [{"lines": [{"t": "name", "a": "Pablo Alvarez Barboza"}, {"t": "major", "a": "5th year Computer Science, Minor in Psychology"}, {"t": "home", "a": "Liberia, Guanacaste, Costa Rica"}, {"t": "ga", "a": "2331"}]}, {"lines": [{"t": "name", "a": "Randy Cho"}, {"t": "major", "a": "4th year Computer Science"}, {"t": "home", "a": "G-Block, SC"}, {"t": "ga", "a": "2332"}]}, {"lines": [{"t": "name", "a": "Zachary Harris Keschner"}, {"t": "major", "a": "4th year Mathematics and Computer Science"}, {"t": "home", "a": "Syosset, NY"}, {"t": "ga", "a": "2333"}]}, {"lines": [{"t": "name", "a": "Aidan Jeffrey Riker"}, {"t": "major", "a": "5th year Computer Science"}, {"t": "home", "a": "Hamburg, NY"}, {"t": "ga", "a": "2334"}]}, {"lines": [{"t": "name", "a": "Andrew Belli"}]}, {"lines": [{"t": "name", "a": "Troy Emery Wilson"}, {"t": "major", "a": "5th year Chemical and Biomolecular Engineering"}, {"t": "home", "a": "Grayson, GA"}, {"t": "ga", "a": "2336"}], "atl": "Troy Boy"}, {"lines": [{"t": "name", "a": "Ilkin Mammadli Parviz Oglu"}, {"t": "major", "a": "5th Year BS/MS in Computer Science, Threads in Media and Intelligence"}, {"t": "home", "a": "White City, Azerbaijan"}, {"t": "title", "a": "Azeri Pledge #3"}, {"t": "ga", "a": "2337"}]}, {"lines": [{"t": "name", "a": "Bradley Alan Marshburn"}, {"t": "major", "a": "3rd year Mechanical Engineering"}, {"t": "home", "a": "Bainbridge, GA"}, {"t": "title", "a": "Fall 2024 Honor Pledge"}, {"t": "ga", "a": "2338"}]}, {"lines": [{"t": "name", "a": "Wyatt Tan"}, {"t": "major", "a": "3rd year Industrial Engineering, Concentration in Operations Research"}, {"t": "home", "a": "Brooklyn, NY"}, {"t": "title", "a": "Fall 2024 Best Pledge"}, {"t": "ga", "a": "2339"}]}, {"lines": [{"t": "name", "a": "Nikhil Nishad Chikhliker"}, {"t": "major", "a": "3rd year Economics and Mathematics"}, {"t": "home", "a": "Peachtree City, GA"}, {"t": "ga", "a": "2340"}]}]}, {"label": "Fourth 10", "entries": [{"lines": [{"t": "name", "a": "Kieran Kelly"}, {"t": "major", "a": "3rd year Public Policy Major, Minor in Economics"}, {"t": "home", "a": "Carrollton, GA"}, {"t": "ga", "a": "2341"}], "atl": "KBK"}, {"lines": [{"t": "name", "a": "Matthew Stephen Suchocki Shayne"}, {"t": "major", "a": "3rd year Mechanical Engineering"}, {"t": "home", "a": "Hampden, ME"}, {"t": "ga", "a": "2342"}, {"t": "title", "a": "Fall 2024 Anal Pledge"}], "atl": "Matt Shayne"}, {"lines": [{"t": "name", "a": "Maximus Hunt Stetter"}, {"t": "major", "a": "3rd year Aerospace Engineering, 1 Co-Op"}, {"t": "home", "a": "Dunwoody, GA"}, {"t": "ga", "a": "2343"}]}, {"lines": [{"t": "name", "a": "Lucas from Miami"}, {"t": "major", "a": "3rd year Coloring & Eating Play-Doh"}, {"t": "ga", "a": "2344"}]}, {"lines": [{"t": "name", "a": "Dominic Slovisky"}, {"t": "major", "a": "3rd year Environmental Engineering"}, {"t": "home", "a": "Suburbs of Woodstock, GA"}, {"t": "ga", "a": "2345"}]}, {"lines": [{"t": "name", "a": "Samuel Luke Bueno"}, {"t": "major", "a": "3rd year Biomedical Engineering, Pre-Med"}, {"t": "home", "a": "Savannah, GA"}, {"t": "title", "a": "Fall 2024 Super Pledge"}, {"t": "ga", "a": "2346"}]}, {"lines": [{"t": "name", "a": "Jayson Lior Faupel"}, {"t": "major", "a": "3rd year BSMT ECE Concentration"}, {"t": "home", "a": "Roswell, GA"}, {"t": "ga", "a": "2347"}]}, {"lines": [{"t": "name", "a": "John Ryan Halligan"}, {"t": "major", "a": "3rd year Business ITM, Denning T&M CS minor"}, {"t": "home", "a": "Dunwoody, GA"}, {"t": "ga", "a": "2348"}]}, {"lines": [{"t": "name", "a": "Connor Barath"}, {"t": "major", "a": "3rd year Mechanical Engineering"}, {"t": "home", "a": "Merrick, NY"}, {"t": "ga", "a": "2349"}]}, {"lines": [{"t": "name", "a": "Nathan Edward DeLuryea"}, {"t": "major", "a": "3rd year Stellar at Scheller, Denning T&M"}, {"t": "home", "a": "Marietta, GA"}, {"t": "ga", "a": "2350"}]}]}, {"label": "Fifth 10", "entries": [{"lines": [{"t": "name", "a": "Gael Albarran"}, {"t": "major", "a": "3rd year Computer Science"}, {"t": "home", "a": "Hartwell, GA"}, {"t": "ga", "a": "2351"}]}, {"lines": [{"t": "name", "a": "Cole Williams"}, {"t": "major", "a": "3rd year Industrial Engineering"}, {"t": "home", "a": "Alpharetta, GA"}, {"t": "ga", "a": "2352"}]}, {"lines": [{"t": "name", "a": "Noah Gonzalo Ocampo"}, {"t": "major", "a": "3rd year PPE: hardhats, safety vests, and gloves required at all times while on site"}, {"t": "home", "a": "500 miles"}, {"t": "ga", "a": "2353"}]}, {"lines": [{"t": "name", "a": "Jai Ronen Arieh"}, {"t": "major", "a": "3rd year Houses and Businesses"}, {"t": "home", "a": "Atlanta, GA"}, {"t": "ga", "a": "2354"}]}, {"lines": [{"t": "name", "a": "Oliver Thor Sugino Begali"}, {"t": "major", "a": "3rd year Computer Engineering"}, {"t": "home", "a": "São Paulo, Brazil / Santiago, Chile / Milton, GA"}, {"t": "ga", "a": "2355"}]}, {"lines": [{"t": "name", "a": "Tyler James Robert Sleep"}, {"t": "major", "a": "3rd year Industrial Engineering, Minor in Archeology"}, {"t": "home", "a": "Dunwoody, GA"}, {"t": "ga", "a": "2356"}], "atl": "SLEEEEP"}, {"lines": [{"t": "name", "a": "Elijah Andrey Paltarak"}, {"t": "major", "a": "3rd Year Business Administration, Finance Concentration"}, {"t": "home", "a": "Sandy Springs, GA"}, {"t": "ga", "a": "2358"}]}, {"lines": [{"t": "name", "a": "Admiral Robert Anson Anopolsky"}, {"t": "major", "a": "4th year Aerospace Engineering Transfer, 2 Internships"}, {"t": "home", "a": "Bethesda, MD"}, {"t": "ga", "a": "2359"}]}, {"lines": [{"t": "name", "a": "Youso Lee"}, {"t": "major", "a": "4th year CompE"}, {"t": "home", "a": "Long Island, NY"}, {"t": "ga", "a": "2360"}]}, {"lines": [{"t": "name", "a": "Evan Sigman"}, {"t": "major", "a": "3rd year Electrical Engineering"}, {"t": "home", "a": "BAINBRIDGE"}, {"t": "ga", "a": "2361"}]}]}, {"label": "Sixth 10", "entries": [{"lines": [{"t": "name", "a": "Nathan Taylor Davis II"}, {"t": "major", "a": "3rd year Biomedical Engineering, Pre-Med"}, {"t": "home", "a": "Houston, TX"}, {"t": "ga", "a": "2362"}]}, {"lines": [{"t": "name", "a": "Kevin Michael Dunne"}, {"t": "major", "a": "3rd year Aerospace Engineering"}, {"t": "home", "a": "Peachtree City, GA"}, {"t": "title", "a": "Fall 2024 Shit Pledge"}, {"t": "ga", "a": "2364"}]}, {"lines": [{"t": "name", "a": "Remington Robert Bianchi"}, {"t": "major", "a": "3rd year Chemical & Biomolecular Engineering, Minor in Economics"}, {"t": "home", "a": "Frederick, MD"}, {"t": "title", "a": "Fall 2024 Omega Man"}, {"t": "ga", "a": "2365"}]}, {"lines": [{"t": "name", "a": "Drew Johnson"}, {"t": "major", "a": "3rd year BME"}, {"t": "home", "a": "Carrollton, GA"}, {"t": "title", "a": "Spring 2025 Honor Pledge"}, {"t": "ga", "a": "2366"}], "atl": "Deej"}, {"lines": [{"t": "name", "a": "Cambron William Berry"}, {"t": "major", "a": "3rd year Wlectrical Engineering"}, {"t": "home", "a": "Newnan, GA"}, {"t": "ga", "a": "2367"}]}, {"lines": [{"t": "name", "a": "Andrew Powers Best"}, {"t": "major", "a": "3rd year Finance Pipeline"}, {"t": "home", "a": "Blue Ridge Mountains"}, {"t": "ga", "a": "2368"}]}, {"lines": [{"t": "name", "a": "Emmett Somers"}, {"t": "major", "a": "3rd year Mechanical Engineering"}, {"t": "home", "a": "North Canton, OHIO"}, {"t": "ga", "a": "2369"}]}, {"lines": [{"t": "name", "a": "Alec Covarrubias"}, {"t": "major", "a": "3rd year Aerospace Engineering"}, {"t": "home", "a": "Concord, NC"}, {"t": "ga", "a": "2370"}]}, {"lines": [{"t": "name", "a": "Chris Fornasiero"}, {"t": "major", "a": "3rd year BMED"}, {"t": "home", "a": "Atlanta, GA"}, {"t": "ga", "a": "2371"}]}, {"lines": [{"t": "name", "a": "Arnav Mishra"}, {"t": "major", "a": "3rd year Computer Engineering, Minor in Applications of Artificial Intelligence and Machine Learning"}, {"t": "home", "a": "Chandler, AZ (pecos and mcqueen)"}, {"t": "title", "a": "Spring 2025 Shit Pledge"}, {"t": "ga", "a": "2373"}]}]}, {"label": "Seventh 10", "entries": [{"lines": [{"t": "name", "a": "Noah Musibay"}, {"t": "major", "a": "2nd year Mechanical Engineering"}, {"t": "home", "a": "Miami, FL"}, {"t": "title", "a": "Fall 2025 Best Pledge"}, {"t": "ga", "a": "2374"}]}, {"lines": [{"t": "name", "a": "Preston Emmett Barnett"}, {"t": "major", "a": "2nd year Aerospace Engineering"}, {"t": "home", "a": "Bainbridge, GA"}, {"t": "ga", "a": "2375"}]}, {"lines": [{"t": "name", "a": "Luke Slatt"}, {"t": "major", "a": "2nd year Finance"}, {"t": "home", "a": "Orlando, FL"}, {"t": "ga", "a": "2376"}], "atl": "Slatt"}, {"lines": [{"t": "name", "a": "Brennen Michael Finch"}, {"t": "major", "a": "2nd year ME ESYS"}, {"t": "home", "a": "Powder Springs, GA"}, {"t": "ga", "a": "2377"}]}, {"lines": [{"t": "name", "a": "JP Bierman"}, {"t": "major", "a": "2nd year History and Spanish"}, {"t": "home", "a": "Peachtree City, GA"}, {"t": "ga", "a": "2378"}, {"t": "title", "a": "Fall 2025 Anal Pledge"}]}, {"lines": [{"t": "name", "a": "Pierce Henry"}, {"t": "major", "a": "2nd year Civil Engineering"}, {"t": "home", "a": "Austin, TX"}, {"t": "ga", "a": "2379"}], "atl": "Pierce"}, {"lines": [{"t": "name", "a": "Boon"}, {"t": "major", "a": "2nd year Mechanical Engineering"}, {"t": "home", "a": "Stillwater, MN"}, {"t": "ga", "a": "2380"}]}, {"lines": [{"t": "name", "a": "Mason-Edward Johnson"}, {"t": "major", "a": "2nd year Biomedical Engineering"}, {"t": "home", "a": "Albany, GA"}, {"t": "ga", "a": "2381"}]}, {"lines": [{"t": "name", "a": "Mac O’Leary"}, {"t": "major", "a": "2nd year Aerospace Engineering"}, {"t": "home", "a": "Albany, NY"}, {"t": "ga", "a": "2382"}]}, {"lines": [{"t": "name", "a": "Sean"}, {"t": "major", "a": "2nd year Nukes"}, {"t": "home", "a": "Chiraq, IL"}, {"t": "ga", "a": "2383"}], "atl": "Half-Blood Chink"}]}, {"label": "Eighth 10", "entries": [{"lines": [{"t": "name", "a": "Ben Gotlieb"}, {"t": "major", "a": "2nd year Math"}, {"t": "home", "a": "Portsmouth, NH"}, {"t": "ga", "a": "2384"}]}, {"lines": [{"t": "name", "a": "Kaden Korn"}, {"t": "major", "a": "2nd year Mechanical Engineering"}, {"t": "home", "a": "Peachtree City, GA"}, {"t": "ga", "a": "2385"}]}, {"lines": [{"t": "name", "a": "Jodom"}, {"t": "major", "a": "2nd year PubP"}, {"t": "home", "a": "Peachtree City, GA"}, {"t": "ga", "a": "2386"}]}, {"lines": [{"t": "name", "a": "Simon Hogan"}, {"t": "major", "a": "2nd year Civil Engineering"}, {"t": "home", "a": "Athens, GA"}, {"t": "ga", "a": "2387"}]}, {"lines": [{"t": "name", "a": "Tate Douglas O'Leary"}, {"t": "major", "a": "2nd year Mechanical Engineering"}, {"t": "home", "a": "Atlanta, GA"}, {"t": "ga", "a": "2388"}]}, {"lines": [{"t": "name", "a": "Pranit Mishra"}, {"t": "major", "a": "2nd year Industrial Engineering"}, {"t": "home", "a": "Cumming, GA"}, {"t": "ga", "a": "2389"}]}, {"lines": [{"t": "name", "a": "Cohen Sisler"}, {"t": "major", "a": "2nd year ME"}, {"t": "home", "a": "Newnan, GA"}, {"t": "ga", "a": "2390"}]}, {"lines": [{"t": "name", "a": "Andrew Ender Deniz"}, {"t": "major", "a": "2nd year Electrical Engineering"}, {"t": "home", "a": "Cape Elizabeth, ME"}, {"t": "ga", "a": "2391"}]}, {"lines": [{"t": "name", "a": "John Tiller Williams"}, {"t": "major", "a": "2nd year Aerospace Engineering, Minor in Naval Science"}, {"t": "home", "a": "Fuckhead, GA"}, {"t": "ga", "a": "2392"}]}, {"lines": [{"t": "name", "a": "Rishi Patel"}, {"t": "major", "a": "2nd year Math and Physics"}, {"t": "home", "a": "Philly, PA"}, {"t": "ga", "a": "2393"}]}]}, {"label": "Ninth 10", "entries": [{"lines": [{"t": "name", "a": "Miquel Alomar"}, {"t": "major", "a": "2nd year Biomedical Engineering"}, {"t": "home", "a": "Charleston, SC"}, {"t": "ga", "a": "2394"}]}, {"lines": [{"t": "name", "a": "Adam"}], "note": "WHEN CALLED UP, SAY MASON’S ABOVE THE LINE"}, {"lines": [{"t": "name", "a": "Finn Moynahan"}, {"t": "major", "a": "3 years of D"}, {"t": "home", "a": "Fairfield, CT"}, {"t": "title", "a": "Fall 2025 Omega Man"}, {"t": "ga", "a": "2396"}]}, {"lines": [{"t": "name", "a": "Stephen Neil Leach"}, {"t": "major", "a": "2nd year Biochemistry, Pre-Med"}, {"t": "home", "a": "Macon, GA"}, {"t": "title", "a": "Fall 2025 Honor Pledge"}, {"t": "ga", "a": "2397"}]}, {"lines": [{"t": "name", "a": "Aiden Christopher McDonald"}, {"t": "major", "a": "3rd year Video Games"}, {"t": "home", "a": "Murderetta, GA"}, {"t": "title", "a": "Fall 2025 Super Pledge"}, {"t": "ga", "a": "2398"}]}, {"lines": [{"t": "name", "a": "Joseph Warren Skidmore"}, {"t": "major", "a": "2nd year Chemical and Biomolecular Engineering"}, {"t": "home", "a": "Virginia Beach, VA"}, {"t": "ga", "a": "2399"}]}, {"lines": [{"t": "name", "a": "Luke Abhishai Puttnam"}, {"t": "major", "a": "2nd year Industrial Engineering"}, {"t": "home", "a": "Johns Creek, GA"}, {"t": "ga", "a": "2400"}]}, {"lines": [{"t": "name", "a": "Jonathan Cheng"}, {"t": "major", "a": "2nd year CS"}, {"t": "home", "a": "O Block, IL"}, {"t": "ga", "a": "2401"}]}, {"lines": [{"t": "name", "a": "Michael"}]}, {"lines": [{"t": "name", "a": "Caden Bryans"}, {"t": "major", "a": "2nd year Biology, Pre-Med"}, {"t": "home", "a": "Columbus, GA"}, {"t": "ga", "a": "2403"}]}, {"lines": [{"t": "name", "a": "Branden Beladi"}, {"t": "major", "a": "3rd year Computer Engineering"}, {"t": "home", "a": "Dallas, TX"}, {"t": "ga", "a": "2404"}]}]}, {"label": "Fallen Brothers", "entries": [{"lines": [{"t": "name", "a": "Robert Henry English"}, {"t": "ga", "a": "77"}]}, {"lines": [{"t": "name", "a": "John Dawkins Mathis"}, {"t": "ga", "a": "110"}]}, {"lines": [{"t": "name", "a": "Louis Caple English"}, {"t": "ga", "a": "132"}]}, {"lines": [{"t": "name", "a": "William Frederick Snoots"}, {"t": "ga", "a": "222"}]}, {"lines": [{"t": "name", "a": "Curtice Hayden Rankin"}, {"t": "ga", "a": "479"}]}, {"lines": [{"t": "name", "a": "William Alfred Ford"}, {"t": "ga", "a": "534"}]}, {"lines": [{"t": "name", "a": "David Pierce Hamilton"}, {"t": "ga", "a": "538"}]}, {"lines": [{"t": "name", "a": "John Hicks Dumas"}, {"t": "ga", "a": "551"}]}, {"lines": [{"t": "name", "a": "Forest Melvin Musgrave"}, {"t": "ga", "a": "555"}]}, {"lines": [{"t": "name", "a": "Robert Berkey Ingman Jr."}, {"t": "ga", "a": "563"}]}]}];
-SETS.forEach(st=>st.entries.forEach(e=>{ e.name = e.lines[0].a; }));
+const SETS = [{"label": "First 10", "entries": [{"lines": [{"t": "name", "a": "Owen Alexander Seibold"}, {"t": "major", "a": "5th year Industrial and Systems Engineering, Concentration in Analytics and Data Science, Minor in Mathematics, 3 internships"}, {"t": "home", "a": "Hopewell Valley/Princeton, NJ"}, {"t": "title", "a": "Fall 2022 Honor Pledge"}, {"t": "ga", "a": "2293"}]}, {"lines": [{"t": "name", "a": "Calvin Peter DiPrete"}, {"t": "major", "a": "5th year Computer Science"}, {"t": "home", "a": "Evans, GA"}, {"t": "ga", "a": "2299"}]}, {"lines": [{"t": "name", "a": "Michael Louis Mangione"}, {"t": "major", "a": "4.5th year Mechanical Engineering, Minor in Biomedical Engineering"}, {"t": "home", "a": "Valhalla / Mt. Pleasant, NY"}, {"t": "ga", "a": "2300"}]}, {"lines": [{"t": "name", "a": "Robert Hayes Price"}, {"t": "major", "a": "5th year Construction Science and Management T&M Minor"}, {"t": "home", "a": "Atlanta, GA"}, {"t": "ga", "a": "2306"}]}, {"lines": [{"t": "name", "a": "Sandon Patrick Brown"}, {"t": "major", "a": "5th year Graduating Super Senior Mechanical Engineering Denning T&M Minor in Business and Engineering, FYSA"}, {"t": "home", "a": "Greenville, SC"}, {"t": "ga", "a": "2308"}]}, {"lines": [{"t": "name", "a": "Ser Pedro Ititaro Rodelli Kawamura"}, {"t": "major", "a": "5th year Industrial Engineering, Minor in CS and Math, FYSA"}, {"t": "home", "a": "Orlando, FL / São Paulo, Brasil"}, {"t": "ga", "a": "2310"}]}, {"lines": [{"t": "name", "a": "Bailey Gilbert"}, {"t": "major", "a": "5th year Industrial Design"}, {"t": "home", "a": "ATLannuh, Gawjia"}, {"t": "ga", "a": "2311"}]}, {"lines": [{"t": "name", "a": "Greyson Scott McReynolds"}, {"t": "major", "a": "2nd Semester Master’s in Computer Science"}, {"t": "home", "a": "Cumming, GA"}, {"t": "title", "a": "Fall 2023 Honor Pledge"}, {"t": "ga", "a": "2314"}], "atl": "Jersey G"}, {"lines": [{"t": "name", "a": "Tyler Stephens"}, {"t": "major", "a": "4th year Industrial and Systems Engineering"}, {"t": "home", "a": "Wyckoff, NJ"}, {"t": "ga", "a": "2316"}]}, {"lines": [{"t": "name", "a": "Eli Johnson"}, {"t": "major", "a": "4th year EE"}, {"t": "home", "a": "Libertyville, IL"}, {"t": "ga", "a": "2317"}]}]}, {"label": "Second 10", "entries": [{"lines": [{"t": "name", "a": "Lucas Guarenti Zangari"}, {"t": "major", "a": "5th year HCI BS/MS BS CS Info-Internetworks & Intelligence", "s": ["HCI BS/MS"]}, {"t": "home", "a": "St. Louis, MO / Braselton, GA"}, {"t": "ga", "a": "2318"}], "atl": "LZ"}, {"lines": [{"t": "name", "a": "Ben Cl"}]}, {"lines": [{"t": "name", "a": "Jake Harrison Caravano"}, {"t": "major", "a": "4th year Mechanical Engineering, Concentration in Design"}, {"t": "home", "a": "Stony Point, NY"}, {"t": "title", "a": "Fall 2023 Super Pledge"}, {"t": "ga", "a": "2320"}]}, {"lines": [{"t": "name", "a": "Ryan Menghi"}, {"t": "major", "a": "4th year Industrial Engineering"}, {"t": "home", "a": "Long Island, NY"}, {"t": "ga", "a": "2322"}]}, {"lines": [{"t": "name", "a": "Charles Betts Holloway IV"}, {"t": "major", "a": "4th year Industrial Engineering, Minor in History"}, {"t": "home", "a": "Marietta, GA"}, {"t": "ga", "a": "2323"}]}, {"lines": [{"t": "name", "a": "Ser Mickey Liu"}, {"t": "major", "a": "5th year Business Finance"}, {"t": "home", "a": "Greenville, SC"}, {"t": "ga", "a": "2326"}]}, {"lines": [{"t": "name", "a": "Brandon Brigner"}, {"t": "major", "a": "4th year MS Chemistry"}, {"t": "home", "a": "DMV"}, {"t": "ga", "a": "2327"}]}, {"lines": [{"t": "name", "a": "Ser Chase Andrew Renick"}, {"t": "major", "a": "5th year BS in Mathematics, Concentration in Probability and Statistics, MS in Quantitative and Computational Finance"}, {"t": "home", "a": "Murray, KY (population 18,964)"}, {"t": "title", "a": "Fall 2023 Omega Man"}, {"t": "ga", "a": "2328"}]}, {"lines": [{"t": "name", "a": "Cameron David Jackson"}, {"t": "major", "a": "4th year Robotics"}, {"t": "home", "a": "Southborough, MA"}, {"t": "title", "a": "Spring 2024 Honor Pledge"}, {"t": "ga", "a": "2329"}]}, {"lines": [{"t": "name", "a": "Henry John Poulin"}, {"t": "major", "a": "4th year Computer Engineering"}, {"t": "home", "a": "Bangor, ME"}, {"t": "title", "a": "Spring 2024 Best Pledge"}, {"t": "ga", "a": "2330"}]}]}, {"label": "Third 10", "entries": [{"lines": [{"t": "name", "a": "Pablo Alvarez Barboza"}, {"t": "major", "a": "5th year Computer Science, Minor in Psychology"}, {"t": "home", "a": "Liberia, Guanacaste, Costa Rica"}, {"t": "ga", "a": "2331"}]}, {"lines": [{"t": "name", "a": "Randy Cho"}, {"t": "major", "a": "4th year Computer Science"}, {"t": "home", "a": "G-Block, SC"}, {"t": "ga", "a": "2332"}]}, {"lines": [{"t": "name", "a": "Zachary Harris Keschner"}, {"t": "major", "a": "4th year Mathematics and Computer Science"}, {"t": "home", "a": "Syosset, NY"}, {"t": "ga", "a": "2333"}]}, {"lines": [{"t": "name", "a": "Aidan Jeffrey Riker"}, {"t": "major", "a": "5th year Computer Science"}, {"t": "home", "a": "Hamburg, NY"}, {"t": "ga", "a": "2334"}]}, {"lines": [{"t": "name", "a": "Andrew Belli"}]}, {"lines": [{"t": "name", "a": "Troy Emery Wilson"}, {"t": "major", "a": "5th year Chemical and Biomolecular Engineering"}, {"t": "home", "a": "Grayson, GA"}, {"t": "ga", "a": "2336"}], "atl": "Troy Boy"}, {"lines": [{"t": "name", "a": "Ilkin Mammadli Parviz Oglu"}, {"t": "major", "a": "5th Year BS/MS in Computer Science, Threads in Media and Intelligence"}, {"t": "home", "a": "White City, Azerbaijan"}, {"t": "title", "a": "Azeri Pledge #3"}, {"t": "ga", "a": "2337"}]}, {"lines": [{"t": "name", "a": "Bradley Alan Marshburn"}, {"t": "major", "a": "3rd year Mechanical Engineering"}, {"t": "home", "a": "Bainbridge, GA"}, {"t": "title", "a": "Fall 2024 Honor Pledge"}, {"t": "ga", "a": "2338"}]}, {"lines": [{"t": "name", "a": "Wyatt Tan"}, {"t": "major", "a": "3rd year Industrial Engineering, Concentration in Operations Research"}, {"t": "home", "a": "Brooklyn, NY"}, {"t": "title", "a": "Fall 2024 Best Pledge"}, {"t": "ga", "a": "2339"}]}, {"lines": [{"t": "name", "a": "Nikhil Nishad Chikhliker"}, {"t": "major", "a": "3rd year Economics and Mathematics"}, {"t": "home", "a": "Peachtree City, GA"}, {"t": "ga", "a": "2340"}]}]}, {"label": "Fourth 10", "entries": [{"lines": [{"t": "name", "a": "Kieran Kelly"}, {"t": "major", "a": "3rd year Public Policy Major, Minor in Economics"}, {"t": "home", "a": "Carrollton, GA"}, {"t": "ga", "a": "2341"}], "atl": "KBK"}, {"lines": [{"t": "name", "a": "Matthew Stephen Suchocki Shayne"}, {"t": "major", "a": "3rd year Mechanical Engineering"}, {"t": "home", "a": "Hampden, ME"}, {"t": "ga", "a": "2342"}, {"t": "title", "a": "Fall 2024 Anal Pledge"}], "atl": "Matt Shayne"}, {"lines": [{"t": "name", "a": "Maximus Hunt Stetter"}, {"t": "major", "a": "3rd year Aerospace Engineering, 1 Co-Op"}, {"t": "home", "a": "Dunwoody, GA"}, {"t": "ga", "a": "2343"}]}, {"lines": [{"t": "name", "a": "Lucas from Miami"}, {"t": "major", "a": "3rd year Coloring & Eating Play-Doh"}, {"t": "ga", "a": "2344"}]}, {"lines": [{"t": "name", "a": "Dominic Slovisky"}, {"t": "major", "a": "3rd year Environmental Engineering"}, {"t": "home", "a": "Suburbs of Woodstock, GA"}, {"t": "ga", "a": "2345"}]}, {"lines": [{"t": "name", "a": "Samuel Luke Bueno"}, {"t": "major", "a": "3rd year Biomedical Engineering, Pre-Med"}, {"t": "home", "a": "Savannah, GA"}, {"t": "title", "a": "Fall 2024 Super Pledge"}, {"t": "ga", "a": "2346"}]}, {"lines": [{"t": "name", "a": "Jayson Lior Faupel"}, {"t": "major", "a": "3rd year BSMT ECE Concentration"}, {"t": "home", "a": "Roswell, GA"}, {"t": "ga", "a": "2347"}]}, {"lines": [{"t": "name", "a": "John Ryan Halligan"}, {"t": "major", "a": "3rd year Business ITM, Denning T&M CS minor"}, {"t": "home", "a": "Dunwoody, GA"}, {"t": "ga", "a": "2348"}]}, {"lines": [{"t": "name", "a": "Connor Barath"}, {"t": "major", "a": "3rd year Mechanical Engineering"}, {"t": "home", "a": "Merrick, NY"}, {"t": "ga", "a": "2349"}]}, {"lines": [{"t": "name", "a": "Nathan Edward DeLuryea"}, {"t": "major", "a": "3rd year Stellar at Scheller, Denning T&M"}, {"t": "home", "a": "Marietta, GA"}, {"t": "ga", "a": "2350"}]}]}, {"label": "Fifth 10", "entries": [{"lines": [{"t": "name", "a": "Gael Albarran"}, {"t": "major", "a": "3rd year Computer Science"}, {"t": "home", "a": "Hartwell, GA"}, {"t": "ga", "a": "2351"}]}, {"lines": [{"t": "name", "a": "Cole Williams"}, {"t": "major", "a": "3rd year Industrial Engineering"}, {"t": "home", "a": "Alpharetta, GA"}, {"t": "ga", "a": "2352"}]}, {"lines": [{"t": "name", "a": "Noah Gonzalo Ocampo"}, {"t": "major", "a": "3rd year PPE: hardhats, safety vests, and gloves required at all times while on site"}, {"t": "home", "a": "500 miles"}, {"t": "ga", "a": "2353"}]}, {"lines": [{"t": "name", "a": "Jai Ronen Arieh"}, {"t": "major", "a": "3rd year Houses and Businesses"}, {"t": "home", "a": "Atlanta, GA"}, {"t": "ga", "a": "2354"}]}, {"lines": [{"t": "name", "a": "Oliver Thor Sugino Begali"}, {"t": "major", "a": "3rd year Computer Engineering"}, {"t": "home", "a": "São Paulo, Brazil / Santiago, Chile / Milton, GA"}, {"t": "ga", "a": "2355"}]}, {"lines": [{"t": "name", "a": "Tyler James Robert Sleep"}, {"t": "major", "a": "3rd year Industrial Engineering, Minor in Archeology"}, {"t": "home", "a": "Dunwoody, GA"}, {"t": "ga", "a": "2356"}], "atl": "SLEEEEP"}, {"lines": [{"t": "name", "a": "Elijah Andrey Paltarak"}, {"t": "major", "a": "3rd Year Business Administration, Finance Concentration"}, {"t": "home", "a": "Sandy Springs, GA"}, {"t": "ga", "a": "2358"}]}, {"lines": [{"t": "name", "a": "Admiral Robert Anson Anopolsky"}, {"t": "major", "a": "4th year Aerospace Engineering Transfer, 2 Internships"}, {"t": "home", "a": "Bethesda, MD"}, {"t": "ga", "a": "2359"}]}, {"lines": [{"t": "name", "a": "Youso Lee"}, {"t": "major", "a": "4th year CompE"}, {"t": "home", "a": "Long Island, NY"}, {"t": "ga", "a": "2360"}]}, {"lines": [{"t": "name", "a": "Evan Sigman"}, {"t": "major", "a": "3rd year Electrical Engineering"}, {"t": "home", "a": "BAINBRIDGE"}, {"t": "ga", "a": "2361"}]}]}, {"label": "Sixth 10", "entries": [{"lines": [{"t": "name", "a": "Nathan Taylor Davis II"}, {"t": "major", "a": "3rd year Biomedical Engineering, Pre-Med"}, {"t": "home", "a": "Houston, TX"}, {"t": "ga", "a": "2362"}]}, {"lines": [{"t": "name", "a": "Kevin Michael Dunne"}, {"t": "major", "a": "3rd year Aerospace Engineering"}, {"t": "home", "a": "Peachtree City, GA"}, {"t": "title", "a": "Fall 2024 Shit Pledge"}, {"t": "ga", "a": "2364"}]}, {"lines": [{"t": "name", "a": "Remington Robert Bianchi"}, {"t": "major", "a": "3rd year Chemical & Biomolecular Engineering, Minor in Economics"}, {"t": "home", "a": "Frederick, MD"}, {"t": "title", "a": "Fall 2024 Omega Man"}, {"t": "ga", "a": "2365"}]}, {"lines": [{"t": "name", "a": "Drew Johnson"}, {"t": "major", "a": "3rd year BME"}, {"t": "home", "a": "Carrollton, GA"}, {"t": "title", "a": "Spring 2025 Honor Pledge"}, {"t": "ga", "a": "2366"}], "atl": "Deej"}, {"lines": [{"t": "name", "a": "Cambron William Berry"}, {"t": "major", "a": "3rd year Wlectrical Engineering"}, {"t": "home", "a": "Newnan, GA"}, {"t": "ga", "a": "2367"}]}, {"lines": [{"t": "name", "a": "Andrew Powers Best"}, {"t": "major", "a": "3rd year Finance Pipeline"}, {"t": "home", "a": "Blue Ridge Mountains"}, {"t": "ga", "a": "2368"}]}, {"lines": [{"t": "name", "a": "Emmett Somers"}, {"t": "major", "a": "3rd year Mechanical Engineering"}, {"t": "home", "a": "North Canton, OHIO"}, {"t": "ga", "a": "2369"}]}, {"lines": [{"t": "name", "a": "Alec Covarrubias"}, {"t": "major", "a": "3rd year Aerospace Engineering"}, {"t": "home", "a": "Concord, NC"}, {"t": "ga", "a": "2370"}]}, {"lines": [{"t": "name", "a": "Chris Fornasiero"}, {"t": "major", "a": "3rd year BMED"}, {"t": "home", "a": "Atlanta, GA"}, {"t": "ga", "a": "2371"}]}, {"lines": [{"t": "name", "a": "Arnav Mishra"}, {"t": "major", "a": "3rd year Computer Engineering, Minor in Applications of Artificial Intelligence and Machine Learning"}, {"t": "home", "a": "Chandler, AZ (pecos and mcqueen)"}, {"t": "title", "a": "Spring 2025 Shit Pledge"}, {"t": "ga", "a": "2373"}]}]}, {"label": "Seventh 10", "entries": [{"lines": [{"t": "name", "a": "Noah Musibay"}, {"t": "major", "a": "2nd year Mechanical Engineering"}, {"t": "home", "a": "Miami, FL"}, {"t": "title", "a": "Fall 2025 Best Pledge"}, {"t": "ga", "a": "2374"}]}, {"lines": [{"t": "name", "a": "Preston Emmett Barnett"}, {"t": "major", "a": "2nd year Aerospace Engineering"}, {"t": "home", "a": "Bainbridge, GA"}, {"t": "ga", "a": "2375"}]}, {"lines": [{"t": "name", "a": "Luke Slatt"}, {"t": "major", "a": "2nd year Finance"}, {"t": "home", "a": "Orlando, FL"}, {"t": "ga", "a": "2376"}], "atl": "Slatt"}, {"lines": [{"t": "name", "a": "Brennen Michael Finch"}, {"t": "major", "a": "2nd year ME ESYS"}, {"t": "home", "a": "Powder Springs, GA"}, {"t": "ga", "a": "2377"}]}, {"lines": [{"t": "name", "a": "JP Bierman"}, {"t": "major", "a": "2nd year History and Spanish"}, {"t": "home", "a": "Peachtree City, GA"}, {"t": "ga", "a": "2378"}, {"t": "title", "a": "Fall 2025 Anal Pledge"}]}, {"lines": [{"t": "name", "a": "Pierce Henry"}, {"t": "major", "a": "2nd year Civil Engineering"}, {"t": "home", "a": "Austin, TX"}, {"t": "ga", "a": "2379"}], "atl": "Pierce"}, {"lines": [{"t": "name", "a": "Boon"}, {"t": "major", "a": "2nd year Mechanical Engineering"}, {"t": "home", "a": "Stillwater, MN"}, {"t": "ga", "a": "2380"}]}, {"lines": [{"t": "name", "a": "Mason-Edward Johnson"}, {"t": "major", "a": "2nd year Biomedical Engineering"}, {"t": "home", "a": "Albany, GA"}, {"t": "ga", "a": "2381"}]}, {"lines": [{"t": "name", "a": "Mac O’Leary"}, {"t": "major", "a": "2nd year Aerospace Engineering"}, {"t": "home", "a": "Albany, NY"}, {"t": "ga", "a": "2382"}]}, {"lines": [{"t": "name", "a": "Sean"}, {"t": "major", "a": "2nd year Nukes"}, {"t": "home", "a": "Chiraq, IL"}, {"t": "ga", "a": "2383"}], "atl": "Half-Blood Chink"}]}, {"label": "Eighth 10", "entries": [{"lines": [{"t": "name", "a": "Ben Gotlieb"}, {"t": "major", "a": "2nd year Math"}, {"t": "home", "a": "Portsmouth, NH"}, {"t": "ga", "a": "2384"}]}, {"lines": [{"t": "name", "a": "Kaden Korn"}, {"t": "major", "a": "2nd year Mechanical Engineering"}, {"t": "home", "a": "Peachtree City, GA"}, {"t": "ga", "a": "2385"}]}, {"lines": [{"t": "name", "a": "Jodom"}, {"t": "major", "a": "2nd year PubP"}, {"t": "home", "a": "Peachtree City, GA"}, {"t": "ga", "a": "2386"}]}, {"lines": [{"t": "name", "a": "Simon Hogan"}, {"t": "major", "a": "2nd year Civil Engineering"}, {"t": "home", "a": "Athens, GA"}, {"t": "ga", "a": "2387"}]}, {"lines": [{"t": "name", "a": "Tate Douglas O'Leary"}, {"t": "major", "a": "2nd year Mechanical Engineering"}, {"t": "home", "a": "Atlanta, GA"}, {"t": "ga", "a": "2388"}]}, {"lines": [{"t": "name", "a": "Pranit Mishra"}, {"t": "major", "a": "2nd year Industrial Engineering"}, {"t": "home", "a": "Cumming, GA"}, {"t": "ga", "a": "2389"}]}, {"lines": [{"t": "name", "a": "Cohen Sisler"}, {"t": "major", "a": "2nd year ME"}, {"t": "home", "a": "Newnan, GA"}, {"t": "ga", "a": "2390"}]}, {"lines": [{"t": "name", "a": "Andrew Ender Deniz"}, {"t": "major", "a": "2nd year Electrical Engineering"}, {"t": "home", "a": "Cape Elizabeth, ME"}, {"t": "ga", "a": "2391"}]}, {"lines": [{"t": "name", "a": "John Tiller Williams"}, {"t": "major", "a": "2nd year Aerospace Engineering, Minor in Naval Science"}, {"t": "home", "a": "Fuckhead, GA"}, {"t": "ga", "a": "2392"}]}, {"lines": [{"t": "name", "a": "Rishi Patel"}, {"t": "major", "a": "2nd year Math and Physics"}, {"t": "home", "a": "Philly, PA"}, {"t": "ga", "a": "2393"}]}]}, {"label": "Ninth 10", "entries": [{"lines": [{"t": "name", "a": "Miquel Alomar"}, {"t": "major", "a": "2nd year Biomedical Engineering"}, {"t": "home", "a": "Charleston, SC"}, {"t": "ga", "a": "2394"}]}, {"lines": [{"t": "name", "a": "Adam"}], "note": "WHEN CALLED UP, SAY MASON’S ABOVE THE LINE"}, {"lines": [{"t": "name", "a": "Finn Moynahan"}, {"t": "major", "a": "3 years of D"}, {"t": "home", "a": "Fairfield, CT"}, {"t": "title", "a": "Fall 2025 Omega Man"}, {"t": "ga", "a": "2396"}]}, {"lines": [{"t": "name", "a": "Stephen Neil Leach"}, {"t": "major", "a": "2nd year Biochemistry, Pre-Med"}, {"t": "home", "a": "Macon, GA"}, {"t": "title", "a": "Fall 2025 Honor Pledge"}, {"t": "ga", "a": "2397"}]}, {"lines": [{"t": "name", "a": "Aiden Christopher McDonald"}, {"t": "major", "a": "3rd year Video Games"}, {"t": "home", "a": "Murderetta, GA"}, {"t": "title", "a": "Fall 2025 Super Pledge"}, {"t": "ga", "a": "2398"}]}, {"lines": [{"t": "name", "a": "Joseph Warren Skidmore"}, {"t": "major", "a": "2nd year Chemical and Biomolecular Engineering"}, {"t": "home", "a": "Virginia Beach, VA"}, {"t": "ga", "a": "2399"}]}, {"lines": [{"t": "name", "a": "Luke Abhishai Puttnam"}, {"t": "major", "a": "2nd year Industrial Engineering"}, {"t": "home", "a": "Johns Creek, GA"}, {"t": "ga", "a": "2400"}]}, {"lines": [{"t": "name", "a": "Jonathan Cheng"}, {"t": "major", "a": "2nd year CS"}, {"t": "home", "a": "O Block, IL"}, {"t": "ga", "a": "2401"}]}, {"lines": [{"t": "name", "a": "Michael"}]}, {"lines": [{"t": "name", "a": "Caden Bryans"}, {"t": "major", "a": "2nd year Biology, Pre-Med"}, {"t": "home", "a": "Columbus, GA"}, {"t": "ga", "a": "2403"}]}, {"lines": [{"t": "name", "a": "Branden Beladi"}, {"t": "major", "a": "3rd year Computer Engineering"}, {"t": "home", "a": "Dallas, TX"}, {"t": "ga", "a": "2404"}]}]}, {"label": "Fallen Brothers", "entries": [{"lines": [{"t": "name", "a": "Robert Henry English"}, {"t": "ga", "a": "77"}]}, {"lines": [{"t": "name", "a": "John Dawkins Mathis"}, {"t": "ga", "a": "110"}]}, {"lines": [{"t": "name", "a": "Louis Caple English"}, {"t": "ga", "a": "132"}]}, {"lines": [{"t": "name", "a": "William Frederick Snoots"}, {"t": "ga", "a": "222"}]}, {"lines": [{"t": "name", "a": "Curtice Hayden Rankin"}, {"t": "ga", "a": "479"}]}, {"lines": [{"t": "name", "a": "William Alfred Ford"}, {"t": "ga", "a": "534"}]}, {"lines": [{"t": "name", "a": "David Pierce Hamilton"}, {"t": "ga", "a": "538"}]}, {"lines": [{"t": "name", "a": "John Hicks Dumas"}, {"t": "ga", "a": "551"}]}, {"lines": [{"t": "name", "a": "Forest Melvin Musgrave"}, {"t": "ga", "a": "555"}]}, {"lines": [{"t": "name", "a": "Robert Berkey Ingman Jr."}, {"t": "ga", "a": "563"}]}]}, {"label": "First 10", "group": "bigs", "entries": [{"prompt": "Owen Alexander Seibold", "lines": [{"t": "big", "a": "Reuben Covey"}]}, {"prompt": "Calvin Peter DiPrete", "lines": [{"t": "big", "a": "Christian Lindler"}, {"t": "little", "a": "Nikhil Chikhliker"}]}, {"prompt": "Michael Louis Mangione", "lines": [{"t": "big", "a": "Chance O’Donnell"}, {"t": "little", "a": "Cameron Jackson"}, {"t": "little", "a": "Stephen Leach"}]}, {"prompt": "Robert Hayes Price", "lines": [{"t": "big", "a": "Chance O’Donnell"}, {"t": "little", "a": "Henry Poulin"}]}, {"prompt": "Sandon Patrick Brown", "lines": [{"t": "big", "a": "Brendan Sullivan"}, {"t": "little", "a": "Max Stetter"}]}, {"prompt": "Ser Pedro Ititaro Rodelli Kawamura", "lines": [{"t": "big", "a": "Ollie Davidson"}]}, {"prompt": "Bailey Gilbert", "lines": [{"t": "big", "a": "Nick Muir"}, {"t": "little", "a": "Taylor Davis"}]}, {"prompt": "Greyson Scott McReynolds", "lines": [{"t": "big", "a": "JJ Hines"}, {"t": "little", "a": "Gael Albarran"}, {"t": "little", "a": "Robert Anopolsky"}, {"t": "little", "a": "Cambron Berry"}]}, {"prompt": "Tyler Stephens", "lines": [{"t": "big", "a": "Zach Harrison"}]}, {"prompt": "Eli Johnson", "lines": [{"t": "big", "a": "Nick Muir"}, {"t": "little", "a": "Samuel Bueno"}, {"t": "little", "a": "Arnav Mishra"}, {"t": "little", "a": "Aiden McDonald"}]}]}, {"label": "Second 10", "group": "bigs", "entries": [{"prompt": "Lucas Guarenti Zangari", "lines": [{"t": "big", "a": "Jake Sherwood"}, {"t": "little", "a": "Andrew Best"}, {"t": "little", "a": "Andrew Deniz"}]}, {"prompt": "Ben Cl", "lines": [{"t": "big", "a": "Sebastian Ortiz"}]}, {"prompt": "Jake Harrison Caravano", "lines": [{"t": "big", "a": "Bobby Blum"}, {"t": "little", "a": "Alec Covarrubias"}]}, {"prompt": "Ryan Menghi", "lines": [{"t": "big", "a": "Matthew Seifert"}]}, {"prompt": "Charles Betts Holloway IV", "lines": [{"t": "big", "a": "Chance O’Donnell"}]}, {"prompt": "Ser Mickey Liu", "lines": [{"t": "big", "a": "David Morris"}]}, {"prompt": "Brandon Brigner", "lines": [{"t": "big", "a": "Sam Beagle"}, {"t": "little", "a": "Youso Lee"}]}, {"prompt": "Ser Chase Andrew Renick", "lines": [{"t": "big", "a": "Ethan Asbell"}, {"t": "little", "a": "Adam Gromatzky"}]}, {"prompt": "Cameron David Jackson", "lines": [{"t": "big", "a": "Mike Mangione"}, {"t": "little", "a": "Drew Johnson"}, {"t": "little", "a": "Ashwin Murlikrishnan"}]}, {"prompt": "Henry John Poulin", "lines": [{"t": "big", "a": "Hayes Price"}]}]}, {"label": "Third 10", "group": "bigs", "entries": [{"prompt": "Pablo Alvarez Barboza", "lines": [{"t": "big", "a": "Nick Muir"}, {"t": "little", "a": "Jayson Faupel"}, {"t": "little", "a": "Kyler Luna"}]}, {"prompt": "Randy Cho", "lines": [{"t": "big", "a": "Andy Burgess"}, {"t": "little", "a": "Wyatt Tan"}]}, {"prompt": "Zachary Harris Keschner", "lines": [{"t": "big", "a": "Zach Harrison"}]}, {"prompt": "Aidan Jeffrey Riker", "lines": [{"t": "big", "a": "Lee Johnson"}]}, {"prompt": "Andrew Belli", "lines": [{"t": "big", "a": "Matthew Seifert"}, {"t": "little", "a": "Matt Shayne"}]}, {"prompt": "Troy Emery Wilson", "lines": [{"t": "big", "a": "Ethan Asbell"}, {"t": "little", "a": "Jai Arieh"}, {"t": "little", "a": "Emmett Sommers"}]}, {"prompt": "Ilkin Mammadli Parviz Oglu", "lines": [{"t": "big", "a": "Greg Provorovsky"}]}, {"prompt": "Bradley Alan Marshburn", "lines": [{"t": "big", "a": "Sebastian Stephens"}, {"t": "little", "a": "Connor Britt"}]}, {"prompt": "Wyatt Tan", "lines": [{"t": "big", "a": "Randy Cho"}, {"t": "little", "a": "Ben Gotlieb"}, {"t": "little", "a": "Michael Tokuda"}]}, {"prompt": "Nikhil Nishad Chikhliker", "lines": [{"t": "big", "a": "Calvin DiPrete"}, {"t": "little", "a": "Arthur Kawamura"}]}]}, {"label": "Fourth 10", "group": "bigs", "entries": [{"prompt": "Kieran Kelly", "lines": [{"t": "big", "a": "Bobby Blum"}, {"t": "little", "a": "Noah Musibay"}]}, {"prompt": "Matthew Stephen Suchocki Shayne", "lines": [{"t": "big", "a": "Andrew Belli"}, {"t": "little", "a": "Jack Odom"}]}, {"prompt": "Maximus Hunt Stetter", "lines": [{"t": "big", "a": "Sandon Brown"}, {"t": "little", "a": "Preston Barnett"}]}, {"prompt": "Lucas from Miami", "lines": [{"t": "big", "a": "Christian Lindler"}, {"t": "little", "a": "Mac O’Leary"}]}, {"prompt": "Dominic Slovisky", "lines": [{"t": "big", "a": "Jack Jordan"}, {"t": "little", "a": "Abraham Thomas"}]}, {"prompt": "Samuel Luke Bueno", "lines": [{"t": "big", "a": "Eli Johnson"}, {"t": "little", "a": "JP Bierman"}, {"t": "little", "a": "Joseph Skidmore"}]}, {"prompt": "Jayson Lior Faupel", "lines": [{"t": "big", "a": "Pablo Alvarez"}]}, {"prompt": "John Ryan Halligan", "lines": [{"t": "big", "a": "Lee Johnson"}, {"t": "little", "a": "Cohen Sisler"}, {"t": "little", "a": "Vincent Fu"}]}, {"prompt": "Connor Barath", "lines": [{"t": "big", "a": "Danny Mejia"}, {"t": "little", "a": "Boon Harsdorf"}]}, {"prompt": "Nathan Edward DeLuryea", "lines": [{"t": "big", "a": "Andrew Pietkiewicz"}, {"t": "little", "a": "Jerry Gore"}]}]}, {"label": "Fifth 10", "group": "bigs", "entries": [{"prompt": "Gael Albarran", "lines": [{"t": "big", "a": "Greyson McReynolds"}, {"t": "little", "a": "Luke Puttnam"}, {"t": "little", "a": "Lewis Fan"}]}, {"prompt": "Cole Williams", "lines": [{"t": "big", "a": "Sam Beagle"}]}, {"prompt": "Noah Gonzalo Ocampo", "lines": [{"t": "big", "a": "Danny Meija"}, {"t": "little", "a": "Luke Slattery"}, {"t": "little", "a": "Ethan Jimenez"}]}, {"prompt": "Jai Ronen Arieh", "lines": [{"t": "big", "a": "Troy Wilson"}, {"t": "little", "a": "Pierce Henry"}, {"t": "little", "a": "Rory Camp"}]}, {"prompt": "Oliver Thor Sugino Begali", "lines": [{"t": "big", "a": "Sebastian Ortiz"}, {"t": "little", "a": "Simon Hogan"}]}, {"prompt": "Tyler James Robert Sleep", "lines": [{"t": "big", "a": "Zach Harrison"}, {"t": "little", "a": "Sean Carmody"}, {"t": "little", "a": "Forrest Briesacher"}]}, {"prompt": "Elijah Andrey Paltarak", "lines": [{"t": "big", "a": "JJ Hines"}, {"t": "little", "a": "Kevin Corriher"}]}, {"prompt": "Admiral Robert Anson Anopolsky", "lines": [{"t": "big", "a": "Greyson McReynolds"}, {"t": "little", "a": "Jack Williams"}, {"t": "little", "a": "Jonathan Cheng"}]}, {"prompt": "Youso Lee", "lines": [{"t": "big", "a": "Brandon Brigner"}, {"t": "little", "a": "Miquel Alomar"}]}, {"prompt": "Evan Sigman", "lines": [{"t": "big", "a": "Ian Hennessey"}, {"t": "little", "a": "Tate O’Leary"}]}]}, {"label": "Sixth 10", "group": "bigs", "entries": [{"prompt": "Nathan Taylor Davis II", "lines": [{"t": "big", "a": "Bailey Gilbert"}, {"t": "little", "a": "Rishi Patel"}]}, {"prompt": "Kevin Michael Dunne", "lines": [{"t": "big", "a": "Ian Hennessy"}]}, {"prompt": "Remington Robert Bianchi", "lines": [{"t": "big", "a": "Chance O’Donnell"}, {"t": "little", "a": "Brennen Finch"}]}, {"prompt": "Drew Johnson", "lines": [{"t": "big", "a": "Cameron Jackson"}, {"t": "little", "a": "Kaden Korn"}]}, {"prompt": "Cambron William Berry", "lines": [{"t": "big", "a": "Greyson McReynolds"}, {"t": "little", "a": "Aaron Staulcup"}]}, {"prompt": "Andrew Powers Best", "lines": [{"t": "big", "a": "Lucas Zangari"}]}, {"prompt": "Emmett Somers", "lines": [{"t": "big", "a": "Troy Wilson"}, {"t": "little", "a": "Mason Johnson"}, {"t": "little", "a": "Grayson Allen"}]}, {"prompt": "Alec Covarrubias", "lines": [{"t": "big", "a": "Jake Caravano"}, {"t": "little", "a": "Pranit Mishra"}]}, {"prompt": "Chris Fornasiero", "lines": [{"t": "big", "a": "Ezra Mahle"}]}, {"prompt": "Arnav Mishra", "lines": [{"t": "big", "a": "Eli Johnson"}, {"t": "little", "a": "Hunter Nguyen"}]}]}, {"label": "Seventh 10", "group": "bigs", "entries": [{"prompt": "Noah Musibay", "lines": [{"t": "big", "a": "Kieran Kelly"}]}, {"prompt": "Preston Emmett Barnett", "lines": [{"t": "big", "a": "Max Stetter"}, {"t": "little", "a": "Ryan Deal"}]}, {"prompt": "Luke Slatt", "lines": [{"t": "big", "a": "Noah Ocampo"}, {"t": "little", "a": "Rylan Chintada"}]}, {"prompt": "Brennen Michael Finch", "lines": [{"t": "big", "a": "Remi Bianchi"}]}, {"prompt": "JP Bierman", "lines": [{"t": "big", "a": "Eli Johnson"}]}, {"prompt": "Pierce Henry", "lines": [{"t": "big", "a": "Jai Arieh"}, {"t": "little", "a": "Sam Gaeta"}]}, {"prompt": "Boon", "lines": [{"t": "big", "a": "Connor Barath"}, {"t": "little", "a": "Seamus McNamara"}]}, {"prompt": "Mason-Edward Johnson", "lines": [{"t": "big", "a": "Emmett Sommers"}, {"t": "little", "a": "Jonah Weiss"}]}, {"prompt": "Mac O'Leary", "lines": [{"t": "big", "a": "Lucas Pozzobon"}, {"t": "little", "a": "Andrew Zverkov"}]}, {"prompt": "Sean", "lines": [{"t": "big", "a": "Tyler Sleep"}]}]}, {"label": "Eighth 10", "group": "bigs", "entries": [{"prompt": "Ben Gotlieb", "lines": [{"t": "big", "a": "Wyatt Tan"}, {"t": "little", "a": "Javier Garcia"}]}, {"prompt": "Kaden Korn", "lines": [{"t": "big", "a": "Drew Johnson"}]}, {"prompt": "Jodom", "lines": [{"t": "big", "a": "Matt Shayne"}]}, {"prompt": "Simon Hogan", "lines": [{"t": "big", "a": "Oliver Thor"}, {"t": "little", "a": "Tony Gabrik"}]}, {"prompt": "Tate Douglas O'Leary", "lines": [{"t": "big", "a": "Evan Sigman"}, {"t": "little", "a": "Aneesh Chintala"}]}, {"prompt": "Pranit Mishra", "lines": [{"t": "big", "a": "Alec Covarrubias"}]}, {"prompt": "Cohen Sisler", "lines": [{"t": "big", "a": "Ryan Halligan"}, {"t": "little", "a": "Lucas Federico"}]}, {"prompt": "Andrew Ender Deniz", "lines": [{"t": "big", "a": "Lucas Zangari"}, {"t": "little", "a": "Theo Chen"}]}, {"prompt": "John Tiller Williams", "lines": [{"t": "big", "a": "Robert Anopolsky"}]}, {"prompt": "Rishi Patel", "lines": [{"t": "big", "a": "Taylor Davis"}]}]}, {"label": "Ninth 10", "group": "bigs", "entries": [{"prompt": "Miquel Alomar", "lines": [{"t": "big", "a": "Youso Lee"}, {"t": "little", "a": "Jackson Story"}]}, {"prompt": "Adam Gromatzky", "lines": [{"t": "big", "a": "Chase Renick"}, {"t": "little", "a": "Logan Spuhler"}]}, {"prompt": "Finn Moynahan", "lines": [{"t": "big", "a": "Zach Harrison"}]}, {"prompt": "Stephen Neil Leach", "lines": [{"t": "big", "a": "Mike Mangione"}, {"t": "little", "a": "Joel Sorenson"}]}, {"prompt": "Aiden Christopher McDonald", "lines": [{"t": "big", "a": "Eli Johnson"}]}, {"prompt": "Joseph Warren Skidmore", "lines": [{"t": "big", "a": "Samuel Bueno"}]}, {"prompt": "Luke Puttnam", "lines": [{"t": "big", "a": "Gael Albarran"}]}, {"prompt": "Jonathan Cheng", "lines": [{"t": "big", "a": "Robert Anopolsky"}]}, {"prompt": "Michael Tokuda", "lines": [{"t": "big", "a": "Wyatt Tan"}]}, {"prompt": "Caden Bryans", "lines": []}, {"prompt": "Branden Beladi", "lines": [{"t": "big", "a": "Noah Ocampo"}]}]}];
+SETS.forEach(st=>st.entries.forEach(e=>{ e.name = e.prompt || (e.lines[0]||{}).a || ''; }));
 const ORD = ['1st','2nd','3rd','4th','5th','6th','7th','8th','9th'];
 const META = {
   name: {label:'Name',         ph:'Full name'},
   major:{label:'Year & Major', ph:'e.g. 3rd year Mechanical Engineering'},
   home: {label:'Hometown',     ph:'City, State'},
   title:{label:'Title',        ph:'e.g. Fall 2024 Honor Pledge'},
-  ga:   {label:'ΓΑ Number',    ph:'e.g. 2341'}
+  ga:   {label:'ΓΑ Number',    ph:'e.g. 2341'},
+  big:  {label:'Big',          ph:'Big’s name'},
+  little:{label:'Little',      ph:'Little’s name'}
 };
 /* One box per line in the doc, in doc order */
 function fieldsFor(e){
-  const nTitles = e.lines.filter(l=>l.t==='title').length; let tk=0;
+  const count = {}, seen = {};
+  e.lines.forEach(l=>count[l.t]=(count[l.t]||0)+1);
   const f = e.lines.map((l,idx)=>{
     let label = META[l.t].label;
-    if(l.t==='title' && nTitles>1) label += ' '+(++tk);
-    return {key:'f'+idx, type:l.t, label, ph:META[l.t].ph, answer:l.a, strike:l.s||[], wide:(l.t==='name'||l.t==='major')};
+    if((l.t==='title'||l.t==='little') && count[l.t]>1) label += ' '+(seen[l.t]=(seen[l.t]||0)+1);
+    return {key:'f'+idx, type:l.t, label, ph:META[l.t].ph, answer:l.a, strike:l.s||[], wide:(l.t==='name'||l.t==='major'||l.t==='big')};
   });
   const small = f.filter(x=>!x.wide);
   if(small.length%2===1) small[small.length-1].wide = true;
@@ -304,9 +309,13 @@ function pid(s,i){ return s+'-'+i; }
 function level(s,i){ return (prog[pid(s,i)]||{}).lv||0; }
 function seen(s,i){ return !!(prog[pid(s,i)]||{}).seen; }
 function setLevel(s,i,lv){ prog[pid(s,i)] = {lv, seen:true}; save(); }
+const GRP = s => SETS[s].group || 'bro';
+function setsIn(g){ return SETS.map((_,s)=>s).filter(s=>GRP(s)===g); }
+function askable(s,i){ return SETS[s].entries[i].lines.length>0; }
+function setLabel(s){ return GRP(s)==='bigs' ? 'Bigs · '+SETS[s].label : SETS[s].label; }
 function setStats(s){
-  const n = SETS[s].entries.length; let m=0,l=0;
-  for(let i=0;i<n;i++){ const lv=level(s,i); if(lv>=2) m++; else if(seen(s,i)) l++; }
+  let n=0,m=0,l=0;
+  SETS[s].entries.forEach((_,i)=>{ if(!askable(s,i)) return; n++; const lv=level(s,i); if(lv>=2) m++; else if(seen(s,i)) l++; });
   return {n,m,l,u:n-m-l};
 }
 
@@ -348,11 +357,11 @@ function pbar(st){ const m=st.m/st.n*100, l=st.l/st.n*100; return `<div class="p
 /* ---------- session ---------- */
 let S = null; // {mode, setIdx, pool:[{s,i}], round, queue, pos, results, phase, current grades}
 
-function startSession(mode, setIdx){
-  const pool = mode==='all'
-    ? SETS.flatMap((st,s)=>st.entries.map((_,i)=>({s,i})))
-    : SETS[setIdx].entries.map((_,i)=>({s:setIdx,i}));
-  S = {mode, setIdx, pool, round:0, queue:[], pos:0, results:[], phase:'answer', view:'learn'};
+function startSession(mode, setIdx, group){
+  group = group || (setIdx!=null ? GRP(setIdx) : 'bro');
+  const idxs = mode==='all' ? setsIn(group) : [setIdx];
+  const pool = idxs.flatMap(s=>SETS[s].entries.map((_,i)=>({s,i}))).filter(p=>askable(p.s,p.i));
+  S = {mode, setIdx, group, pool, round:0, queue:[], pos:0, results:[], phase:'answer', view:'learn'};
   nextRound();
 }
 function remaining(){ return S.pool.filter(p=>level(p.s,p.i)<2); }
@@ -369,11 +378,20 @@ function cur(){ const p=S.queue[S.pos]; return {p, e:SETS[p.s].entries[p.i]}; }
 function check(giveUp){
   if(S.phase!=='answer') return;
   const {p,e} = cur();
-  const grades = {}, given = {};
-  fieldsFor(e).forEach(f=>{
+  const grades = {}, given = {}, fds = fieldsFor(e);
+  fds.forEach(f=>{
     const v = giveUp ? '' : ($('#'+f.key)?.value||'');
-    given[f.key]=v; grades[f.key]=grade(f.type,v,f.answer);
+    given[f.key]=v; if(f.type!=='little') grades[f.key]=grade(f.type,v,f.answer);
   });
+  // Littles: any order — match each box to the best unused answer
+  S.litAns = {};
+  const lit = fds.filter(f=>f.type==='little'), answers = lit.map(f=>f.answer), used = new Set();
+  ['ok','close'].forEach(want=>lit.forEach(f=>{
+    if(f.key in grades) return;
+    const ai = answers.findIndex((a,j)=>!used.has(j) && grade('little',given[f.key],a)===want);
+    if(ai>=0){ used.add(ai); grades[f.key]=want; S.litAns[f.key]=answers[ai]; }
+  }));
+  lit.forEach(f=>{ if(f.key in grades) return; const ai=answers.findIndex((a,j)=>!used.has(j)); used.add(ai); grades[f.key]='bad'; S.litAns[f.key]=answers[ai]; });
   const allOk = Object.values(grades).every(g=>g==='ok');
   S.grades=grades; S.given=given; S.correct=allOk; S.gaveUp=!!giveUp; S.phase='feedback';
   applyResult(allOk);
@@ -404,19 +422,25 @@ function cont(){
 function renderHome(){
   let totN=0,totM=0,totL=0;
   SETS.forEach((_,s)=>{ const st=setStats(s); totN+=st.n; totM+=st.m; totL+=st.l; });
-  const cards = SETS.map((st,s)=>{
-    const x=setStats(s); const done=x.m===x.n;
+  const groupTot = g => setsIn(g).reduce((a,s)=>{ const x=setStats(s); a.n+=x.n; a.m+=x.m; a.l+=x.l; return a; }, {n:0,m:0,l:0});
+  const nBro = SETS.filter((_,s)=>GRP(s)==='bro').reduce((a,st)=>a+st.entries.length,0);
+  const cardFor = (s,k) => {
+    const st=SETS[s], x=setStats(s), done=x.m===x.n, ents=st.entries;
+    const nm = e => e.prompt || e.name;
     return `<button class="set" data-set="${s}">
       <span class="badge ${done?'done':''}">${done?'Mastered':x.m+'/'+x.n}</span>
-      <div class="ord">Set ${s+1}</div>
+      <div class="ord">${GRP(s)==='bigs'?'Bigs & Littles':'Set '+(k+1)}</div>
       <h3>${esc(st.label)}</h3>
-      <div class="meta">#1 – #${x.n} · ${esc(st.entries[0].name)} → ${esc(st.entries[x.n-1].name)}</div>
+      <div class="meta">#1 – #${ents.length} · ${esc(nm(ents[0]))} → ${esc(nm(ents[ents.length-1]))}</div>
       ${pbar(x)}
     </button>`;
-  }).join('');
+  };
+  const cards = setsIn('bro').map(cardFor).join('');
+  const bigCards = setsIn('bigs').map(cardFor).join('');
+  const bro = groupTot('bro'), bg = groupTot('bigs');
   const all = {n:totN,m:totM,l:totL};
   $('#app').innerHTML = `
-    <header class="top"><div class="logo">ΓΑ</div><div><h1>Above the Lines</h1><div class="sub">Learn mode · ${SETS.length} study sets · ${totN} brothers · 4 history sheets</div></div></header>
+    <header class="top"><div class="logo">ΓΑ</div><div><h1>Above the Lines</h1><div class="sub">Learn mode · ${nBro} brothers · Bigs & Littles · ${SHEETS.length} history sheets</div></div></header>
     ${accountBarHTML()}
     <div class="hero">
       <div><div class="big">${Math.round(totM/totN*100)}%</div><div class="lbl">mastered overall</div></div>
@@ -426,23 +450,30 @@ function renderHome(){
     </div>
     <div class="sechead"><h2>Brothers</h2><span>Number → fill in every line</span></div>
     <div class="grid">${cards}
-      <button class="set all" data-all="1">
+      <button class="set all" data-all="all">
         <div class="ord">Mixed</div><h3>All sets</h3>
-        <div class="meta">Rounds of 10 pulled from every set</div>${pbar(all)}
+        <div class="meta">Rounds of 10 pulled from every set</div>${pbar(bro)}
       </button>
     </div>
-    <div class="sechead"><h2>History Sheets</h2><span>Fill in each sheet where the text sits on the page</span></div>
+    <div class="sechead"><h2>Bigs &amp; Littles</h2><span>Brother → fill in their Big and Littles</span></div>
+    <div class="grid">${bigCards}
+      <button class="set all" data-all="all-bigs">
+        <div class="ord">Mixed</div><h3>All Bigs &amp; Littles</h3>
+        <div class="meta">Rounds of 10 pulled from every set</div>${pbar(bg)}
+      </button>
+    </div>
+    <div class="sechead"><h2>History Sheets</h2><span>Fill in each page where the text sits</span></div>
     <div class="grid">${sheetCardsHTML()}</div>
     <div class="foot"><span>${USER?'Progress syncs to your account across devices.':'Progress is saved in this browser only.'}</span><button class="btn ghost small" id="resetAll">Reset all progress</button></div>`;
   document.querySelectorAll('.set[data-set]').forEach(b=>b.onclick=()=>{ location.hash='set-'+(+b.dataset.set+1); });
-  $('.set[data-all]').onclick=()=>{ location.hash='all'; };
+  document.querySelectorAll('.set[data-all]').forEach(b=>b.onclick=()=>{ location.hash=b.dataset.all; });
   document.querySelectorAll('.sheetcard').forEach(b=>b.onclick=()=>{ location.hash='sheet-'+b.dataset.sheet; });
   bindAccountBar();
   $('#resetAll').onclick=()=>confirmBox('Reset all progress?','Every set goes back to "not studied".',()=>{ prog={}; save(); SHS={vals:{},best:{},mode:SHS.mode}; shSave(); render(); });
 }
 
 function headerHTML(){
-  const title = S.mode==='all' ? 'All sets' : SETS[S.setIdx].label;
+  const title = S.mode==='all' ? (S.group==='bigs'?'All Bigs & Littles':'All sets') : setLabel(S.setIdx);
   return `<div class="lhead">
     <button class="btn ghost small" id="back">← Sets</button>
     <div class="title">${esc(title)}</div>
@@ -471,10 +502,11 @@ function bindHeader(){
 function renderQuestion(){
   const {p,e} = cur();
   const fb = S.phase==='feedback';
-  const label = S.mode==='all' ? `${SETS[p.s].label}` : `${SETS[p.s].label}`;
+  const label = setLabel(p.s);
   if(!fb) S.lvBefore = level(p.s,p.i);
   const fds = fieldsFor(e);
-  const fields = fds.map((f,k)=>{
+  const fields = fds.map((f0,k)=>{
+    const f = (fb && S.litAns && S.litAns[f0.key]) ? {...f0, answer:S.litAns[f0.key]} : f0;
     const g = fb ? S.grades[f.key] : '';
     let verdict = '';
     if(fb){
@@ -491,8 +523,8 @@ function renderQuestion(){
       ${verdict}
     </div>`;
   }).join('');
-  const nBox = fds.length;
-  const boxWord = nBox===1 ? 'Fill in 1 box' : `Fill in all ${nBox} boxes`;
+  const nBox = fds.length, nLit = fds.filter(f=>f.type==='little').length;
+  const boxWord = (nBox===1 ? 'Fill in 1 box' : `Fill in all ${nBox} boxes`) + (nLit>1 ? '<br><span style="color:var(--orange-2)">Littles in any order</span>' : '');
 
   let resultBox='', extras='';
   if(fb){
@@ -514,7 +546,7 @@ function renderQuestion(){
        <span class="kbd"><kbd>Enter</kbd> next box · <kbd>Enter</kbd> on last box checks</span>`;
 
   return `<div class="card">
-    <div class="qtop"><div class="qnum"><small>${esc(label)}</small>${p.i+1}</div>
+    <div class="qtop"><div><div class="qnum"><small>${esc(label)}</small>${p.i+1}</div>${e.prompt?`<div class="qprompt">${esc(e.prompt)}</div>`:''}</div>
       <div class="qhint">${boxWord}<br><span style="color:var(--dim)">${prefs.strict?'Strict: exact spelling, caps & punctuation':'Caps, punctuation & accents ignored'}</span></div></div>
     <div class="fields">${fields}</div>
     ${resultBox}${extras}
@@ -530,7 +562,7 @@ function renderLearn(){
     const rows = S.queue.map((p,k)=>{
       const e=SETS[p.s].entries[p.i], lv=level(p.s,p.i);
       const tag = lv>=2?'<span class="lvl m">Mastered</span>':(S.results[k]?'<span class="lvl l">Familiar</span>':'<span class="lvl l">Still learning</span>');
-      return `<div class="row"><div class="n">${p.i+1}</div><div><div class="nm">${esc(e.name)}</div><div class="sm">${S.mode==='all'?esc(SETS[p.s].label)+' · ':''}${S.results[k]?'✓ correct':'✗ missed'}</div></div>${tag}</div>`;
+      return `<div class="row"><div class="n">${p.i+1}</div><div><div class="nm">${esc(e.name)}</div><div class="sm">${S.mode==='all'?esc(setLabel(p.s))+' · ':''}${S.results[k]?'✓ correct':'✗ missed'}</div></div>${tag}</div>`;
     }).join('');
     const ok = S.results.filter(Boolean).length;
     const rem = remaining().length;
@@ -540,13 +572,13 @@ function renderLearn(){
       <div class="list">${rows}</div>
       <div class="actions"><button class="btn primary" id="nextR">Continue to round ${S.round+1} →</button><span class="kbd"><kbd>Enter</kbd></span></div></div>`;
   } else if(S.phase==='done'){
-    const nextSet = S.mode==='set' && S.setIdx<SETS.length-1 ? S.setIdx+1 : null;
+    const nextSet = S.mode==='set' && S.setIdx+1<SETS.length && GRP(S.setIdx+1)===GRP(S.setIdx) ? S.setIdx+1 : null;
     body = `<div class="card sum" style="text-align:center">
-      <div class="confetti">🏆</div><h2>${S.mode==='all'?'Every set mastered':esc(SETS[S.setIdx].label)+' mastered'}</h2>
+      <div class="confetti">🏆</div><h2>${S.mode==='all'?'Every set mastered':esc(setLabel(S.setIdx))+' mastered'}</h2>
       <p>All ${S.pool.length} answered correctly in two separate rounds.</p>
       <div class="actions" style="justify-content:center">
         <button class="btn" id="again">Study again from scratch</button>
-        ${nextSet!==null?`<button class="btn orange" id="nextSet">Next: ${esc(SETS[nextSet].label)} →</button>`:''}
+        ${nextSet!==null?`<button class="btn orange" id="nextSet">Next: ${esc(setLabel(nextSet))} →</button>`:''}
         <button class="btn ghost" id="home">All sets</button>
       </div></div>`;
   }
@@ -558,15 +590,17 @@ function progressBlock(){
 }
 
 function renderReview(){
-  const sets = S.mode==='all' ? SETS.map((_,s)=>s) : [S.setIdx];
+  const sets = S.mode==='all' ? setsIn(S.group) : [S.setIdx];
   const html = sets.map(s=>`
-    ${S.mode==='all'?`<h3 style="font-family:'Space Grotesk';margin:18px 0 10px;color:var(--orange)">${esc(SETS[s].label)}</h3>`:''}
+    ${S.mode==='all'?`<h3 style="font-family:'Space Grotesk';margin:18px 0 10px;color:var(--orange)">${esc(setLabel(s))}</h3>`:''}
     <div class="rev">${SETS[s].entries.map((e,i)=>`
       <div class="rcard"><div class="n">${i+1}</div><div>
+        ${e.prompt?`<div class="nm">${esc(e.prompt)}</div>`:''}
         ${fieldsFor(e).map(f=> f.type==='name'
           ? `<div class="nm">${answerHTML(f)}</div>`
           : `<div class="ln"><span>${f.type==='ga'?'ΓΑ':esc(f.label)}</span>${answerHTML(f)}</div>`).join('')}
-        ${e.lines.length===1?`<div class="ln" style="color:var(--dim)">Name only — 1 line</div>`:''}
+        ${e.lines.length===1&&e.lines[0].t==='name'?`<div class="ln" style="color:var(--dim)">Name only — 1 line</div>`:''}
+        ${!e.lines.length?`<div class="ln" style="color:var(--dim)">No Big or Littles listed in the doc — not asked</div>`:''}
         ${e.atl||e.note?`<div class="extras">${e.atl?`<span class="chip o">Above the line: <b>${esc(e.atl)}</b></span>`:''}${e.note?`<span class="chip o"><b>${esc(e.note)}</b></span>`:''}</div>`:''}
       </div></div>`).join('')}</div>`).join('');
   return headerHTML() + `
@@ -587,7 +621,7 @@ function render(){
     $('#optShuffle').onchange=e=>{ prefs.order=e.target.checked?'shuffle':'order'; save(); };
     $('#optStrict').onchange=e=>{ prefs.strict=e.target.checked; save(); };
     $('#resetSet').onclick=()=>confirmBox('Reset progress?','These cards go back to "new" and Learn restarts at round 1.',()=>{
-      S.pool.forEach(p=>delete prog[pid(p.s,p.i)]); save(); const v='learn'; startSession(S.mode,S.setIdx); S.view=v; render(); });
+      S.pool.forEach(p=>delete prog[pid(p.s,p.i)]); save(); const v='learn'; startSession(S.mode,S.setIdx,S.group); S.view=v; render(); });
     return;
   }
   if(S.phase==='answer'){
@@ -604,7 +638,7 @@ function render(){
   } else if(S.phase==='summary'){
     $('#nextR').onclick=nextRound; $('#nextR').focus();
   } else if(S.phase==='done'){
-    $('#again').onclick=()=>{ S.pool.forEach(p=>delete prog[pid(p.s,p.i)]); save(); startSession(S.mode,S.setIdx); };
+    $('#again').onclick=()=>{ S.pool.forEach(p=>delete prog[pid(p.s,p.i)]); save(); startSession(S.mode,S.setIdx,S.group); };
     const ns=$('#nextSet'); if(ns) ns.onclick=()=>{ location.hash='set-'+(S.setIdx+2); };
     $('#home').onclick=()=>{ location.hash=''; };
   }
@@ -797,6 +831,61 @@ const SHEETS = [
       {t:'ln', x:'{Jason Dooley} - {District Commander}'},
       {t:'ln', x:'{Brian Worley} - {Chapter Advisor}'} ]
   ]}
+]},
+{ n:5, name:'Pledgeship lore: titles, house secrets', tab:'Random Things', kicker:'Pledgeship', card:'Random Things', font:'sans', blocks:[
+  {t:'title', x:'Random Things'},
+  {t:'h', x:'Key to Pledgeship', b:1, tight:1},
+  {t:'ln', x:'{Unity}'},
+  {t:'ln', x:'[[Should also be found at the end of the scavenger hunt, which we are currently on Clue II for.]]'},
+  {t:'h', x:'Meaning of Pledgeship', b:1},
+  {t:'ln', x:'{Unity}'},
+  {t:'h', x:'Wolf of Sigma Nu', b:1},
+  {t:'ln', x:'{Tyler Stephens}, GA {2316}'},
+  {t:'h', x:'Cows of Sigma Nu', b:1},
+  {t:'ln', x:'{Chuck Holloway}, GA {2323}'},
+  {t:'ln', x:'{Cole Williams}, GA {2352}'},
+  {t:'ln', x:'{Jack Odom}, GA {2386}'},
+  {t:'h', x:'Shogun of Sigma Nu', b:1},
+  {t:'ln', x:'{Kyler Luna}, GA {2372}'},
+  {t:'h', x:'Cartographer of Sigma Nu', b:1},
+  {t:'ln', x:'{Ryan Menghi}, GA {2322}'},
+  {t:'h', x:'Cornermen of Sigma Nu', b:1},
+  {t:'ln', x:'FORMERLY {Cole Williams}, GA {2352}'},
+  {t:'ln', x:'[[There are others]]'},
+  {t:'h', x:'Guardians of Sigma Nu', b:1},
+  {t:'ln', x:'{Cole Williams}, GA {2352}'},
+  {t:'ln', x:'[[There is one more]]'},
+  {t:'h', x:'7 Horsemen of Sigma Nu', b:1},
+  {t:'p', x:'[[I know ]]{Remi}[[ is one of them because it was in his clubs at his poop. There might be some other people who are in 7 Horsemen in our poop book. I will check. ]]These people are the ones running the scavenger hunt to find the {key to pledgeship}.'},
+  {t:'li', m:'•', lvl:1, x:'{Sandon}[[ is also probably one]]'},
+  {t:'h', x:'THE Blueprint', b:1},
+  {t:'p', x:'Different from the {blueprints in alumni}.| Will tell the truth about the {hidden spots in the house} ({library}, {secret passage})'},
+  {t:'h', x:'Library', b:1},
+  {t:'p', x:'Hidden somewhere in the house, indicated by {The Blueprint}, has answers to {other things on this document}.'},
+  {t:'h', x:'Secret Passage', b:1},
+  {t:'p', x:'Hidden somewhere in / outside of the house.| Showed in {THE Blueprint}.| Told to contact {Janice Wittschiebe} ({architect of the new house}) to help obtain The Blueprint.'},
+  {t:'ln', x:'[[Hints:]]'},
+  {t:'li', m:'•', lvl:1, x:'A certain episode of {SpongeBob} contains the answer.| {Greyson} and {Ian Hennessey} watched {4 seasons} of it to find it.'},
+  {t:'li', m:'•', lvl:1, x:'* There is a difference between “{the blueprints}” and “{THE blueprint}”'},
+  {t:'li', m:'•', lvl:1, x:'“{3 human years is 21 dog years}”'},
+  {t:'li', m:'•', lvl:1, x:'The biggest person who got in it was {Chris Thien} who got his dick stuck between “{a rock and a hard place}”'},
+  {t:'li', m:'•', lvl:1, x:'What Sigma Nu has in common with {January 6}'},
+  {t:'li', m:'•', lvl:1, x:'{3 hands can do what 2 hands cannot}'},
+  {t:'li', m:'•', lvl:1, x:'{Chance O’Donnell} made it from {Sky Couch} to the {basement} in {5 seconds} (debated)'},
+  {t:'li', m:'•', lvl:1, x:'{Laundry and dryers heat up fast}'},
+  {t:'h', x:'Red Room', b:1},
+  {t:'p', x:'{Room in the house where people fuck the most}.| Definitely not {Elephant}, {falcon}, {sky couch}, and {whomp}.'},
+  {t:'h', x:'James Blyth', b:1},
+  {t:'ln', x:'{James Blyth} is GA {2170}[[ (I will check composite for what PC / ranking / exec positions)]]'},
+  {t:'h', x:'Man in concrete', b:1},
+  {t:'ln', x:'{Somewhere in the backyard}'},
+  {t:'h', x:'Peacekeeper of SigNu', b:1},
+  {t:'ln', x:'{Noah Ocampo}'},
+  {t:'h', x:'Hand Prints', b:1},
+  {t:'ln', x:'{Somewhere in a bathroom}'},
+  {t:'ln', x:'[[Find out who they are]]'},
+  {t:'h', x:'Animal', b:1},
+  {t:'ln', x:'{Pet buried under treee}'}
 ]}
 ];
 
@@ -902,7 +991,7 @@ function renderSheet(){
       <button class="btn ghost small" id="back">← Home</button>
       <div class="title">History Sheets</div>
       <div class="spacer"></div>
-      <div class="tabs" id="shtabs">${SHEETS.map(s=>`<button data-n="${s.n}" class="${s.n===H.n?'on':''}">Sheet ${s.n}</button>`).join('')}</div>
+      <div class="tabs" id="shtabs">${SHEETS.map(s=>`<button data-n="${s.n}" class="${s.n===H.n?'on':''}">${esc(s.tab||'Sheet '+s.n)}</button>`).join('')}</div>
     </div>
     <div class="shbar">
       <div class="tabs" id="shmode">
@@ -990,7 +1079,7 @@ function sheetCardsHTML(){
     const tag = bf!=null ? `Full ${Math.round(bf*100)}%` : bk!=null ? `Key ${Math.round(bk*100)}%` : 'New';
     return `<button class="set sheetcard" data-sheet="${s.n}">
       <span class="badge ${bf===1?'done':''}">${tag}</span>
-      <div class="ord">History Sheet</div><h3>#${s.n}</h3>
+      <div class="ord">${esc(s.kicker||'History Sheet')}</div><h3>${esc(s.card||'#'+s.n)}</h3>
       <div class="meta">${esc(s.name)}</div></button>`;
   }).join('');
 }
@@ -1207,9 +1296,10 @@ function route(){
   const h = location.hash.replace('#','');
   let m = h.match(/^set-(\d+)$/);
   if(m && +m[1]>=1 && +m[1]<=SETS.length){ H=null; startSession('set', +m[1]-1); return; }
-  if(h==='all'){ H=null; startSession('all'); return; }
-  const ms = h.match(/^sheet-([1-4])$/);
-  if(ms){ S=null; startSheet(+ms[1]); window.scrollTo(0,0); return; }
+  if(h==='all'){ H=null; startSession('all', null, 'bro'); return; }
+  if(h==='all-bigs'){ H=null; startSession('all', null, 'bigs'); return; }
+  const ms = h.match(/^sheet-(\d+)$/);
+  if(ms && +ms[1]>=1 && +ms[1]<=SHEETS.length){ S=null; startSheet(+ms[1]); window.scrollTo(0,0); return; }
   S=null; H=null; render(); window.scrollTo(0,0);
 }
 window.addEventListener('hashchange', route);
