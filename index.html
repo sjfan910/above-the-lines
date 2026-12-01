@@ -123,6 +123,8 @@ header.top{display:flex;align-items:center;gap:14px;margin-bottom:22px}
   background:linear-gradient(135deg,#fff,var(--electric-2) 60%,var(--electric));-webkit-background-clip:text;background-clip:text;color:transparent}
 .fc-name{font-family:'Space Grotesk';font-size:24px;font-weight:700}
 .fc-name.sm{font-size:19px;margin:6px 0 2px}
+.fc .front .fc-name{font-size:28px;line-height:1.2;max-width:90%}
+.fc-empty{margin-top:18px;color:var(--dim);font-size:14px}
 .fc-hint{position:absolute;left:0;right:0;bottom:18px;font-size:12px;color:var(--dim)}
 .fc .back .fc-hint{display:none}
 .fc-rows{display:flex;flex-direction:column;gap:10px;margin-top:14px}
@@ -684,10 +686,16 @@ function fcStart(which){
 }
 function fcFace(e, p){
   const label = setLabel(p.s);
-  const front = `<div class="fc-label">${esc(label)}</div><div class="fc-num">${p.i+1}</div>${e.prompt?`<div class="fc-name">${esc(e.prompt)}</div>`:''}`;
-  const rows = fieldsFor(e).map(f=>`<div class="fc-row"><span>${esc(f.label)}</span><b>${f.type==='ga'?'ΓΑ ':''}${answerHTML(f)}</b></div>`).join('');
+  // front: number + name · back: everything else on his entry
+  const fields = fieldsFor(e), nameF = fields.find(f=>f.type==='name');
+  const nameHTML = e.prompt ? esc(e.prompt) : nameF ? answerHTML(nameF) : '';
+  const front = `<div class="fc-label">${esc(label)}</div><div class="fc-num">${p.i+1}</div>${nameHTML?`<div class="fc-name">${nameHTML}</div>`:''}`;
+  const rest = fields.filter(f=>f.type!=='name');
+  const rows = rest.map(f=>`<div class="fc-row"><span>${esc(f.label)}</span><b>${f.type==='ga'?'ΓΑ ':''}${answerHTML(f)}</b></div>`).join('');
   const chips = [e.atl?`<span class="chip o">Above the line: <b>${esc(e.atl)}</b></span>`:'', e.note?`<span class="chip o"><b>${esc(e.note)}</b></span>`:''].join('');
-  const back = `<div class="fc-label">${esc(label)} · #${p.i+1}</div>${e.prompt?`<div class="fc-name sm">${esc(e.prompt)}</div>`:''}<div class="fc-rows">${rows}</div>${chips?`<div class="extras">${chips}</div>`:''}`;
+  const back = `<div class="fc-label">${esc(label)} · #${p.i+1}</div>${nameHTML?`<div class="fc-name sm">${nameHTML}</div>`:''}`
+    + (rows ? `<div class="fc-rows">${rows}</div>` : `<div class="fc-empty">Nothing else listed in the doc</div>`)
+    + (chips ? `<div class="extras">${chips}</div>` : '');
   return prefs.fcBack ? {front:back, back:front} : {front, back};
 }
 function renderCards(){
