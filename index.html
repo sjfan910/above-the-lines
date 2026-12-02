@@ -56,6 +56,7 @@ header.top{display:flex;align-items:center;gap:14px;margin-bottom:22px}
 .btn:hover{border-color:var(--electric);background:var(--mid-3)}
 .btn.primary{background:linear-gradient(135deg,var(--electric),#1468e0);border-color:transparent;color:#fff;box-shadow:0 6px 20px rgba(31,139,255,.35)}
 .btn.primary:hover{filter:brightness(1.1)}
+.btn:disabled,.btn:disabled:hover{opacity:.4;cursor:not-allowed;filter:none;box-shadow:none}
 .btn.orange{background:linear-gradient(135deg,var(--orange),#f06a00);border-color:transparent;color:#1a0b00}
 .btn.ghost{background:transparent;border-color:transparent;color:var(--muted)}
 .btn.ghost:hover{color:var(--text);background:var(--mid-2)}
@@ -152,6 +153,18 @@ header.top{display:flex;align-items:center;gap:14px;margin-bottom:22px}
   .fc-sort .fc-l{grid-column:1/4;grid-row:2;white-space:nowrap}.fc-sort .fc-k{grid-column:4/7;grid-row:2;white-space:nowrap}
   .fc-sort kbd,.fc-opts .kbd{display:none}
 }
+.trace{position:relative;display:grid;border-radius:12px;background:var(--mid-0);border:2px solid var(--mid-3);transition:.15s}
+.trace:focus-within{border-color:var(--electric);box-shadow:0 0 0 4px rgba(31,139,255,.18)}
+.trace .ghost,.trace .tr-in{grid-area:1/1;font:500 16px/1.45 Inter,sans-serif;padding:12px 14px;margin:0;white-space:pre-wrap;word-wrap:break-word;overflow-wrap:anywhere;letter-spacing:0}
+.trace .ghost{pointer-events:none;color:transparent}
+.trace .ghost .todo{color:#56639c}
+.trace .ghost .done{color:transparent}
+.trace .tr-in{width:100%;background:transparent;border:0;outline:none;resize:none;overflow:hidden;color:var(--text);caret-color:var(--orange);min-height:0}
+.trace.ok{border-color:var(--electric-2);background:rgba(76,195,255,.08)}
+.trace.ok .tr-in{color:var(--electric-2)}
+.trace.off{border-color:var(--orange)}
+.trace.off .tr-in{color:var(--orange-2)}
+.trace-card .qnum small{color:var(--orange)}
 .switch{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;user-select:none}
 .switch input{position:absolute;opacity:0;width:0;height:0}
 .switch i{position:relative;width:38px;height:22px;border-radius:99px;background:var(--mid-3);border:1px solid var(--mid-4);transition:.15s;flex:none}
@@ -425,11 +438,76 @@ function remaining(){ return S.pool.filter(p=>level(p.s,p.i)<2); }
 function nextRound(){
   let rem = remaining();
   if(!rem.length){ S.phase='done'; render(); return; }
+  const fresh = prefs.trace!==false ? rem.filter(p=>!traced(p.s,p.i)) : [];
+  S.trace = fresh.length>0;
+  if(S.trace) rem = fresh;
   if(prefs.order==='shuffle') rem = shuffle(rem);
   if(S.mode==='all') rem = rem.slice(0,10);
-  S.round++; S.queue=rem; S.pos=0; S.results=[]; S.phase='answer'; S.grades=null;
+  if(!S.trace) S.round++; S.queue=rem; S.pos=0; S.results=[]; S.phase='answer'; S.grades=null;
   render();
 }
+/* ---------- trace (first look at a card: type over the answers) ---------- */
+function traced(s,i){ return seen(s,i) || !!(prog[pid(s,i)]||{}).tr; }
+function markTraced(s,i){ if(!traced(s,i)){ prog[pid(s,i)] = Object.assign({lv:0}, prog[pid(s,i)]||{}, {tr:1}); save(); } }
+function traceDisplay(f){ return f.answer; }
+function renderTrace(){
+  const {p,e} = cur(), fds = fieldsFor(e);
+  const chips = [e.atl?`<span class="chip o">Above the line: <b>${esc(e.atl)}</b></span>`:'', e.note?`<span class="chip o"><b>${esc(e.note)}</b></span>`:''].join('');
+  const fields = fds.map((f,k)=>`<div class="field ${f.wide?'wide':''}">
+      <label for="${f.key}"><span class="k">${k+1}</span>${f.label}</label>
+      <div class="trace"><div class="ghost" aria-hidden="true"><span class="done"></span><span class="todo">${esc(traceDisplay(f))}</span></div>
+      <textarea id="${f.key}" class="tr-in" rows="1" data-k="${k}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Trace: ${esc(traceDisplay(f))}"></textarea></div>
+    </div>`).join('');
+  return `<div class="card trace-card">
+    <div class="qtop"><div><div class="qnum"><small>${esc(setLabel(p.s))} · Trace</small>${p.i+1}</div>${e.prompt?`<div class="qprompt">${esc(e.prompt)}</div>`:''}</div>
+      <div class="qhint"><b style="color:var(--orange-2)">First look: trace it</b><br>Type over the grey text<br><span style="color:var(--dim)">Each box turns blue when it matches</span></div></div>
+    <div class="fields">${fields}</div>
+    ${chips?`<div class="extras">${chips}</div>`:''}
+    <div class="actions">
+      <button class="btn primary" id="trNext" disabled>Next →</button>
+      <button class="btn ghost" id="trSkip">Skip this card</button>
+      <button class="btn ghost small" id="trSkipAll">Skip tracing for this round</button>
+      <span class="kbd"><kbd>Enter</kbd> next box · <kbd>Enter</kbd> when done</span>
+    </div></div>`;
+}
+function bindTrace(){
+  const {p} = cur(), fds = fieldsFor(cur().e);
+  const tas = fds.map(f=>document.getElementById(f.key));
+  const ok = new Array(fds.length).fill(false);
+  const update = (k)=>{
+    const ta=tas[k], f=fds[k], v=ta.value;
+    const want = traceDisplay(f), g = grade(f.type, v.replace(/^ΓΑ\s*/i,''), f.answer);
+    ok[k] = g==='ok';
+    const box = ta.parentElement, ghost = box.querySelector('.ghost');
+    ghost.querySelector('.done').textContent = want.slice(0, Math.min(v.length, want.length));
+    ghost.querySelector('.todo').textContent = want.slice(Math.min(v.length, want.length));
+    box.classList.toggle('ok', ok[k]);
+    box.classList.toggle('off', !ok[k] && v.length>0 && !want.toLowerCase().startsWith(v.toLowerCase()) && grade(f.type,v,f.answer)!=='close');
+    ta.style.height='auto'; ta.style.height=ta.scrollHeight+'px';
+    $('#trNext').disabled = !ok.every(Boolean);
+  };
+  tas.forEach((ta,k)=>{
+    ta.addEventListener('input',()=>update(k));
+    ta.addEventListener('keydown',ev=>{
+      if(ev.key!=='Enter') return; ev.preventDefault(); ev.stopPropagation();
+      if(ok.every(Boolean)) return traceNext();
+      const nx = tas.findIndex((t,j)=>j>k && !ok[j]); const first = ok.findIndex(x=>!x);
+      (tas[nx>=0?nx:first]||ta).focus();
+    });
+    update(k);
+  });
+  if(tas[0]) tas[0].focus();
+  $('#trNext').onclick=traceNext;
+  $('#trSkip').onclick=traceNext;
+  $('#trSkipAll').onclick=()=>{ S.queue.forEach(q=>markTraced(q.s,q.i)); S.trace=false; nextRound(); };
+}
+function traceNext(){
+  const {p} = cur(); markTraced(p.s,p.i); S.results[S.pos]=true;
+  S.pos++;
+  if(S.pos>=S.queue.length){ S.phase='summary'; render(); return; }
+  render();
+}
+
 function cur(){ const p=S.queue[S.pos]; return {p, e:SETS[p.s].entries[p.i]}; }
 
 function check(giveUp){
@@ -536,7 +614,7 @@ function headerHTML(){
   return `<div class="lhead">
     <button class="btn ghost small" id="back">← Sets</button>
     <div class="title">${esc(title)}</div>
-    ${S.view==='learn'&&(S.phase==='answer'||S.phase==='feedback') ? `<div class="round">Round ${S.round}</div>`:''}
+    ${S.view==='learn'&&(S.phase==='answer'||S.phase==='feedback') ? `<div class="round">${S.trace?'Tracing':'Round '+S.round}</div>`:''}
     <div class="spacer"></div>
     <div class="tabs">
       <button data-v="learn" class="${S.view==='learn'?'on':''}">Learn</button>
@@ -616,7 +694,9 @@ function renderQuestion(){
 
 function renderLearn(){
   let body='';
-  if(S.phase==='answer'||S.phase==='feedback'){
+  if(S.trace && S.phase==='answer'){
+    body = progressHTML() + renderTrace();
+  } else if(S.phase==='answer'||S.phase==='feedback'){
     body = progressHTML() + renderQuestion();
   } else if(S.phase==='summary'){
     const rows = S.queue.map((p,k)=>{
@@ -626,6 +706,13 @@ function renderLearn(){
     }).join('');
     const ok = S.results.filter(Boolean).length;
     const rem = remaining().length;
+    if(S.trace){
+      const more = S.pool.filter(q=>!traced(q.s,q.i)).length;
+      body = `<div class="card sum"><h2>Traced ${S.queue.length} card${S.queue.length===1?'':'s'}</h2>
+        <p>${more ? `${more} more to trace, then the quiz rounds start.` : 'Now quiz yourself: same cards, no grey text.'}</p>
+        <div class="list">${S.queue.map(q=>{ const e=SETS[q.s].entries[q.i]; return `<div class="row"><div class="n">${q.i+1}</div><div><div class="nm">${esc(e.name)}</div><div class="sm">${S.mode==='all'?esc(setLabel(q.s))+' · ':''}traced</div></div><span class="lvl n">Traced</span></div>`; }).join('')}</div>
+        <div class="actions"><button class="btn primary" id="nextR">${more?'Keep tracing →':'Start quizzing →'}</button><span class="kbd"><kbd>Enter</kbd></span></div></div>`;
+    } else
     body = `<div class="card sum"><h2>Round ${S.round} done</h2>
       <p>${ok} / ${S.queue.length} correct this round · ${rem} left to master</p>
       ${progressBlock()}
@@ -668,6 +755,7 @@ function renderReview(){
       <label class="toggle"><input type="checkbox" id="optShuffle" ${prefs.order==='shuffle'?'checked':''}> Shuffle question order</label>
       <label class="toggle"><input type="checkbox" id="optStrict" ${prefs.strict?'checked':''}> Strict grading (exact caps & punctuation)</label>
       ${S.group!=='bigs'?`<label class="toggle"><input type="checkbox" id="optBigs" ${prefs.bigs!==false?'checked':''}> Include Bigs &amp; Littles</label>`:''}
+      <label class="toggle"><input type="checkbox" id="optTrace" ${prefs.trace!==false?'checked':''}> Trace new cards first</label>
       <span class="spacer"></span>
       <button class="btn small" id="resetSet">Reset ${S.mode==='all'?'all':'this set'}</button>
     </div>` + html;
@@ -795,10 +883,12 @@ function render(){
     $('#optShuffle').onchange=e=>{ prefs.order=e.target.checked?'shuffle':'order'; save(); };
     $('#optStrict').onchange=e=>{ prefs.strict=e.target.checked; save(); };
     const ob=$('#optBigs'); if(ob) ob.onchange=e=>{ prefs.bigs=e.target.checked; save(); render(); };
+    $('#optTrace').onchange=e=>{ prefs.trace=e.target.checked; save(); };
     $('#resetSet').onclick=()=>confirmBox('Reset progress?','These cards go back to "new" and Learn restarts at round 1.',()=>{
       S.pool.forEach(p=>delete prog[pid(p.s,p.i)]); save(); const v='learn'; startSession(S.mode,S.setIdx,S.group); S.view=v; render(); });
     return;
   }
+  if(S.trace && S.phase==='answer'){ bindTrace(); return; }
   if(S.phase==='answer'){
     const inputs=[...document.querySelectorAll('.field input:not(:disabled)')];
     inputs.forEach((inp,k)=>inp.addEventListener('keydown',ev=>{
