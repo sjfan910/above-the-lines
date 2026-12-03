@@ -231,6 +231,8 @@ header.top{display:flex;align-items:center;gap:14px;margin-bottom:22px}
 .qz-lab{font-size:12px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--muted)}
 .qz-checks{display:flex;flex-wrap:wrap;gap:8px}
 .qz-chk input{position:absolute;opacity:0;pointer-events:none}
+.qz-allnone{display:inline-flex;gap:2px;white-space:nowrap;align-items:center}
+.qz-setup .tabs{display:inline-flex}
 .qz-chk span{display:inline-block;padding:8px 14px;border-radius:99px;border:1.5px solid var(--mid-4);background:var(--mid-1);color:var(--muted);font-size:14px;font-weight:600;cursor:pointer;user-select:none}
 .qz-chk input:checked+span{border-color:var(--electric);background:var(--electric-soft);color:var(--text)}
 .qz-chk input:focus-visible+span{box-shadow:0 0 0 3px rgba(31,139,255,.4)}
@@ -1091,9 +1093,13 @@ const QZ_SCOPES = [
   {k:'bro',    label:'Brothers'},
   {k:'bigs',   label:'Bigs & Littles'},
   {k:'fallen', label:'Fallen Brothers'},
-  {k:'sheets', label:'History Sheets 1–4'},
-  {k:'rt',     label:'Random Things'}
+  {k:'s1',     label:'Sheet #1', sheet:true},
+  {k:'s2',     label:'Sheet #2', sheet:true},
+  {k:'s3',     label:'Sheet #3', sheet:true},
+  {k:'s4',     label:'Sheet #4', sheet:true},
+  {k:'rt',     label:'Random Things', sheet:true}
 ];
+const SHEET_SCOPES = QZ_SCOPES.filter(s=>s.sheet).map(s=>s.k);
 let QZ = null;   // {cfg, qs:[...], submitted, answers:{}}
 const pick = a => a[Math.floor(Math.random()*a.length)];
 const nkey = s => norm(String(s), false);
@@ -1119,7 +1125,7 @@ function sheetFacts(){
   if(_SF) return _SF;
   const out = _SF = [];
   SHEETS.forEach(sh=>{
-    const scope = sh.n===5 ? 'rt' : 'sheets';
+    const scope = sh.n===5 ? 'rt' : 's'+sh.n;
     const where = sh.n===5 ? 'Random Things' : `History Sheet #${sh.n}`;
     let heading = '';
     const groups = {};   // heading -> list of line items
@@ -1182,7 +1188,7 @@ function clozeFacts(){
 }
 function longFacts(scopes){
   const out = [];
-  if(scopes.has('sheets') || scopes.has('rt')){
+  if(SHEET_SCOPES.some(k=>scopes.has(k))){
     sheetFacts().forEach(item=>{
       if(!scopes.has(item.scope)) return;
       let buf = '';
@@ -1193,9 +1199,9 @@ function longFacts(scopes){
     });
     // The Creed, all four lines
     const s1 = SHEETS.find(s=>s.n===1);
-    if(s1 && scopes.has('sheets')){
+    if(s1 && scopes.has('s1')){
       const lines = s1.blocks.filter(b=>b.t==='ln' && b.i).map(b=>plain(b.x.replace(/[{}]/g,'')));
-      if(lines.length) out.push({scope:'sheets', where:'History Sheet #1', heading:'THE CREED', marker:'', ans:lines.join(' '), creed:true, id:'Lcreed'});
+      if(lines.length) out.push({scope:'s1', where:'History Sheet #1', heading:'THE CREED', marker:'', ans:lines.join(' '), creed:true, id:'Lcreed'});
     }
   }
   if(scopes.has('bro')) brotherFacts().filter(f=>!f.fallen && f.major && f.major.length>=40)
@@ -1356,6 +1362,8 @@ function gradeQ(q, a){
 function renderQuizSetup(){
   S=null; H=null;
   const c = Object.assign({n:20, types:QZ_TYPES.map(t=>t.k), scopes:QZ_SCOPES.map(s=>s.k)}, prefs.quiz||{});
+  if(c.scopes.includes('sheets')) c.scopes = c.scopes.filter(s=>s!=='sheets').concat(['s1','s2','s3','s4']);   // older saved setting
+  const chip = t=>`<label class="qz-chk"><input type="checkbox" name="qs" value="${t.k}" ${c.scopes.includes(t.k)?'checked':''}><span>${t.label}</span></label>`;
   $('#app').innerHTML = `
     <div class="lhead"><button class="btn ghost small" id="back">← Home</button><div class="title">Quiz</div></div>
     <div class="card qz-setup">
@@ -1363,11 +1371,15 @@ function renderQuizSetup(){
       <p class="muted">A fresh mix of question types every time, from the brothers lists, Bigs &amp; Littles, Fallen Brothers, History Sheets and Random Things.</p>
       <div class="qz-row"><span class="qz-lab">Questions</span><div class="tabs" id="qzN">${[10,20,30,50].map(n=>`<button data-n="${n}" class="${c.n===n?'on':''}">${n}</button>`).join('')}</div></div>
       <div class="qz-row"><span class="qz-lab">Question types</span><div class="qz-checks">${QZ_TYPES.map(t=>`<label class="qz-chk"><input type="checkbox" name="qt" value="${t.k}" ${c.types.includes(t.k)?'checked':''}><span>${t.label}</span></label>`).join('')}</div></div>
-      <div class="qz-row"><span class="qz-lab">Topics</span><div class="qz-checks">${QZ_SCOPES.map(t=>`<label class="qz-chk"><input type="checkbox" name="qs" value="${t.k}" ${c.scopes.includes(t.k)?'checked':''}><span>${t.label}</span></label>`).join('')}</div></div>
+      <div class="qz-row"><span class="qz-lab">Topics</span><div class="qz-checks">${QZ_SCOPES.filter(t=>!t.sheet).map(chip).join('')}</div></div>
+      <div class="qz-row"><span class="qz-lab">History Sheets</span><div class="qz-checks">${QZ_SCOPES.filter(t=>t.sheet).map(chip).join('')}
+        <span class="qz-allnone"><button class="btn ghost small" id="qzSheetsAll" type="button">All</button><button class="btn ghost small" id="qzSheetsNone" type="button">None</button></span></div></div>
       <div class="actions"><button class="btn primary" id="qzGo">Start quiz →</button><span class="err" id="qzErr"></span></div>
     </div>`;
   $('#back').onclick=()=>{ location.hash=''; };
   let n = c.n;
+  const setSheets = on => document.querySelectorAll('input[name=qs]').forEach(x=>{ if(SHEET_SCOPES.includes(x.value)) x.checked=on; });
+  $('#qzSheetsAll').onclick=()=>setSheets(true); $('#qzSheetsNone').onclick=()=>setSheets(false);
   document.querySelectorAll('#qzN button').forEach(b=>b.onclick=()=>{ n=+b.dataset.n; document.querySelectorAll('#qzN button').forEach(x=>x.classList.toggle('on',x===b)); });
   $('#qzGo').onclick=()=>{
     const types=[...document.querySelectorAll('input[name=qt]:checked')].map(x=>x.value), scopes=[...document.querySelectorAll('input[name=qs]:checked')].map(x=>x.value);
