@@ -220,6 +220,61 @@ header.top{display:flex;align-items:center;gap:14px;margin-bottom:22px}
 .tlist .tnode{flex-direction:row;align-items:baseline;gap:8px;max-width:none;text-align:left}
 .tfoot{font-size:12px;margin-top:6px}
 @media (max-width:620px){ .tbar input{max-width:none} .tlegend{display:none} }
+.qzcard{width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;text-align:left;margin:4px 0 8px;padding:20px 22px;border-radius:18px;cursor:pointer;
+  border:1px solid rgba(255,138,31,.55);background:linear-gradient(120deg,rgba(255,138,31,.16),rgba(31,139,255,.12) 60%,var(--mid-2));color:var(--text);font:inherit;transition:.18s}
+.qzcard:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(255,138,31,.18)}
+.qzcard .ord{font-family:'Space Grotesk';font-size:13px;color:var(--orange);font-weight:700;letter-spacing:1.2px;text-transform:uppercase}
+.qzcard h3{margin:4px 0;font-family:'Space Grotesk';font-size:22px}
+.qzcard .meta{color:var(--muted);font-size:13px}
+.qz-setup h2{font-family:'Space Grotesk';margin:0 0 6px}
+.qz-row{display:grid;grid-template-columns:140px 1fr;gap:12px;align-items:center;margin:16px 0}
+.qz-lab{font-size:12px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--muted)}
+.qz-checks{display:flex;flex-wrap:wrap;gap:8px}
+.qz-chk input{position:absolute;opacity:0;pointer-events:none}
+.qz-chk span{display:inline-block;padding:8px 14px;border-radius:99px;border:1.5px solid var(--mid-4);background:var(--mid-1);color:var(--muted);font-size:14px;font-weight:600;cursor:pointer;user-select:none}
+.qz-chk input:checked+span{border-color:var(--electric);background:var(--electric-soft);color:var(--text)}
+.qz-chk input:focus-visible+span{box-shadow:0 0 0 3px rgba(31,139,255,.4)}
+.qz-bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:10px 0 12px;margin-bottom:6px;background:linear-gradient(180deg,var(--mid-1) 75%,rgba(11,18,56,0));font-size:14px;color:var(--muted)}
+.qz-list{display:flex;flex-direction:column;gap:14px}
+.qz-q{padding:20px 22px}
+.qz-q.ok{border-color:rgba(76,195,255,.6)} .qz-q.bad{border-color:rgba(255,138,31,.6)} .qz-q.part{border-color:rgba(255,177,92,.6)}
+.qz-head{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.qz-n{font-family:'Space Grotesk';font-weight:700;font-size:18px;color:var(--electric-2);min-width:24px}
+.qz-type{font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;padding:3px 9px;border-radius:99px;background:var(--mid-3);color:var(--text)}
+.qz-tag{font-size:12px;color:var(--dim)}
+.qz-mark{margin-left:auto;font-weight:700;font-size:18px}
+.qz-q.ok .qz-mark{color:var(--electric-2)} .qz-q.bad .qz-mark{color:var(--orange)} .qz-q.part .qz-mark{color:var(--orange-2);font-size:14px}
+.qz-text{font-size:17px;line-height:1.5;margin-bottom:14px}
+.qz-text b,.qz-stmt b{color:var(--text)}
+.qz-blank{display:inline-block;min-width:60px;border-bottom:2px solid var(--orange);color:transparent;line-height:1}
+.qz-stmt{font-size:17px;line-height:1.5;margin-bottom:14px;padding:12px 14px;border-radius:12px;background:var(--mid-1);border:1px solid var(--mid-3)}
+.qz-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.qz-opts.tf{grid-template-columns:1fr 1fr;max-width:360px}
+.qz-opt{display:flex;align-items:flex-start;gap:10px;text-align:left;padding:12px 14px;border-radius:12px;border:2px solid var(--mid-3);background:var(--mid-1);color:var(--text);font:inherit;font-size:15px;line-height:1.35;cursor:pointer;transition:.12s}
+.qz-opt:hover:not(:disabled){border-color:var(--electric)}
+.qz-opt.chosen{border-color:var(--electric);background:var(--electric-soft)}
+.qz-opt.right{border-color:var(--electric-2);background:rgba(76,195,255,.16)}
+.qz-opt.wrong{border-color:var(--orange);background:rgba(255,138,31,.14)}
+.qz-opt:disabled{cursor:default}
+.qz-l{flex:none;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;background:var(--mid-3);font-size:12px;font-weight:700;color:var(--muted)}
+.qz-in{width:100%;background:var(--mid-0);border:2px solid var(--mid-3);color:var(--text);border-radius:12px;padding:12px 14px;font:inherit;font-size:16px;outline:none;resize:none;overflow:hidden}
+.qz-in:focus{border-color:var(--electric);box-shadow:0 0 0 4px rgba(31,139,255,.18)}
+.qz-in.ok{border-color:var(--electric-2)} .qz-in.bad{border-color:var(--orange)} .qz-in.part{border-color:var(--orange-2)}
+.qz-in:disabled{opacity:1;color:var(--text);-webkit-text-fill-color:var(--text)}
+.qz-ans{margin-top:10px;font-size:14px;color:var(--orange-2)} .qz-ans b{color:var(--text)}
+.qz-ans.long{color:#c9d2f5;line-height:1.6;background:rgba(255,138,31,.07);border-left:3px solid var(--orange);padding:8px 12px;border-radius:0 8px 8px 0}
+.qz-ans .dh{display:block;font-size:12px;font-weight:700;color:var(--orange-2);margin-bottom:2px}
+.qz-ans mark{background:rgba(255,138,31,.3);color:#ffd2a8;border-radius:3px;padding:0 2px;font-weight:700}
+.qz-match{display:grid;grid-template-columns:1.3fr 1fr;gap:16px}
+.qz-mrow{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;border:1.5px solid var(--mid-3);background:var(--mid-1);margin-bottom:8px;font-size:14px;line-height:1.35}
+.qz-mrow.ok{border-color:var(--electric-2)} .qz-mrow.bad{border-color:var(--orange)}
+.qz-mrow em{margin-left:auto;color:var(--orange-2);font-style:normal;font-weight:700;white-space:nowrap}
+.qz-sel{flex:none;background:var(--mid-0);color:var(--text);border:1.5px solid var(--mid-4);border-radius:8px;padding:6px 8px;font:inherit;font-weight:700}
+.qz-ropt{display:flex;align-items:flex-start;gap:10px;padding:8px 10px;border-radius:10px;background:var(--mid-0);border:1px dashed var(--mid-4);margin-bottom:8px;font-size:14px;line-height:1.35}
+.qz-result{display:flex;gap:22px;align-items:center;margin-bottom:16px}
+.qz-result h2{margin:0 0 4px;font-family:'Space Grotesk'}
+.qz-score{font-family:'Space Grotesk';font-size:64px;font-weight:700;color:var(--electric-2);line-height:1}
+@media (max-width:620px){ .qz-opts{grid-template-columns:1fr} .qz-match{grid-template-columns:1fr} .qz-row{grid-template-columns:1fr} .qz-result{flex-direction:column;align-items:flex-start} .qzcard{flex-direction:column;align-items:flex-start} }
 .switch{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;user-select:none}
 .switch input{position:absolute;opacity:0;width:0;height:0}
 .switch i{position:relative;width:38px;height:22px;border-radius:99px;background:var(--mid-3);border:1px solid var(--mid-4);transition:.15s;flex:none}
@@ -638,6 +693,11 @@ function renderHome(){
         <div class="legend"><span class="lm">${totM} mastered</span><span class="ll">${totL} learning</span><span>${totN-totM-totL} not studied</span></div>
       </div>
     </div>
+    <button class="qzcard" id="quizCard">
+      <div><div class="ord">Test yourself</div><h3>Quiz on everything</h3>
+      <div class="meta">Multiple choice · Matching · Short &amp; long written · True/False</div></div>
+      <span class="btn primary">Start →</span>
+    </button>
     <div class="sechead"><h2>Brothers</h2><span>Number → fill in every line</span><span class="spacer"></span>
       <label class="switch"><input type="checkbox" id="optBigsHome" ${prefs.bigs!==false?'checked':''}><i></i>Include Bigs &amp; Littles</label></div>
     <div class="grid">${cards}
@@ -667,6 +727,7 @@ function renderHome(){
   $('#optBigsHome').onchange=ev=>{ prefs.bigs=ev.target.checked; save(); };
   document.querySelectorAll('.sheetcard').forEach(b=>b.onclick=()=>{ location.hash='sheet-'+b.dataset.sheet; });
   $('#treeCard').onclick=()=>{ location.hash='tree'; };
+  $('#quizCard').onclick=()=>{ location.hash='quiz'; };
   bindAccountBar();
   $('#resetAll').onclick=()=>confirmBox('Reset all progress?','Every set goes back to "not studied".',()=>{ prog={}; save(); SHS={vals:{},best:{},mode:SHS.mode}; shSave(); render(); });
 }
@@ -1016,6 +1077,371 @@ function treeSelect(n, scroll){
     location.hash='set-'+(si+1);
   };
   if(scroll){ const el=document.getElementById(tid(n)); if(el) el.scrollIntoView({block:'center', inline:'center', behavior:'smooth'}); }
+}
+
+/* ================= QUIZ (mixed test on everything) ================= */
+const QZ_TYPES = [
+  {k:'mc',    label:'Multiple choice'},
+  {k:'match', label:'Matching'},
+  {k:'short', label:'Short written'},
+  {k:'long',  label:'Long written'},
+  {k:'tf',    label:'True / False'}
+];
+const QZ_SCOPES = [
+  {k:'bro',    label:'Brothers'},
+  {k:'bigs',   label:'Bigs & Littles'},
+  {k:'fallen', label:'Fallen Brothers'},
+  {k:'sheets', label:'History Sheets 1–4'},
+  {k:'rt',     label:'Random Things'}
+];
+let QZ = null;   // {cfg, qs:[...], submitted, answers:{}}
+const pick = a => a[Math.floor(Math.random()*a.length)];
+const nkey = s => norm(String(s), false);
+
+/* ---------- facts from the brothers lists ---------- */
+let _BF=null, _SF=null, _CF=null;
+function brotherFacts(){
+  if(_BF) return _BF;
+  const out = _BF = [];
+  SETS.forEach((st, s)=>{
+    if(GRP(s)==='bigs') return;
+    const fallen = /fallen/i.test(st.label);
+    st.entries.forEach((e, i)=>{
+      const L = t => e.lines.filter(l=>l.t===t).map(l=>l.a);
+      out.push({ s, i, fallen, set: st.label, n: i+1, name: L('name')[0], major: L('major')[0], home: L('home')[0],
+        ga: L('ga')[0], titles: L('title'), big: L('big')[0], littles: L('little'), atl: e.atl });
+    });
+  });
+  return out;
+}
+/* ---------- facts from the history sheets (every {blank} becomes a question) ---------- */
+function sheetFacts(){
+  if(_SF) return _SF;
+  const out = _SF = [];
+  SHEETS.forEach(sh=>{
+    const scope = sh.n===5 ? 'rt' : 'sheets';
+    const where = sh.n===5 ? 'Random Things' : `History Sheet #${sh.n}`;
+    let heading = '';
+    const groups = {};   // heading -> list of line items
+    const walk = blocks => blocks.forEach(b=>{
+      if(b.t==='h'){ heading = b.x.replace(/:$/,''); return; }
+      if(b.t==='cols'){ b.c.forEach(walk); return; }
+      const strs = [];
+      if(b.t==='table') b.rows.forEach(r=>strs.push({x:r[0]+' — '+r[1]}));
+      else if(b.t==='pairs') b.rows.forEach(r=>strs.push({x:r[0]+'  '+r[1], m:'•'}));
+      else if(b.t==='flag') b.rows.forEach(r=>strs.push({x:r}));
+      else if(b.t==='kv') strs.push({x:'[['+b.k+']] '+b.x});
+      else if(b.t==='attrib') strs.push({x:b.a+' '+b.b+' '+b.c});
+      else if(b.x) strs.push({x:b.x, m:b.m});
+      strs.forEach(o=>{
+        const toks = tok(o.x), item = {sheet:sh.n, scope, where, heading, marker:(o.m&&o.m!=='•')?o.m:'', toks, italic:!!b.i};
+        (groups[heading] ||= []).push(item);
+        item.group = groups[heading];
+        out.push(item);
+      });
+    });
+    walk(sh.blocks);
+  });
+  return out;
+}
+function lineText(item, blankIdx, fillWith){
+  let k = -1;
+  return item.toks.map(t=>{
+    if(t.k==='split') return '';
+    if(t.k==='key'){ k++; if(k===blankIdx) return fillWith!=null ? fillWith : '_____'; return plain(t.v); }
+    return plain(t.v);
+  }).join('').replace(/\s+/g,' ').trim();
+}
+const keysOf = item => item.toks.filter(t=>t.k==='key').map(t=>plain(t.v));
+/* every blank on every sheet → a cloze fact with enough context to answer */
+function clozeFacts(){
+  if(_CF) return _CF;
+  const out = _CF = [];
+  sheetFacts().forEach(item=>{
+    keysOf(item).forEach((ans, ki)=>{
+      let ctx = lineText(item, ki);
+      const bare = ctx.replace('_____','').replace(/[^A-Za-z0-9]/g,'');
+      if(bare.length < 3){
+        // a line that is only the answer: show its neighbours under the same heading
+        const grp = item.marker ? item.group.filter(g=>g.marker) : item.group;   // numbered lists: only the numbered lines
+        if(grp.length <= 7){
+          ctx = grp.map(g=> g===item ? (item.marker?item.marker+' ':'')+'_____' : (g.marker?g.marker+' ':'')+lineText(g,-1)).join(' · ');
+        } else {
+          // long section: show the lines around it as clues (line before + after, or the next two)
+          const at = item.group.indexOf(item), prev = at>0 ? [lineText(item.group[at-1],-1)] : [];
+          const next = item.group.slice(at+1, at+(prev.length?2:3)).map(g=>lineText(g,-1));
+          if(!prev.length && !next.length) return;
+          ctx = [...prev, '_____', ...next].join(' · ');
+        }
+      } else if(item.marker) ctx = item.marker+' '+ctx;
+      out.push({ scope:item.scope, where:item.where, heading:item.heading, ctx, ans, item, ki,
+                 id:`c${item.sheet}:${item.heading}:${lineText(item,-1)}:${ki}` });
+    });
+  });
+  return out;
+}
+function longFacts(scopes){
+  const out = [];
+  if(scopes.has('sheets') || scopes.has('rt')){
+    sheetFacts().forEach(item=>{
+      if(!scopes.has(item.scope)) return;
+      let buf = '';
+      const flush = ()=>{ const a = plain(buf).replace(/\s+/g,' ').trim(); buf='';
+        if(a.length>=70) out.push({scope:item.scope, where:item.where, heading:item.heading, marker:item.marker, ans:a, id:'L'+a.slice(0,60)}); };
+      item.toks.forEach(t=>{ if(t.k==='label'||t.k==='split') flush(); else buf += t.v; });
+      flush();
+    });
+    // The Creed, all four lines
+    const s1 = SHEETS.find(s=>s.n===1);
+    if(s1 && scopes.has('sheets')){
+      const lines = s1.blocks.filter(b=>b.t==='ln' && b.i).map(b=>plain(b.x.replace(/[{}]/g,'')));
+      if(lines.length) out.push({scope:'sheets', where:'History Sheet #1', heading:'THE CREED', marker:'', ans:lines.join(' '), creed:true, id:'Lcreed'});
+    }
+  }
+  if(scopes.has('bro')) brotherFacts().filter(f=>!f.fallen && f.major && f.major.length>=40)
+    .forEach(f=>out.push({scope:'bro', bro:f, ans:f.major, id:'Lmaj'+f.name}));
+  return out;
+}
+
+/* ---------- distractors ---------- */
+function kind(a){
+  const s = String(a);
+  if(/^\D{0,4}\d[\d\s,.#-]*$/.test(s)) return 'num';
+  if(/\b(January|February|March|April|May|June|July|August|September|October|November|December|Fall|Spring|Summer|summer)\b/.test(s) || (/\b(1[789]\d\d|20\d\d)\b/.test(s) && s.length<26)) return 'date';
+  if(/,\s*(?:[A-Z]{2}\b|[A-Z][a-z]+)/.test(s) && s.length<48 && !/\b(and|the)\b/.test(s)) return 'place';
+  if(/^[A-Z][\w’'.-]*( [A-Z][\w’'.,-]*){1,4}$/.test(s)) return 'name';
+  return s.split(' ').length<=3 ? 'short' : 'phrase';
+}
+function distractors(ans, pool, n=3, tiers, ctx){
+  const k = kind(ans), a = nkey(ans), seen = new Set([a]);
+  const shown = ctx ? norm(ctx.replace(/<[^>]+>/g,' '), false) : '';
+  if(shown){ pool = pool.filter(x=>!shown.includes(nkey(x))); if(tiers) tiers = tiers.map(t=>t.filter(x=>!shown.includes(nkey(x)))); }
+  // closest first: same section, then same sheet — same kind of answer
+  if(tiers){ const out=[]; for(const t of tiers){ for(const x of shuffle(t.filter(x=>x && kind(x)===k))){ const kx=nkey(x); if(seen.has(kx)) continue; seen.add(kx); out.push(x); if(out.length===n) return out; } }
+    seen.clear(); seen.add(a); }
+  const cand = shuffle(pool.filter(x=>x && kind(x)===k));
+  const near = cand.sort((x,y)=>Math.abs(String(x).length-String(ans).length)-Math.abs(String(y).length-String(ans).length)).slice(0, 14);
+  const out = [];
+  for(const x of shuffle(near)){ const kx=nkey(x); if(seen.has(kx)) continue; seen.add(kx); out.push(x); if(out.length===n) break; }
+  if(out.length<n) for(const x of shuffle(pool)){ const kx=nkey(x); if(!x||seen.has(kx)) continue; seen.add(kx); out.push(x); if(out.length===n) break; }
+  return out.length===n ? out : null;
+}
+
+/* ---------- question generators ---------- */
+function makeQuestion(type, scopes, used){
+  const B = brotherFacts();
+  const bro = B.filter(f=>!f.fallen), fallen = B.filter(f=>f.fallen);
+  const C = clozeFacts().filter(c=>scopes.has(c.scope));
+  const tries = [];
+  // brothers
+  if(scopes.has('bro')) tries.push(()=>{
+    const f = pick(bro);
+    const opts = [
+      ['name', `Who is <b>${esc(f.set)} #${f.n}</b>?`, f.name, bro.map(x=>x.name)],
+      f.ga && ['ga', `What is <b>${esc(f.name)}</b>’s ΓΑ number?`, f.ga, bro.map(x=>x.ga)],
+      f.home && ['home', `Where is <b>${esc(f.name)}</b> from?`, f.home, bro.map(x=>x.home)],
+      f.major && type!=='short' && ['major', `What is <b>${esc(f.name)}</b>’s year &amp; major?`, f.major, bro.map(x=>x.major)],
+      f.titles.length && ['title', `Which brother was <b>${esc(f.titles[0])}</b>?`, f.name, bro.filter(x=>!x.titles.includes(f.titles[0])).map(x=>x.name)],
+      f.atl && ['atl', `Whose Above-the-Line name is “<b>${esc(f.atl)}</b>”?`, f.name, bro.map(x=>x.name)],
+      f.ga && ['byga', `Who is <b>ΓΑ ${esc(f.ga)}</b>?`, f.name, bro.map(x=>x.name)]
+    ].filter(Boolean);
+    const [k, q, ans, pool] = pick(opts);
+    return {id:`b${k}:${f.name}`, scope:'bro', tag:'Brothers', q, ans, pool:pool.filter(Boolean), ga:k==='ga', tfStmt:(v)=>tfBro(k,f,v)};
+  });
+  if(scopes.has('bigs')) tries.push(()=>{
+    const withBig = bro.filter(f=>f.big), withLit = bro.filter(f=>f.littles.length);
+    const bigs = [...new Set(bro.map(f=>f.big).filter(Boolean))], lits = [...new Set(bro.flatMap(f=>f.littles))];
+    if(Math.random()<0.6){ const f = pick(withBig);
+      return {id:'big:'+f.name, scope:'bigs', tag:'Bigs & Littles', q:`Which of these is <b>${esc(f.name)}</b>’s Big?`, qShort:`Who is <b>${esc(f.name)}</b>’s Big?`, ans:f.big, pool:bigs.filter(x=>nkey(x)!==nkey(f.big)),
+        tfStmt:v=>`<b>${esc(v)}</b> is <b>${esc(f.name)}</b>’s Big.`};
+    }
+    const f = pick(withLit), l = pick(f.littles);
+    return {id:'lit:'+f.name+l, scope:'bigs', tag:'Bigs & Littles', q:`Which of these is one of <b>${esc(f.name)}</b>’s Littles?`, qShort:`Name one of <b>${esc(f.name)}</b>’s Littles.`, ans:l, accept:f.littles,
+      pool:lits.filter(x=>!f.littles.map(nkey).includes(nkey(x))), tfStmt:v=>`<b>${esc(v)}</b> is one of <b>${esc(f.name)}</b>’s Littles.`};
+  });
+  if(scopes.has('fallen') && fallen.length) tries.push(()=>{ const f = pick(fallen);
+    return Math.random()<0.5
+      ? {id:'fg:'+f.name, scope:'fallen', tag:'Fallen Brothers', q:`Fallen Brother <b>${esc(f.name)}</b> — ΓΑ number?`, ans:f.ga, pool:fallen.map(x=>x.ga), ga:true, tfStmt:v=>`Fallen Brother <b>${esc(f.name)}</b> is ΓΑ <b>${esc(v)}</b>.`}
+      : {id:'fn:'+f.name, scope:'fallen', tag:'Fallen Brothers', q:`Which Fallen Brother is <b>ΓΑ ${esc(f.ga)}</b>?`, ans:f.name, pool:fallen.map(x=>x.name), tfStmt:v=>`Fallen Brother <b>${esc(v)}</b> is ΓΑ <b>${esc(f.ga)}</b>.`};
+  });
+  // sheets + Random Things (cloze)
+  if(C.length) [1,2].forEach(()=>tries.push(()=>{ const c = pick(C);
+    const sec = C.filter(x=>x.item.sheet===c.item.sheet && x.heading===c.heading).map(x=>x.ans), sheet = C.filter(x=>x.item.sheet===c.item.sheet).map(x=>x.ans);
+    const pool = C.map(x=>x.ans);
+    return {id:c.id, scope:c.scope, tag:c.where, sub:c.heading, q:esc(c.ctx).replace('_____','<span class="qz-blank">_____</span>'), ans:c.ans, pool, tiers:[sec, sheet],
+      tfStmt:v=>esc(c.ctx).replace('_____', `<b>${esc(v)}</b>`), short:c.ans.length<=40};
+  }));
+  if(!tries.length) return null;
+
+  for(let attempt=0; attempt<40; attempt++){
+    if(type==='match'){ const m = makeMatch(scopes, B, C); if(m && !used.has(m.id)) return m; continue; }
+    if(type==='long'){ const L = longFacts(scopes).filter(x=>!used.has(x.id)); if(!L.length) return null; const f = pick(L);
+      const q = f.bro ? `Write out <b>${esc(f.bro.name)}</b>’s full year &amp; major.`
+              : f.creed ? `Write out <b>The Creed</b> (all four lines).`
+              : `${f.marker?esc(f.marker)+' ':''}Write out in full the line that starts “<b>${esc(f.ans.split(' ').slice(0,4).join(' '))}</b> …”`;
+      return {id:f.id, type:'long', scope:f.scope, tag:f.bro?'Brothers':f.where, sub:f.heading, q, ans:f.ans}; }
+    const base = pick(tries)(); if(!base || used.has(base.id+type)) continue;
+    if(type==='short'){ if(base.short===false) continue; if(String(base.ans).length>45) continue;
+      return {...base, id:base.id+type, type:'short', q: base.qShort||base.q}; }
+    const ds = distractors(base.ans, base.pool, 3, base.tiers, base.tiers ? base.q : ''); if(!ds) continue;
+    if(type==='mc'){ const opts = shuffle([base.ans, ...ds]); return {...base, id:base.id+type, type:'mc', opts, correct:opts.indexOf(base.ans)}; }
+    if(type==='tf'){ const truth = Math.random()<0.5, v = truth ? base.ans : ds[0];
+      return {...base, id:base.id+type, type:'tf', stmt: base.tfStmt(v), correct: truth, shown:v}; }
+  }
+  return null;
+}
+function tfBro(k, f, v){
+  const V = `<b>${esc(v)}</b>`, N = `<b>${esc(f.name)}</b>`;
+  return { name:`${V} is <b>${esc(f.set)} #${f.n}</b>.`, ga:`${N} is ΓΑ ${V}.`, home:`${N} is from ${V}.`, major:`${N}: ${V}.`,
+           title:`${V} was <b>${esc(f.titles[0]||'')}</b>.`, atl:`${V}’s Above-the-Line name is “<b>${esc(f.atl||'')}</b>”.`, byga:`${V} is <b>ΓΑ ${esc(f.ga||'')}</b>.` }[k];
+}
+function makeMatch(scopes, B, C){
+  const bro = B.filter(f=>!f.fallen), opts = [];
+  if(scopes.has('bro')){
+    opts.push(()=>{ const f=shuffle(bro.filter(x=>x.ga)).slice(0,5); return {title:'Match each brother to his ΓΑ number', left:f.map(x=>x.name), right:f.map(x=>x.ga), tag:'Brothers'}; });
+    opts.push(()=>{ const f=shuffle(bro.filter(x=>x.home)).slice(0,5); return {title:'Match each brother to his hometown', left:f.map(x=>x.name), right:f.map(x=>x.home), tag:'Brothers'}; });
+    opts.push(()=>{ const f=shuffle(bro).slice(0,5); return {title:'Match each number to the brother', left:f.map(x=>`${x.set} #${x.n}`), right:f.map(x=>x.name), tag:'Brothers'}; });
+  }
+  if(scopes.has('bigs')) opts.push(()=>{ const f=[]; const seen=new Set(); for(const x of shuffle(bro.filter(x=>x.big))){ if(seen.has(nkey(x.big))) continue; seen.add(nkey(x.big)); f.push(x); if(f.length===5) break; }
+    return {title:'Match each brother to his Big', left:f.map(x=>x.name), right:f.map(x=>x.big), tag:'Bigs & Littles'}; });
+  if(scopes.has('fallen')){ const fl=B.filter(f=>f.fallen); if(fl.length>=4) opts.push(()=>{ const f=shuffle(fl).slice(0,5); return {title:'Match each Fallen Brother to his ΓΑ number', left:f.map(x=>x.name), right:f.map(x=>x.ga), tag:'Fallen Brothers'}; }); }
+  // sheets: sections whose lines each hold one answer (awards, titles, shrines, symbols …)
+  const bySec = {};
+  C.forEach(c=>{ const k=c.where+'|'+c.heading; (bySec[k] ||= []).push(c); });
+  const secs = Object.values(bySec).filter(list=>new Set(list.map(c=>c.item)).size>=4 && new Set(list.map(c=>nkey(c.ans))).size>=4);
+  if(secs.length) opts.push(()=>{ const list = pick(secs); const chosen=[]; const seen=new Set(), lines=new Set();
+    for(const c of shuffle(list)){ if(seen.has(nkey(c.ans))||lines.has(c.item)) continue; seen.add(nkey(c.ans)); lines.add(c.item); chosen.push(c); if(chosen.length===5) break; }
+    return {title:`${esc(list[0].heading||list[0].where)}: match each line to the missing words`, left:chosen.map(c=>c.ctx), right:chosen.map(c=>c.ans), tag:list[0].where, blanks:true}; });
+  // Random Things / sheets: one-line sections (Wolf of Sigma Nu → Tyler Stephens …)
+  const oneLine = Object.values(bySec).filter(l=>new Set(l.map(c=>c.item)).size===1 && l[0].heading && kind(l[0].ans)==='name'
+    && l.filter(c=>kind(c.ans)==='name').length===1 && !nkey(l[0].heading).includes(nkey(l[0].ans)));
+  if(oneLine.length>=4) opts.push(()=>{ const ch=[]; const seen=new Set(); for(const l of shuffle(oneLine)){ const c=l[0]; if(seen.has(nkey(c.ans))) continue; seen.add(nkey(c.ans)); ch.push(c); if(ch.length===5) break; }
+    return {title:'Match each title or place to the answer', left:ch.map(c=>c.heading), right:ch.map(c=>c.ans), tag:ch[0].where}; });
+  if(!opts.length) return null;
+  const m = pick(opts)(); if(!m || m.left.length<4) return null;
+  if(new Set(m.right.map(nkey)).size !== m.right.length) return null;
+  const order = shuffle(m.right.map((_,i)=>i));
+  return {id:'m:'+m.left.join('|'), type:'match', tag:m.tag, q:m.title, left:m.left, right:order.map(i=>m.right[i]), key:m.left.map((_,i)=>order.indexOf(i)), blanks:m.blanks};
+}
+
+/* ---------- build a quiz ---------- */
+function buildQuiz(cfg, onlyQs){
+  const scopes = new Set(cfg.scopes), types = cfg.types.slice();
+  if(onlyQs) return {cfg, qs: shuffle(onlyQs.map(q=>({...q}))), submitted:false, answers:{}};
+  const weight = {mc:4, short:2, match:1.5, tf:1.5, long:1};
+  const total = types.reduce((a,t)=>a+weight[t],0);
+  const plan = []; types.forEach(t=>{ for(let i=0;i<Math.max(1,Math.round(cfg.n*weight[t]/total));i++) plan.push(t); });
+  while(plan.length>cfg.n) plan.splice(plan.findIndex(t=>t==='mc')>=0?plan.lastIndexOf('mc'):plan.length-1,1);
+  while(plan.length<cfg.n) plan.push(types.includes('mc')?'mc':types[0]);
+  const used = new Set(), qs = [];
+  shuffle(plan).forEach(t=>{ const q = makeQuestion(t, scopes, used) || makeQuestion(types.includes('mc')?'mc':t, scopes, used); if(q){ used.add(q.id); used.add(q.id.replace(/(mc|tf|short)$/,'')+(q.type)); qs.push(q); } });
+  return {cfg, qs, submitted:false, answers:{}};
+}
+
+/* ---------- grading ---------- */
+function gradeQ(q, a){
+  if(q.type==='mc') return a===q.correct ? 1 : 0;
+  if(q.type==='tf') return a===q.correct ? 1 : 0;
+  if(q.type==='match'){ if(!a) return 0; let k=0; q.key.forEach((r,i)=>{ if(a[i]===r) k++; }); return k/q.key.length; }
+  if(q.type==='short'){
+    const accept = q.accept || [q.ans];
+    const g = accept.map(x=> q.ga ? ((a||'').replace(/\D/g,'')===String(x).replace(/\D/g,'') ? 'ok':'bad') : grade('short', a||'', x));
+    return g.includes('ok') ? 1 : g.includes('close') ? 0.99 : 0;
+  }
+  if(q.type==='long'){ const x=norm(q.ans,false), y=norm(a||'',false); if(!y) return 0; const sim = 1-lev(x,y)/Math.max(x.length,y.length); return sim>=0.97?1:sim>=0.9?0.99:0; }
+  return 0;
+}
+
+/* ---------- UI ---------- */
+function renderQuizSetup(){
+  S=null; H=null;
+  const c = Object.assign({n:20, types:QZ_TYPES.map(t=>t.k), scopes:QZ_SCOPES.map(s=>s.k)}, prefs.quiz||{});
+  $('#app').innerHTML = `
+    <div class="lhead"><button class="btn ghost small" id="back">← Home</button><div class="title">Quiz</div></div>
+    <div class="card qz-setup">
+      <h2>Test yourself on everything</h2>
+      <p class="muted">A fresh mix of question types every time, from the brothers lists, Bigs &amp; Littles, Fallen Brothers, History Sheets and Random Things.</p>
+      <div class="qz-row"><span class="qz-lab">Questions</span><div class="tabs" id="qzN">${[10,20,30,50].map(n=>`<button data-n="${n}" class="${c.n===n?'on':''}">${n}</button>`).join('')}</div></div>
+      <div class="qz-row"><span class="qz-lab">Question types</span><div class="qz-checks">${QZ_TYPES.map(t=>`<label class="qz-chk"><input type="checkbox" name="qt" value="${t.k}" ${c.types.includes(t.k)?'checked':''}><span>${t.label}</span></label>`).join('')}</div></div>
+      <div class="qz-row"><span class="qz-lab">Topics</span><div class="qz-checks">${QZ_SCOPES.map(t=>`<label class="qz-chk"><input type="checkbox" name="qs" value="${t.k}" ${c.scopes.includes(t.k)?'checked':''}><span>${t.label}</span></label>`).join('')}</div></div>
+      <div class="actions"><button class="btn primary" id="qzGo">Start quiz →</button><span class="err" id="qzErr"></span></div>
+    </div>`;
+  $('#back').onclick=()=>{ location.hash=''; };
+  let n = c.n;
+  document.querySelectorAll('#qzN button').forEach(b=>b.onclick=()=>{ n=+b.dataset.n; document.querySelectorAll('#qzN button').forEach(x=>x.classList.toggle('on',x===b)); });
+  $('#qzGo').onclick=()=>{
+    const types=[...document.querySelectorAll('input[name=qt]:checked')].map(x=>x.value), scopes=[...document.querySelectorAll('input[name=qs]:checked')].map(x=>x.value);
+    if(!types.length||!scopes.length){ $('#qzErr').textContent='Pick at least one question type and one topic.'; return; }
+    prefs.quiz={n,types,scopes}; save();
+    QZ = buildQuiz({n,types,scopes});
+    if(!QZ.qs.length){ $('#qzErr').textContent='No questions for that mix — try adding a topic.'; return; }
+    renderQuiz(); window.scrollTo(0,0);
+  };
+}
+function qzAnswered(i){ const a=QZ.answers[i], q=QZ.qs[i]; if(q.type==='match') return a && a.every(x=>x!=null&&x!==''); return a!=null && a!==''; }
+function renderQuiz(){
+  const done = QZ.submitted;
+  let score=0; if(done) QZ.qs.forEach((q,i)=>score+=Math.min(1,gradeQ(q,QZ.answers[i])));
+  const pct = done ? Math.round(score/QZ.qs.length*100) : 0;
+  const cards = QZ.qs.map((q,i)=>quizCard(q,i,done)).join('');
+  const byType = {}; if(done) QZ.qs.forEach((q,i)=>{ const t=byType[q.type] ||= {n:0,s:0}; t.n++; t.s+=Math.min(1,gradeQ(q,QZ.answers[i])); });
+  $('#app').innerHTML = `
+    <div class="lhead"><button class="btn ghost small" id="back">← Home</button><div class="title">Quiz</div><div class="spacer"></div><button class="btn small ghost" id="qzNew">New quiz</button></div>
+    ${done?`<div class="card qz-result"><div class="qz-score">${pct}%</div><div><h2>${pct>=90?'Excellent':pct>=70?'Solid':pct>=50?'Getting there':'Keep studying'}</h2>
+      <p class="muted">${Math.round(score*10)/10} / ${QZ.qs.length} correct · ${Object.entries(byType).map(([k,v])=>`${QZ_TYPES.find(t=>t.k===k).label} ${Math.round(v.s/v.n*100)}%`).join(' · ')}</p>
+      <div class="actions"><button class="btn orange" id="qzMissed" ${score===QZ.qs.length?'disabled':''}>Retake the ones I missed</button><button class="btn" id="qzAgain">New quiz, same settings</button></div></div></div>`
+      :`<div class="qz-bar"><span id="qzProg">0 of ${QZ.qs.length} answered</span><span class="spacer"></span><button class="btn primary small" id="qzSubmit">Submit</button></div>`}
+    <div class="qz-list">${cards}</div>
+    ${done?'':`<div class="actions" style="justify-content:center;margin-top:20px"><button class="btn primary" id="qzSubmit2">Submit quiz</button></div>`}`;
+  $('#back').onclick=()=>{ location.hash=''; };
+  $('#qzNew').onclick=()=>{ QZ=null; renderQuizSetup(); };
+  if(done){
+    const m=$('#qzMissed'); if(m) m.onclick=()=>{ const miss=QZ.qs.filter((q,i)=>gradeQ(q,QZ.answers[i])<0.99); QZ=buildQuiz(QZ.cfg, miss.map(q=>({...q, opts:q.opts?shuffle(q.opts):q.opts}))); QZ.qs.forEach(q=>{ if(q.type==='mc') q.correct=q.opts.indexOf(q.ans); }); renderQuiz(); window.scrollTo(0,0); };
+    $('#qzAgain').onclick=()=>{ QZ=buildQuiz(QZ.cfg); renderQuiz(); window.scrollTo(0,0); };
+    return;
+  }
+  bindQuiz();
+}
+function quizCard(q,i,done){
+  const a = QZ.answers[i], g = done ? gradeQ(q,a) : null;
+  const state = done ? (g>=0.99?'ok':g>0?'part':'bad') : '';
+  const typeLabel = QZ_TYPES.find(t=>t.k===q.type).label;
+  let body = '';
+  if(q.type==='mc') body = `<div class="qz-opts">${q.opts.map((o,k)=>`<button class="qz-opt ${a===k?'chosen':''} ${done&&k===q.correct?'right':''} ${done&&a===k&&k!==q.correct?'wrong':''}" data-i="${i}" data-k="${k}" ${done?'disabled':''}><span class="qz-l">${'ABCD'[k]}</span>${q.ga?'ΓΑ ':''}${esc(o)}</button>`).join('')}</div>`;
+  if(q.type==='tf') body = `<div class="qz-stmt">${q.stmt}</div><div class="qz-opts tf">${[true,false].map(v=>`<button class="qz-opt ${a===v?'chosen':''} ${done&&v===q.correct?'right':''} ${done&&a===v&&v!==q.correct?'wrong':''}" data-i="${i}" data-v="${v}" ${done?'disabled':''}>${v?'True':'False'}</button>`).join('')}</div>
+    ${done&&!q.correct?`<div class="qz-ans">Correct answer: <b>${q.ga?'ΓΑ ':''}${esc(q.ans)}</b></div>`:''}`;
+  if(q.type==='short') body = `<input class="qz-in ${state}" data-i="${i}" value="${esc(a||'')}" placeholder="Type your answer" autocomplete="off" spellcheck="false" ${done?'disabled':''}>
+    ${done&&g<1?`<div class="qz-ans">${g>=0.99?'≈ Close enough · ':''}Answer: <b>${q.ga?'ΓΑ ':''}${esc(q.accept?q.accept.join(' or '):q.ans)}</b></div>`:''}`;
+  if(q.type==='long'){ body = `<textarea class="qz-in long ${state}" data-i="${i}" rows="3" placeholder="Write it out word for word" spellcheck="false" ${done?'disabled':''}>${esc(a||'')}</textarea>`;
+    if(done && g<1){ const d = (a||'').trim() ? wordDiffHTML(q.ans, a) : null; body += `<div class="qz-ans long">${d?`<span class="dh">${g>=0.99?'≈ Almost — ':''}${d.miss} word${d.miss===1?'':'s'} wrong or missing:</span> ${d.html}`:`Answer: ${esc(q.ans)}`}</div>`; } }
+  if(q.type==='match'){
+    const L='ABCDEFG';
+    body = `<div class="qz-match"><div class="qz-left">${q.left.map((l,r)=>{ const v=a?a[r]:null, ok=done&&v===q.key[r];
+        return `<div class="qz-mrow ${done?(ok?'ok':'bad'):''}"><select class="qz-sel" data-i="${i}" data-r="${r}" ${done?'disabled':''}><option value="">—</option>${q.right.map((_,k)=>`<option value="${k}" ${v===k?'selected':''}>${L[k]}</option>`).join('')}</select>
+          <span>${q.blanks?esc(l).replace('_____','<span class="qz-blank">_____</span>'):esc(l)}</span>${done&&!ok?`<em>→ ${L[q.key[r]]}</em>`:''}</div>`; }).join('')}</div>
+      <div class="qz-right">${q.right.map((x,k)=>`<div class="qz-ropt"><span class="qz-l">${L[k]}</span>${esc(x)}</div>`).join('')}</div></div>`;
+  }
+  return `<div class="card qz-q ${state}" id="qz${i}"><div class="qz-head"><span class="qz-n">${i+1}</span><span class="qz-type">${typeLabel}</span><span class="qz-tag">${esc(q.tag||'')}${q.sub?` · ${esc(q.sub)}`:''}</span>
+      ${done?`<span class="qz-mark">${g>=0.99?'✓':g>0?Math.round(g*100)+'%':'✗'}</span>`:''}</div>
+    ${q.type!=='tf'?`<div class="qz-text">${q.q}</div>`:'<div class="qz-text muted">True or false?</div>'}${body}</div>`;
+}
+function bindQuiz(){
+  const prog = ()=>{ const n=QZ.qs.filter((_,i)=>qzAnswered(i)).length; $('#qzProg').textContent=`${n} of ${QZ.qs.length} answered`; };
+  document.querySelectorAll('.qz-opt').forEach(b=>b.onclick=()=>{ const i=+b.dataset.i; QZ.answers[i] = b.dataset.k!=null ? +b.dataset.k : b.dataset.v==='true';
+    b.parentElement.querySelectorAll('.qz-opt').forEach(x=>x.classList.toggle('chosen',x===b)); prog(); });
+  document.querySelectorAll('.qz-in').forEach(el=>{
+    const grow=()=>{ if(el.tagName==='TEXTAREA'){ el.style.height='auto'; el.style.height=el.scrollHeight+'px'; } };
+    el.addEventListener('input',()=>{ QZ.answers[+el.dataset.i]=el.value; grow(); prog(); }); grow();
+    if(el.tagName==='INPUT') el.addEventListener('keydown',ev=>{ if(ev.key==='Enter'){ ev.preventDefault(); const all=[...document.querySelectorAll('.qz-in')]; const nx=all[all.indexOf(el)+1]; if(nx) nx.focus(); } });
+  });
+  document.querySelectorAll('.qz-sel').forEach(s=>s.onchange=()=>{ const i=+s.dataset.i, r=+s.dataset.r; const q=QZ.qs[i]; const arr = QZ.answers[i] ||= new Array(q.left.length).fill(null); arr[r] = s.value===''?null:+s.value; prog(); });
+  const submit=()=>{
+    const left = QZ.qs.filter((_,i)=>!qzAnswered(i)).length;
+    const go=()=>{ QZ.submitted=true; renderQuiz(); window.scrollTo(0,0); };
+    if(left) confirmBox(`Submit with ${left} unanswered?`, 'Unanswered questions count as wrong.', go, 'Submit'); else go();
+  };
+  $('#qzSubmit').onclick=submit; $('#qzSubmit2').onclick=submit;
+  prog();
 }
 
 function render(){
@@ -1725,6 +2151,7 @@ function route(){
   if(needSignIn()){ if(!signinStep) renderSignIn(); return; }
   if(location.hash==='#admin'){ renderAdmin(); return; }
   if(location.hash==='#tree'){ renderTree(); window.scrollTo(0,0); return; }
+  if(location.hash==='#quiz'){ S=null; H=null; if(QZ) renderQuiz(); else renderQuizSetup(); window.scrollTo(0,0); return; }
   const h = location.hash.replace('#','');
   let m = h.match(/^set-(\d+)$/);
   if(m && +m[1]>=1 && +m[1]<=SETS.length){ H=null; startSession('set', +m[1]-1); return; }
