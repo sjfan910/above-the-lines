@@ -165,6 +165,61 @@ header.top{display:flex;align-items:center;gap:14px;margin-bottom:22px}
 .trace.off{border-color:var(--orange)}
 .trace.off .tr-in{color:var(--orange-2)}
 .trace-card .qnum small{color:var(--orange)}
+.treecard{display:flex;flex-direction:column}
+.treeicon{width:120px;color:var(--electric-2);margin-top:6px;opacity:.9}
+.tbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.tbar input{flex:1;min-width:220px;max-width:380px;background:var(--mid-0);border:2px solid var(--mid-3);color:var(--text);border-radius:12px;padding:11px 14px;font:inherit;font-size:15px;outline:none}
+.tbar input:focus{border-color:var(--electric);box-shadow:0 0 0 4px rgba(31,139,255,.18)}
+.tbar input.bad{border-color:var(--orange)}
+.tlegend{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--muted)}
+.lg{display:inline-block;width:12px;height:12px;border-radius:4px;margin-left:8px}.lg.on{background:var(--electric)}.lg.off{background:var(--mid-4)}
+.tinfo{position:sticky;top:8px;z-index:6;background:linear-gradient(180deg,#14205a,#101a4b);border:1px solid var(--electric);border-radius:16px;padding:14px 16px;margin-bottom:14px;box-shadow:0 14px 40px rgba(0,0,0,.45)}
+.ti-name{font-family:'Space Grotesk';font-size:20px;font-weight:700}
+.ti-sub{font-size:13px;color:var(--muted);margin:2px 0 10px}
+.ti-grid{display:grid;grid-template-columns:70px 1fr;gap:6px 10px;align-items:baseline;font-size:14px;margin-bottom:10px}
+.ti-grid>span{font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--dim)}
+.tlink{border:0;background:var(--mid-3);color:var(--text);border-radius:8px;padding:3px 9px;margin:2px 6px 2px 0;font:inherit;font-size:13px;cursor:pointer}
+.tlink:hover{background:var(--electric);color:#fff}
+.tline{background:var(--mid-2);border:1px solid var(--mid-3);border-radius:16px;margin-bottom:14px;overflow:hidden}
+.tline.active{border-color:var(--electric)}
+.tline-h{display:flex;gap:12px;align-items:baseline;padding:12px 16px;border-bottom:1px solid var(--mid-3)}
+.tline-h .ord{font-size:11px;font-weight:700;letter-spacing:1.2px;color:var(--orange);text-transform:uppercase}
+.tline-h b{font-family:'Space Grotesk';font-size:16px}
+.tscroll{overflow-x:auto;padding:16px 10px 18px;-webkit-overflow-scrolling:touch}
+.tnode{display:inline-flex;flex-direction:column;align-items:center;gap:2px;max-width:150px;padding:8px 10px;border-radius:12px;border:1.5px solid var(--mid-4);background:var(--mid-1);color:var(--text);cursor:pointer;font:inherit;transition:.15s}
+.tnode b{font-size:13px;font-weight:600;line-height:1.25}
+.tnode small{font-size:10.5px;color:var(--muted);line-height:1.2}
+.tnode.onlist{border-color:rgba(31,139,255,.65);background:linear-gradient(180deg,#13235f,#0e1846)}
+.tnode.off b{color:#c3cbee}
+.tnode:hover{border-color:var(--electric-2)}
+.tnode.sel{border-color:var(--orange);box-shadow:0 0 0 3px rgba(255,138,31,.35);background:#2a1d10}
+.tnode.rel{border-color:var(--electric-2);box-shadow:0 0 0 2px rgba(76,195,255,.25)}
+.tnode.dim{opacity:.38}
+/* chart: Big on top, Littles below, connector lines */
+.tchart{display:inline-block;min-width:100%}
+.tchart ul{position:relative;display:flex;justify-content:center;padding:18px 0 0;margin:0}
+.tchart>ul{padding-top:0}
+.tchart li{list-style:none;position:relative;display:flex;flex-direction:column;align-items:center;padding:18px 5px 0}
+.tchart>ul>li{padding-top:0}
+.tchart li::before,.tchart li::after{content:'';position:absolute;top:0;right:50%;width:50%;height:18px;border-top:2px solid var(--mid-4)}
+.tchart li::after{right:auto;left:50%;border-left:2px solid var(--mid-4)}
+.tchart li:only-child::before,.tchart li:only-child::after{display:none}
+.tchart li:only-child{padding-top:18px}
+.tchart li:only-child::after{display:block;border-top:0;left:50%;width:0}
+.tchart li:first-child::before,.tchart li:last-child::after{border:0 none}
+.tchart li:last-child::before{border-right:2px solid var(--mid-4);border-radius:0 8px 0 0}
+.tchart li:first-child::after{border-radius:8px 0 0 0}
+.tchart>ul>li::before,.tchart>ul>li::after{display:none}
+.tchart>ul>li{padding-top:0}
+.tchart ul ul::before{content:'';position:absolute;top:0;left:50%;height:18px;border-left:2px solid var(--mid-4)}
+/* list: indented outline */
+.tlist ul{margin:0;padding-left:22px;border-left:2px solid var(--mid-3)}
+.tlist>ul{padding-left:0;border-left:0}
+.tlist li{list-style:none;padding:5px 0;position:relative}
+.tlist ul ul>li::before{content:'';position:absolute;left:-22px;top:24px;width:18px;border-top:2px solid var(--mid-3)}
+.tlist .tnode{flex-direction:row;align-items:baseline;gap:8px;max-width:none;text-align:left}
+.tfoot{font-size:12px;margin-top:6px}
+@media (max-width:620px){ .tbar input{max-width:none} .tlegend{display:none} }
 .switch{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;user-select:none}
 .switch input{position:absolute;opacity:0;width:0;height:0}
 .switch i{position:relative;width:38px;height:22px;border-radius:99px;background:var(--mid-3);border:1px solid var(--mid-4);transition:.15s;flex:none}
@@ -598,6 +653,12 @@ function renderHome(){
         <div class="meta">Rounds of 10 pulled from every set</div>${pbar(bg)}
       </button>
     </div>
+    <div class="sechead"><h2>Family Tree</h2><span>Every Big → Little line</span></div>
+    <div class="grid"><button class="set treecard" id="treeCard">
+      <div class="ord">Bigs &amp; Littles</div><h3>Family Tree</h3>
+      <div class="meta">${TREE.roots.length} lines · ${TREE.all.length} people · search by name</div>
+      <svg viewBox="0 0 120 44" class="treeicon" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M60 10v8M30 18h60M30 18v8M60 18v8M90 18v8M90 32v4M78 36h24M78 36v2M102 36v2"/></g><g fill="currentColor"><circle cx="60" cy="7" r="5"/><circle cx="30" cy="29" r="4"/><circle cx="60" cy="29" r="4"/><circle cx="90" cy="29" r="4"/><circle cx="78" cy="40" r="3"/><circle cx="102" cy="40" r="3"/></g></svg>
+    </button></div>
     <div class="sechead"><h2>History Sheets</h2><span>Fill in each page where the text sits</span></div>
     <div class="grid">${sheetCardsHTML()}</div>
     <div class="foot"><span>${USER?'Progress syncs to your account across devices.':'Progress is saved in this browser only.'}</span><button class="btn ghost small" id="resetAll">Reset all progress</button></div>`;
@@ -605,6 +666,7 @@ function renderHome(){
   document.querySelectorAll('.set[data-all]').forEach(b=>b.onclick=()=>{ location.hash=b.dataset.all; });
   $('#optBigsHome').onchange=ev=>{ prefs.bigs=ev.target.checked; save(); };
   document.querySelectorAll('.sheetcard').forEach(b=>b.onclick=()=>{ location.hash='sheet-'+b.dataset.sheet; });
+  $('#treeCard').onclick=()=>{ location.hash='tree'; };
   bindAccountBar();
   $('#resetAll').onclick=()=>confirmBox('Reset all progress?','Every set goes back to "not studied".',()=>{ prog={}; save(); SHS={vals:{},best:{},mode:SHS.mode}; shSave(); render(); });
 }
@@ -872,6 +934,89 @@ document.addEventListener('keydown', ev=>{
   else if(ev.key==='1'){ fcMark(false); }
   else if(ev.key==='2'){ fcMark(true); }
 });
+
+/* ---------- family tree (Bigs → Littles) ---------- */
+const TREE = {"roots": ["Nick Muir", "Chance O’Donnell", "Ethan Asbell", "JJ Hines", "Danny Mejia", "Christian Lindler", "Zach Harrison", "Andy Burgess", "Bobby Blum", "Lee Johnson", "Sam Beagle", "Brendan Sullivan", "Ian Hennessy", "Jake Sherwood", "Matthew Seifert", "Sebastian Ortiz", "Andrew Pietkiewicz", "Jack Jordan", "Sebastian Stephens", "David Morris", "Ezra Mahle", "Greg Provorovsky", "Ollie Davidson", "Reuben Covey"], "kids": {"Maximus Hunt Stetter": ["Preston Emmett Barnett"], "Samuel Luke Bueno": ["JP Bierman", "Joseph Warren Skidmore"], "Admiral Robert Anson Anopolsky": ["John Tiller Williams", "Jonathan Cheng"], "Cohen Sisler": ["Lucas Federico"], "Kieran Kelly": ["Noah Musibay"], "Chance O’Donnell": ["Charles Betts Holloway IV", "Michael Louis Mangione", "Remington Robert Bianchi", "Robert Hayes Price"], "Christian Lindler": ["Calvin Peter DiPrete", "Lucas from Miami"], "Wyatt Tan": ["Ben Gotlieb", "Michael Tokuda"], "Nick Muir": ["Bailey Gilbert", "Eli Johnson", "Pablo Alvarez Barboza"], "Andrew Pietkiewicz": ["Nathan Edward DeLuryea"], "Lucas from Miami": ["Mac O'Leary"], "Ethan Asbell": ["Ser Chase Andrew Renick", "Troy Emery Wilson"], "Ben Gotlieb": ["Javier Garcia"], "Brendan Sullivan": ["Sandon Patrick Brown"], "Lee Johnson": ["Aidan Jeffrey Riker", "John Ryan Halligan"], "Gael Albarran": ["Lewis Fan", "Luke Puttnam"], "Oliver Thor Sugino Begali": ["Simon Hogan"], "Pierce Henry": ["Sam Gaeta"], "Dominic Slovisky": ["Abraham Thomas"], "Andrew Belli": ["Matthew Stephen Suchocki Shayne"], "Elijah Andrey Paltarak": ["Kevin Corriher"], "Bradley Alan Marshburn": ["Connor Britt"], "Zach Harrison": ["Finn Moynahan", "Tyler James Robert Sleep", "Tyler Stephens", "Zachary Harris Keschner"], "Boon": ["Seamus McNamara"], "Ezra Mahle": ["Chris Fornasiero"], "Lucas Guarenti Zangari": ["Andrew Ender Deniz", "Andrew Powers Best"], "Preston Emmett Barnett": ["Ryan Deal"], "Ian Hennessy": ["Evan Sigman", "Kevin Michael Dunne"], "Nathan Edward DeLuryea": ["Jerry Gore"], "Eli Johnson": ["Aiden Christopher McDonald", "Arnav Mishra", "Samuel Luke Bueno"], "Cameron David Jackson": ["Ashwin Murlikrishnan", "Drew Johnson"], "Greyson Scott McReynolds": ["Admiral Robert Anson Anopolsky", "Cambron William Berry", "Gael Albarran"], "Jack Jordan": ["Dominic Slovisky"], "Tate Douglas O'Leary": ["Aneesh Chintala"], "Simon Hogan": ["Tony Gabrik"], "Cambron William Berry": ["Aaron Staulcup"], "Tyler James Robert Sleep": ["Forrest Briesacher", "Sean"], "Michael Louis Mangione": ["Cameron David Jackson", "Stephen Neil Leach"], "Jai Ronen Arieh": ["Pierce Henry", "Rory Camp"], "Pablo Alvarez Barboza": ["Jayson Lior Faupel", "Kyler Luna"], "Noah Gonzalo Ocampo": ["Branden Beladi", "Ethan Jimenez", "Luke Slatt"], "Emmett Somers": ["Grayson Allen", "Mason-Edward Johnson"], "Danny Mejia": ["Connor Barath", "Noah Gonzalo Ocampo"], "Randy Cho": ["Wyatt Tan"], "Reuben Covey": ["Owen Alexander Seibold"], "Sebastian Ortiz": ["Ben Cl", "Oliver Thor Sugino Begali"], "John Ryan Halligan": ["Cohen Sisler", "Vincent Fu"], "Stephen Neil Leach": ["Joel Sorenson"], "Matthew Seifert": ["Andrew Belli", "Ryan Menghi"], "Mac O'Leary": ["Andrew Zverkov"], "Sam Beagle": ["Brandon Brigner", "Cole Williams"], "Calvin Peter DiPrete": ["Nikhil Nishad Chikhliker"], "Drew Johnson": ["Kaden Korn"], "Youso Lee": ["Miquel Alomar"], "Mason-Edward Johnson": ["Jonah Weiss"], "Brandon Brigner": ["Youso Lee"], "Andy Burgess": ["Randy Cho"], "Jake Harrison Caravano": ["Alec Covarrubias"], "Miquel Alomar": ["Jackson Story"], "Adam Gromatzky": ["Logan Spuhler"], "Bailey Gilbert": ["Nathan Taylor Davis II"], "Nikhil Nishad Chikhliker": ["Arthur Kawamura"], "Jake Sherwood": ["Lucas Guarenti Zangari"], "Evan Sigman": ["Tate Douglas O'Leary"], "Connor Barath": ["Boon"], "JJ Hines": ["Elijah Andrey Paltarak", "Greyson Scott McReynolds"], "Troy Emery Wilson": ["Emmett Somers", "Jai Ronen Arieh"], "Bobby Blum": ["Jake Harrison Caravano", "Kieran Kelly"], "Alec Covarrubias": ["Pranit Mishra"], "Nathan Taylor Davis II": ["Rishi Patel"], "Luke Slatt": ["Rylan Chintada"], "Ser Chase Andrew Renick": ["Adam Gromatzky"], "Ollie Davidson": ["Ser Pedro Ititaro Rodelli Kawamura"], "Greg Provorovsky": ["Ilkin Mammadli Parviz Oglu"], "Robert Hayes Price": ["Henry John Poulin"], "Andrew Ender Deniz": ["Theo Chen"], "Sebastian Stephens": ["Bradley Alan Marshburn"], "Sandon Patrick Brown": ["Maximus Hunt Stetter"], "Remington Robert Bianchi": ["Brennen Michael Finch"], "David Morris": ["Ser Mickey Liu"], "Arnav Mishra": ["Hunter Nguyen"], "Matthew Stephen Suchocki Shayne": ["Jodom"], "Kevin Michael Dunne": [], "Aneesh Chintala": [], "Ilkin Mammadli Parviz Oglu": [], "Ryan Deal": [], "Andrew Powers Best": [], "Theo Chen": [], "Owen Alexander Seibold": [], "Ser Pedro Ititaro Rodelli Kawamura": [], "Tony Gabrik": [], "Ben Cl": [], "Arthur Kawamura": [], "Andrew Zverkov": [], "Charles Betts Holloway IV": [], "Henry John Poulin": [], "Brennen Michael Finch": [], "Joel Sorenson": [], "Ashwin Murlikrishnan": [], "Kaden Korn": [], "Noah Musibay": [], "Pranit Mishra": [], "Sean": [], "Forrest Briesacher": [], "Zachary Harris Keschner": [], "Finn Moynahan": [], "Tyler Stephens": [], "Seamus McNamara": [], "Rylan Chintada": [], "Branden Beladi": [], "Ethan Jimenez": [], "Connor Britt": [], "Abraham Thomas": [], "Logan Spuhler": [], "Sam Gaeta": [], "Rory Camp": [], "Jonah Weiss": [], "Grayson Allen": [], "Michael Tokuda": [], "Javier Garcia": [], "Jodom": [], "Ryan Menghi": [], "Lewis Fan": [], "Luke Puttnam": [], "Aaron Staulcup": [], "Jonathan Cheng": [], "John Tiller Williams": [], "Kevin Corriher": [], "Jerry Gore": [], "Chris Fornasiero": [], "Ser Mickey Liu": [], "Rishi Patel": [], "JP Bierman": [], "Joseph Warren Skidmore": [], "Hunter Nguyen": [], "Aiden Christopher McDonald": [], "Kyler Luna": [], "Jayson Lior Faupel": [], "Vincent Fu": [], "Lucas Federico": [], "Aidan Jeffrey Riker": [], "Jackson Story": [], "Cole Williams": []}, "info": {"Owen Alexander Seibold": {"set": "First 10", "n": 1, "ga": "2293"}, "Calvin Peter DiPrete": {"set": "First 10", "n": 2, "ga": "2299"}, "Michael Louis Mangione": {"set": "First 10", "n": 3, "ga": "2300"}, "Robert Hayes Price": {"set": "First 10", "n": 4, "ga": "2306"}, "Sandon Patrick Brown": {"set": "First 10", "n": 5, "ga": "2308"}, "Ser Pedro Ititaro Rodelli Kawamura": {"set": "First 10", "n": 6, "ga": "2310"}, "Bailey Gilbert": {"set": "First 10", "n": 7, "ga": "2311"}, "Greyson Scott McReynolds": {"set": "First 10", "n": 8, "ga": "2314"}, "Tyler Stephens": {"set": "First 10", "n": 9, "ga": "2316"}, "Eli Johnson": {"set": "First 10", "n": 10, "ga": "2317"}, "Lucas Guarenti Zangari": {"set": "Second 10", "n": 1, "ga": "2318"}, "Ben Cl": {"set": "Second 10", "n": 2, "ga": null}, "Jake Harrison Caravano": {"set": "Second 10", "n": 3, "ga": "2320"}, "Ryan Menghi": {"set": "Second 10", "n": 4, "ga": "2322"}, "Charles Betts Holloway IV": {"set": "Second 10", "n": 5, "ga": "2323"}, "Ser Mickey Liu": {"set": "Second 10", "n": 6, "ga": "2326"}, "Brandon Brigner": {"set": "Second 10", "n": 7, "ga": "2327"}, "Ser Chase Andrew Renick": {"set": "Second 10", "n": 8, "ga": "2328"}, "Cameron David Jackson": {"set": "Second 10", "n": 9, "ga": "2329"}, "Henry John Poulin": {"set": "Second 10", "n": 10, "ga": "2330"}, "Pablo Alvarez Barboza": {"set": "Third 10", "n": 1, "ga": "2331"}, "Randy Cho": {"set": "Third 10", "n": 2, "ga": "2332"}, "Zachary Harris Keschner": {"set": "Third 10", "n": 3, "ga": "2333"}, "Aidan Jeffrey Riker": {"set": "Third 10", "n": 4, "ga": "2334"}, "Andrew Belli": {"set": "Third 10", "n": 5, "ga": null}, "Troy Emery Wilson": {"set": "Third 10", "n": 6, "ga": "2336"}, "Ilkin Mammadli Parviz Oglu": {"set": "Third 10", "n": 7, "ga": "2337"}, "Bradley Alan Marshburn": {"set": "Third 10", "n": 8, "ga": "2338"}, "Wyatt Tan": {"set": "Third 10", "n": 9, "ga": "2339"}, "Nikhil Nishad Chikhliker": {"set": "Third 10", "n": 10, "ga": "2340"}, "Kieran Kelly": {"set": "Fourth 10", "n": 1, "ga": "2341"}, "Matthew Stephen Suchocki Shayne": {"set": "Fourth 10", "n": 2, "ga": "2342"}, "Maximus Hunt Stetter": {"set": "Fourth 10", "n": 3, "ga": "2343"}, "Lucas from Miami": {"set": "Fourth 10", "n": 4, "ga": "2344"}, "Dominic Slovisky": {"set": "Fourth 10", "n": 5, "ga": "2345"}, "Samuel Luke Bueno": {"set": "Fourth 10", "n": 6, "ga": "2346"}, "Jayson Lior Faupel": {"set": "Fourth 10", "n": 7, "ga": "2347"}, "John Ryan Halligan": {"set": "Fourth 10", "n": 8, "ga": "2348"}, "Connor Barath": {"set": "Fourth 10", "n": 9, "ga": "2349"}, "Nathan Edward DeLuryea": {"set": "Fourth 10", "n": 10, "ga": "2350"}, "Gael Albarran": {"set": "Fifth 10", "n": 1, "ga": "2351"}, "Cole Williams": {"set": "Fifth 10", "n": 2, "ga": "2352"}, "Noah Gonzalo Ocampo": {"set": "Fifth 10", "n": 3, "ga": "2353"}, "Jai Ronen Arieh": {"set": "Fifth 10", "n": 4, "ga": "2354"}, "Oliver Thor Sugino Begali": {"set": "Fifth 10", "n": 5, "ga": "2355"}, "Tyler James Robert Sleep": {"set": "Fifth 10", "n": 6, "ga": "2356"}, "Elijah Andrey Paltarak": {"set": "Fifth 10", "n": 7, "ga": "2358"}, "Admiral Robert Anson Anopolsky": {"set": "Fifth 10", "n": 8, "ga": "2359"}, "Youso Lee": {"set": "Fifth 10", "n": 9, "ga": "2360"}, "Evan Sigman": {"set": "Fifth 10", "n": 10, "ga": "2361"}, "Nathan Taylor Davis II": {"set": "Sixth 10", "n": 1, "ga": "2362"}, "Kevin Michael Dunne": {"set": "Sixth 10", "n": 2, "ga": "2364"}, "Remington Robert Bianchi": {"set": "Sixth 10", "n": 3, "ga": "2365"}, "Drew Johnson": {"set": "Sixth 10", "n": 4, "ga": "2366"}, "Cambron William Berry": {"set": "Sixth 10", "n": 5, "ga": "2367"}, "Andrew Powers Best": {"set": "Sixth 10", "n": 6, "ga": "2368"}, "Emmett Somers": {"set": "Sixth 10", "n": 7, "ga": "2369"}, "Alec Covarrubias": {"set": "Sixth 10", "n": 8, "ga": "2370"}, "Chris Fornasiero": {"set": "Sixth 10", "n": 9, "ga": "2371"}, "Arnav Mishra": {"set": "Sixth 10", "n": 10, "ga": "2373"}, "Noah Musibay": {"set": "Seventh 10", "n": 1, "ga": "2374"}, "Preston Emmett Barnett": {"set": "Seventh 10", "n": 2, "ga": "2375"}, "Luke Slatt": {"set": "Seventh 10", "n": 3, "ga": "2376"}, "Brennen Michael Finch": {"set": "Seventh 10", "n": 4, "ga": "2377"}, "JP Bierman": {"set": "Seventh 10", "n": 5, "ga": "2378"}, "Pierce Henry": {"set": "Seventh 10", "n": 6, "ga": "2379"}, "Boon": {"set": "Seventh 10", "n": 7, "ga": "2380"}, "Mason-Edward Johnson": {"set": "Seventh 10", "n": 8, "ga": "2381"}, "Mac O'Leary": {"set": "Seventh 10", "n": 9, "ga": "2382"}, "Sean": {"set": "Seventh 10", "n": 10, "ga": "2383"}, "Ben Gotlieb": {"set": "Eighth 10", "n": 1, "ga": "2384"}, "Kaden Korn": {"set": "Eighth 10", "n": 2, "ga": "2385"}, "Jodom": {"set": "Eighth 10", "n": 3, "ga": "2386"}, "Simon Hogan": {"set": "Eighth 10", "n": 4, "ga": "2387"}, "Tate Douglas O'Leary": {"set": "Eighth 10", "n": 5, "ga": "2388"}, "Pranit Mishra": {"set": "Eighth 10", "n": 6, "ga": "2389"}, "Cohen Sisler": {"set": "Eighth 10", "n": 7, "ga": "2390"}, "Andrew Ender Deniz": {"set": "Eighth 10", "n": 8, "ga": "2391"}, "John Tiller Williams": {"set": "Eighth 10", "n": 9, "ga": "2392"}, "Rishi Patel": {"set": "Eighth 10", "n": 10, "ga": "2393"}, "Miquel Alomar": {"set": "Ninth 10", "n": 1, "ga": "2394"}, "Adam Gromatzky": {"set": "Ninth 10", "n": 2, "ga": null}, "Finn Moynahan": {"set": "Ninth 10", "n": 3, "ga": "2396"}, "Stephen Neil Leach": {"set": "Ninth 10", "n": 4, "ga": "2397"}, "Aiden Christopher McDonald": {"set": "Ninth 10", "n": 5, "ga": "2398"}, "Joseph Warren Skidmore": {"set": "Ninth 10", "n": 6, "ga": "2399"}, "Luke Puttnam": {"set": "Ninth 10", "n": 7, "ga": "2400"}, "Jonathan Cheng": {"set": "Ninth 10", "n": 8, "ga": "2401"}, "Michael Tokuda": {"set": "Ninth 10", "n": 9, "ga": null}, "Caden Bryans": {"set": "Ninth 10", "n": 10, "ga": "2403"}, "Branden Beladi": {"set": "Ninth 10", "n": 11, "ga": null}}, "aliases": {"Aiden McDonald": "Aiden Christopher McDonald", "Andrew Best": "Andrew Powers Best", "Andrew Deniz": "Andrew Ender Deniz", "Boon Harsdorf": "Boon", "Brennen Finch": "Brennen Michael Finch", "Calvin DiPrete": "Calvin Peter DiPrete", "Cambron Berry": "Cambron William Berry", "Cameron Jackson": "Cameron David Jackson", "Chase Renick": "Ser Chase Andrew Renick", "Emmett Sommers": "Emmett Somers", "Greyson McReynolds": "Greyson Scott McReynolds", "Hayes Price": "Robert Hayes Price", "Henry Poulin": "Henry John Poulin", "Jack Odom": "Jodom", "Jack Williams": "John Tiller Williams", "Jai Arieh": "Jai Ronen Arieh", "Jake Caravano": "Jake Harrison Caravano", "Jayson Faupel": "Jayson Lior Faupel", "Joseph Skidmore": "Joseph Warren Skidmore", "Lucas Zangari": "Lucas Guarenti Zangari", "Mac O’Leary": "Mac O'Leary", "Matt Shayne": "Matthew Stephen Suchocki Shayne", "Mike Mangione": "Michael Louis Mangione", "Nikhil Chikhliker": "Nikhil Nishad Chikhliker", "Noah Ocampo": "Noah Gonzalo Ocampo", "Preston Barnett": "Preston Emmett Barnett", "Robert Anopolsky": "Admiral Robert Anson Anopolsky", "Ryan Halligan": "John Ryan Halligan", "Sam Bueno": "Samuel Luke Bueno", "Samuel Bueno": "Samuel Luke Bueno", "Sandon Brown": "Sandon Patrick Brown", "Sean Carmody": "Sean", "Stephen Leach": "Stephen Neil Leach", "Tate O’Leary": "Tate Douglas O'Leary", "Taylor Davis": "Nathan Taylor Davis II", "Troy Wilson": "Troy Emery Wilson", "Tyler Sleep": "Tyler James Robert Sleep", "Luke Slattery": "Luke Slatt", "Remi Bianchi": "Remington Robert Bianchi", "Danny Meija": "Danny Mejia", "Ian Hennessey": "Ian Hennessy", "Pablo Alvarez": "Pablo Alvarez Barboza", "Max Stetter": "Maximus Hunt Stetter", "Oliver Thor": "Oliver Thor Sugino Begali", "Lucas Pozzobon": "Lucas from Miami", "Mason Johnson": "Mason-Edward Johnson"}, "ga": {"Kyler Luna": "2372", "Ian Hennessy": "2315"}};
+TREE.big = {}; for(const b in TREE.kids) TREE.kids[b].forEach(l=>TREE.big[l]=b);
+TREE.rootOf = n => { while(TREE.big[n]) n = TREE.big[n]; return n; };
+TREE.size = n => 1 + (TREE.kids[n]||[]).reduce((a,k)=>a+TREE.size(k),0);
+TREE.all = [...new Set([...TREE.roots, ...Object.keys(TREE.big)])];
+let TV = { sel:null, view: (window.innerWidth<620?'list':'chart') };
+const tid = n => 'tn-'+[...n].map(c=>c.charCodeAt(0).toString(36)).join('');
+function nodeSub(n){
+  const i = TREE.info[n];
+  if(i) return `${esc(i.set)} #${i.n}${i.ga?` · ΓΑ ${esc(i.ga)}`:''}`;
+  if(TREE.ga[n]) return `ΓΑ ${esc(TREE.ga[n])} · not on the list`;
+  return 'not on the list';
+}
+function nodeBtn(n){ return `<button class="tnode ${TREE.info[n]?'onlist':'off'}" id="${tid(n)}" data-n="${esc(n)}"><b>${esc(n)}</b><small>${nodeSub(n)}</small></button>`; }
+function chartHTML(n){ const k = TREE.kids[n]||[]; return `<li>${nodeBtn(n)}${k.length?`<ul>${k.map(chartHTML).join('')}</ul>`:''}</li>`; }
+function listHTML(n){ const k = TREE.kids[n]||[]; return `<li>${nodeBtn(n)}${k.length?`<ul>${k.map(listHTML).join('')}</ul>`:''}</li>`; }
+function renderTree(){
+  S = null; H = null;
+  const lines = TREE.roots.map((r,ix)=>`<section class="tline" data-root="${esc(r)}">
+      <div class="tline-h"><span class="ord">Line ${ix+1}</span><b>${esc(r)}</b><span class="muted">${TREE.size(r)} people</span></div>
+      <div class="tscroll"><div class="${TV.view==='chart'?'tchart':'tlist'}"><ul>${(TV.view==='chart'?chartHTML:listHTML)(r)}</ul></div></div>
+    </section>`).join('');
+  const names = [...TREE.all, ...Object.keys(TREE.aliases)].sort((a,b)=>a.localeCompare(b));
+  $('#app').innerHTML = `
+    <div class="lhead"><button class="btn ghost small" id="back">← Home</button><div class="title">Family Tree</div><div class="spacer"></div>
+      <div class="tabs"><button data-tv="chart" class="${TV.view==='chart'?'on':''}">Chart</button><button data-tv="list" class="${TV.view==='list'?'on':''}">List</button></div></div>
+    <div class="tbar">
+      <input id="tsearch" list="tnames" placeholder="Find someone… (nicknames work)" autocomplete="off" spellcheck="false">
+      <datalist id="tnames">${names.map(n=>`<option value="${esc(n)}">`).join('')}</datalist>
+      <span class="muted">${TREE.all.length} people · ${TREE.roots.length} lines</span>
+      <span class="spacer"></span>
+      <span class="tlegend"><i class="lg on"></i>On the study list <i class="lg off"></i>Not on the list</span>
+    </div>
+    <div id="tinfo" class="tinfo" hidden></div>
+    ${lines}
+    <p class="muted tfoot">Top to bottom: Big → Littles. From the Bigs &amp; Littles doc; the same person written differently (nicknames, middle names, typos) is shown once.</p>`;
+  $('#back').onclick=()=>{ location.hash=''; };
+  document.querySelectorAll('[data-tv]').forEach(b=>b.onclick=()=>{ TV.view=b.dataset.tv; renderTree(); if(TV.sel) treeSelect(TV.sel,true); });
+  document.querySelectorAll('.tnode').forEach(b=>b.onclick=()=>treeSelect(b.dataset.n, false));
+  const s=$('#tsearch');
+  const go=()=>{ const q=s.value.trim(); if(!q) return; const n=treeFind(q); if(n){ treeSelect(n,true); s.blur(); } else { s.classList.add('bad'); setTimeout(()=>s.classList.remove('bad'),600); } };
+  s.addEventListener('change',go); s.addEventListener('keydown',ev=>{ if(ev.key==='Enter'){ ev.preventDefault(); go(); } });
+  if(TV.sel) treeSelect(TV.sel,true);
+}
+function treeFind(q){
+  const n = q.toLowerCase().replace(/[’']/g,'').trim();
+  const exact = TREE.all.find(x=>x.toLowerCase().replace(/[’']/g,'')===n) || (Object.keys(TREE.aliases).find(a=>a.toLowerCase().replace(/[’']/g,'')===n) && TREE.aliases[Object.keys(TREE.aliases).find(a=>a.toLowerCase().replace(/[’']/g,'')===n)]);
+  if(exact) return exact;
+  const pool = [...TREE.all, ...Object.keys(TREE.aliases)];
+  const hit = pool.find(x=>x.toLowerCase().replace(/[’']/g,'').includes(n));
+  return hit ? (TREE.aliases[hit]||hit) : null;
+}
+function treeSelect(n, scroll){
+  TV.sel = n;
+  const up=[], down=[]; let c=n; while(TREE.big[c]){ c=TREE.big[c]; up.push(c); }
+  (function d(x){ (TREE.kids[x]||[]).forEach(k=>{ down.push(k); d(k); }); })(n);
+  const root = TREE.rootOf(n), rel = new Set([n,...up,...down]);
+  document.querySelectorAll('.tline').forEach(sec=>{
+    const mine = sec.dataset.root===root; sec.classList.toggle('active', mine);
+    sec.querySelectorAll('.tnode').forEach(b=>{ const m=b.dataset.n; b.classList.toggle('sel', m===n); b.classList.toggle('rel', mine && rel.has(m) && m!==n); b.classList.toggle('dim', mine && !rel.has(m)); });
+  });
+  const big = TREE.big[n], lit = TREE.kids[n]||[], i = TREE.info[n];
+  const link = x => `<button class="tlink" data-n="${esc(x)}">${esc(x)}</button>`;
+  const aka = Object.keys(TREE.aliases).filter(a=>TREE.aliases[a]===n);
+  const inf = $('#tinfo'); inf.hidden = false;
+  inf.innerHTML = `<div class="ti-name">${esc(n)}</div>
+    <div class="ti-sub">${nodeSub(n)}${aka.length?` · also written ${aka.map(esc).join(', ')}`:''}</div>
+    <div class="ti-grid"><span>Big</span><div>${big?link(big):'<span class="muted">none listed</span>'}</div>
+      <span>Littles</span><div>${lit.length?lit.map(link).join(''):'<span class="muted">none listed</span>'}</div>
+      <span>Line</span><div>${link(root)} · ${up.length} generation${up.length===1?'':'s'} down</div></div>
+    ${i?`<button class="btn small" id="tstudy">Study his card →</button>`:''}<button class="btn ghost small" id="tclear">Clear</button>`;
+  inf.querySelectorAll('.tlink').forEach(b=>b.onclick=()=>treeSelect(b.dataset.n,true));
+  $('#tclear').onclick=()=>{ TV.sel=null; inf.hidden=true; document.querySelectorAll('.tnode').forEach(b=>b.classList.remove('sel','rel','dim')); document.querySelectorAll('.tline').forEach(s=>s.classList.remove('active')); };
+  const st=$('#tstudy'); if(st) st.onclick=()=>{
+    const si=SETS.findIndex((s,ix)=>GRP(ix)==='bro' && s.label===i.set);
+    // open that set's flashcards on his card (runs after the router has started the set)
+    window.addEventListener('hashchange', ()=>{ if(!S) return; S.view='cards'; S.fc=null; fcInit(); const k=S.pool.findIndex(p=>p.s===si && p.i===i.n-1); if(k>=0) S.fc.pos=S.fc.order.indexOf(k); render(); }, {once:true});
+    location.hash='set-'+(si+1);
+  };
+  if(scroll){ const el=document.getElementById(tid(n)); if(el) el.scrollIntoView({block:'center', inline:'center', behavior:'smooth'}); }
+}
 
 function render(){
   const h = location.hash.replace('#','');
@@ -1470,7 +1615,7 @@ async function syncNow(opts={}){
 }
 function onRemoteChange(){
   if(signinStep) return;
-  if(!S && !H) render();
+  if(!S && !H && !location.hash.replace('#','')) render();
   else if(H && !(document.activeElement && document.activeElement.classList.contains('blank'))) renderSheet();
 }
 document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState==='visible') syncNow(); else syncNow({keepalive:true}); });
@@ -1579,6 +1724,7 @@ async function renderAdmin(){
 function route(){
   if(needSignIn()){ if(!signinStep) renderSignIn(); return; }
   if(location.hash==='#admin'){ renderAdmin(); return; }
+  if(location.hash==='#tree'){ renderTree(); window.scrollTo(0,0); return; }
   const h = location.hash.replace('#','');
   let m = h.match(/^set-(\d+)$/);
   if(m && +m[1]>=1 && +m[1]<=SETS.length){ H=null; startSession('set', +m[1]-1); return; }
