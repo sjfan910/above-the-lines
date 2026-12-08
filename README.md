@@ -1,21 +1,38 @@
-# Above the Lines · Learn
+# Study Hub
 
-> **Currently open:** the password screen and name sign-in are switched off; progress saves on each device only. To turn them back on, rebuild with `ATL_PASSWORD='<password>' node tools/encrypt.mjs src/app.html index.html` and push.
+Quizlet-style studying for my classes. Open the site, pick a class, then:
 
-Quizlet Learn-style study sets (First 10 → Ninth 10). Each card shows only the number; fill in one box per line from the doc (name, year & major, hometown, title(s), ΓΑ number). Missed cards repeat until each one is right in two separate rounds.
+- **Learn**: each card asks for the answers; misses come back until every card is right in two separate rounds. New cards start with a tracing round (type over the grey text).
+- **Flashcards**: flip, sort into "know it" / "still learning".
+- **Fill-in pages**: *Read* (key terms underlined), *Key words* (fill in the underlined terms), *Full page* (write the whole page from memory, with a word-by-word diff when you check).
+- **Quiz**: multiple choice, matching, short and long written, true/false, filtered by topic.
 
-History Sheets #1–#4 are laid out like the printed pages with fill-in boxes where the text sits. Full sheet mode blanks every line; Key facts mode blanks names, dates and numbers.
+Progress is saved in the browser, separately for each class.
 
-The study content is encrypted (AES-256-GCM, key derived from the password with PBKDF2-SHA256). The page asks for the password and decrypts in the browser; nothing readable is stored in this repo.
+## Classes
 
-## Rebuilding after an edit
+**INTA 2050 · Introduction to Global Development** (Fall 2026): the 17 UN Sustainable Development Goals.
+- Name and goal statement of every SDG, worded as on [sdgs.un.org/goals](https://sdgs.un.org/goals)
+- The Lecture 23 facts for each SDG
+- A description of each SDG (250 words max) with its key terms, targets and indicators underlined
 
-The plain app lives in `src/app.html`, which is git-ignored and must never be committed.
+## Editing
 
 ```
-ATL_PASSWORD='<password>' node tools/encrypt.mjs src/app.html index.html
+src/app.html          shell: Learn engine, class picker, routing
+src/pages.js          fill-in pages
+src/flashcards.js     flashcards
+src/trace.js          tracing round
+src/quiz.js           quiz engine
+src/courses/*.js      one file (plus optional .data.js) per class
 ```
 
-## Accounts & sync
+Build `index.html` after any change, then commit and push (Vercel deploys from `main`):
 
-After unlocking, each person enters their name; a returning name is matched ("Is this you?"). Progress is stored per account in Upstash Redis through `api/atl.js` and syncs across devices. Requests need a token that exists only inside the encrypted app; `api/_auth.json` holds hashes only. `#admin` lists accounts (needs the admin code).
+```
+node tools/build.mjs
+```
+
+### Adding a class
+
+Add `src/courses/<id>.js` that calls `COURSES.push({...})` with `id`, `code`, `name`, `topic`, `term`, optional `exam`, `fields`, `groups`, `sets` (each entry: `id`, `lines:[{t, a}]`, optional `num`, `title`, `html`, `reveal`, `color`), optional `pages` (blocks using `{key term}` markup) and optional `quiz` (`topics`, `items`, `bank()`). See `inta2050.js`.

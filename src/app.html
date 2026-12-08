@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Study Hub</title>
+__HEAD_TAGS__
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+__CSS__
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<div id="modal"></div>
+
+<script>
+/* ================= COURSES ================= */
+const COURSES = [];
+__COURSES__
+
+const LOGO = `<svg viewBox="0 0 24 24" fill="none" stroke="#04102e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="14" height="14" rx="3"/><path d="M7 3h11a3 3 0 0 1 3 3v11"/><path d="M7 13l2.5 2.5L14 11"/></svg>`;
+
+/* ================= STORAGE =================
+   One record per course: {prog:{entryId:{lv,seen,tr}}, sh:{vals,best,mode}, quiz}. Prefs are shared. */
+const STORE = 'studyhub-v1';
+let DB = {courses:{}, prefs:{}};
+try{ const r = localStorage.getItem(STORE); if(r) DB = Object.assign(DB, JSON.parse(r)); }catch(e){}
+let prefs = Object.assign({order:'order', strict:false, trace:true, fcShuffle:false, fcBack:false}, DB.prefs);
+let C = null, CS = null, SETS = [], PAGES = [], prog = {};
+function courseState(id){ const c = DB.courses[id] ||= {}; c.prog ||= {}; c.sh ||= {vals:{}, best:{}, mode:'read'}; return c; }
+function useCourse(id){
+  if(C && C.id===id) return true;
+  const c = COURSES.find(x=>x.id===id); if(!c) return false;
+  C = c; CS = courseState(id); SETS = c.sets; PAGES = c.pages ? c.pages.items : []; prog = CS.prog;
+  S = null; H = null; QZ = null;
+  return true;
+}
+function save(){ DB.prefs = prefs; try{ localStorage.setItem(STORE, JSON.stringify(DB)); }catch(e){} }
+
+/* ================= ENTRIES & FIELDS ================= */
+function fieldsFor(e){
+  const count = {}, seen = {};
+  e.lines.forEach(l=>count[l.t]=(count[l.t]||0)+1);
+  const f = e.lines.map((l,idx)=>{
+    const M = C.fields[l.t] || {label:l.t, ph:''};
+    let label = M.label;
+    if(M.multi && count[l.t]>1) label += ' '+(seen[l.t]=(seen[l.t]||0)+1);
+    return {key:'f'+idx, type:l.t, label, ph:M.ph||'', answer:l.a, long:!!M.long || l.a.length>70, wide:!!(M.wide||M.long) || l.a.length>40};
+  });
+  const small = f.filter(x=>!x.wide);
+  if(small.length%2===1) small[small.length-1].wide = true;
+  return f;
+}
+function pid(s,i){ return SETS[s].entries[i].id || s+'-'+i; }
+function level(s,i){ return (prog[pid(s,i)]||{}).lv||0; }
+function seen(s,i){ return !!(prog[pid(s,i)]||{}).seen; }
+function setLevel(s,i,lv){ prog[pid(s,i)] = {lv, seen:true}; save(); }
+const GRP = s => SETS[s].group;
+function setsIn(g){ return SETS.map((_,s)=>s).filter(s=>GRP(s)===g); }
+function groupOf(g){ return C.groups.find(x=>x.k===g) || {title:g}; }
+function askable(s,i){ return SETS[s].entries[i].lines.length>0; }
+function setLabel(s){ return SETS[s].label; }
+function entryNum(s,i){ const e=SETS[s].entries[i]; return e.num ?? i+1; }
+function entryName(e){ return e.name || e.title || (e.lines[0]||{}).a || ''; }
+function setStats(s){
+  let n=0,m=0,l=0;
+  SETS[s].entries.forEach((_,i)=>{ if(!askable(s,i)) return; n++; const lv=level(s,i); if(lv>=2) m++; else if(seen(s,i)) l++; });
+  return {n,m,l,u:n-m-l};
+}
+function courseStats(c){
+  const st = courseState(c.id), out = {n:0,m:0,l:0};
+  c.sets.forEach(set=>set.entries.forEach(e=>{ if(!e.lines.length) return; out.n++; const p=st.prog[e.id]||{}; if((p.lv||0)>=2) out.m++; else if(p.seen) out.l++; }));
+  return out;
+}
+
+/* ================= GRADING ================= */
+function norm(str, strict){
+  let t = (str||'').replace(/[’‘`]/g,"'").replace(/[“”]/g,'"').replace(/\s+/g,' ').trim();
+  if(strict) return t;
+  t = t.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase()
+       .replace(/&/g,' and ').replace(/[^a-z0-9\s]/g,' ').replace(/\s+/g,' ').trim();
+  return t;
+}
+function lev(a,b){
+  const m=a.length,n=b.length; if(!m) return n; if(!n) return m;
+  let prev=Array.from({length:n+1},(_,j)=>j), cur=new Array(n+1);
+  for(let i=1;i<=m;i++){ cur[0]=i; for(let j=1;j<=n;j++){ cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1)); } [prev,cur]=[cur,prev]; }
+  return prev[n];
+}
+function grade(type, given, answer){
+  const a=norm(answer,prefs.strict), g=norm(given,prefs.strict);
+  if(a===g) return 'ok';
+  if(!prefs.strict && a.replace(/\s/g,'')===g.replace(/\s/g,'')) return 'ok';
+  if(!g) return 'bad';
+  const sim = 1 - lev(a,g)/Math.max(a.length,g.length);
+  return (sim>=0.85 && a.length>=6) ? 'close' : 'bad';
+}
+
+/* ================= HELPERS ================= */
+const $ = s => document.querySelector(s);
+const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function pbar(st){ const m=st.n?st.m/st.n*100:0, l=st.n?st.l/st.n*100:0; return `<div class="pbar"><i class="m" style="width:${m}%"></i><i class="l" style="width:${l}%"></i></div>`; }
+function examHTML(c){
+  if(!c.exam) return '';
+  const now = Date.now(), at = Date.parse(c.exam.at), end = Date.parse(c.exam.end||c.exam.at);
+  if(now > end) return `<span class="examchip past">${esc(c.exam.label)} · done</span>`;
+  const d = Math.ceil((at - now)/86400000), h = Math.round((at-now)/3600000);
+  const when = now >= at ? 'happening now' : h < 24 ? `in ${h} hour${h===1?'':'s'}` : `in ${d} day${d===1?'':'s'}`;
+  return `<span class="examchip">⏳ ${esc(c.exam.label)} · ${when}</span>`;
+}
+function topHTML(title, sub){
+  return `<header class="top"><div class="logo">${LOGO}</div><div><h1>${title}</h1><div class="sub">${sub}</div></div></header>`;
+}
+
+/* ================= LEARN SESSION ================= */
+let S = null; // {mode, setIdx, group, pool:[{s,i}], round, queue, pos, results, phase, view}
+
+function startSession(mode, setIdx, group){
+  group = group || GRP(setIdx);
+  const idxs = mode==='all' ? setsIn(group) : [setIdx];
+  const pool = idxs.flatMap(s=>SETS[s].entries.map((_,i)=>({s,i}))).filter(p=>askable(p.s,p.i));
+  S = {mode, setIdx, group, pool, round:0, queue:[], pos:0, results:[], phase:'answer', view:'learn'};
+  nextRound();
+}
+function remaining(){ return S.pool.filter(p=>level(p.s,p.i)<2); }
+function nextRound(){
+  let rem = remaining();
+  if(!rem.length){ S.phase='done'; render(); return; }
+  const fresh = prefs.trace!==false ? rem.filter(p=>!traced(p.s,p.i)) : [];
+  S.trace = fresh.length>0;
+  if(S.trace) rem = fresh;
+  if(prefs.order==='shuffle') rem = shuffle(rem);
+  if(S.mode==='all') rem = rem.slice(0,10);
+  if(!S.trace) S.round++; S.queue=rem; S.pos=0; S.results=[]; S.phase='answer'; S.grades=null;
+  render();
+}
+__TRACE__
+function cur(){ const p=S.queue[S.pos]; return {p, e:SETS[p.s].entries[p.i]}; }
+
+function check(giveUp){
+  if(S.phase!=='answer') return;
+  const {e} = cur();
+  const grades = {}, given = {};
+  fieldsFor(e).forEach(f=>{
+    const v = giveUp ? '' : ($('#'+f.key)?.value||'');
+    given[f.key]=v; grades[f.key]=grade(f.type,v,f.answer);
+  });
+  const allOk = Object.values(grades).every(g=>g==='ok');
+  S.grades=grades; S.given=given; S.correct=allOk; S.gaveUp=!!giveUp; S.phase='feedback';
+  applyResult(allOk);
+  render();
+}
+function applyResult(ok){
+  const {p} = cur();
+  const before = level(p.s,p.i);
+  setLevel(p.s,p.i, ok ? Math.min(2,before+1) : 0);
+  S.results[S.pos] = ok;
+}
+function override(){
+  if(S.phase!=='feedback' || S.correct) return;
+  const {p} = cur();
+  setLevel(p.s,p.i, Math.min(2,(S.lvBefore||0)+1));
+  S.results[S.pos]=true; S.correct=true; S.overridden=true;
+  render();
+}
+function cont(){
+  if(S.phase!=='feedback') return;
+  S.pos++;
+  if(S.pos>=S.queue.length){ S.phase='summary'; render(); return; }
+  S.phase='answer'; S.grades=null; S.overridden=false; render();
+}
+
+/* ================= VIEWS ================= */
+function renderPicker(){
+  S=null; H=null;
+  const cards = COURSES.map(c=>{
+    const st = courseStats(c);
+    return `<button class="course" data-c="${c.id}">
+      <div class="code">${esc(c.code)}</div><div class="nm">${esc(c.name)}</div>
+      <div class="tp">${esc(c.topic)} · ${esc(c.term)}</div>
+      ${pbar(st)}
+      <div class="row2"><span class="muted" style="font-size:13px">${st.n?Math.round(st.m/st.n*100):0}% mastered</span>${examHTML(c)}</div>
+    </button>`;
+  }).join('');
+  $('#app').innerHTML = `
+    ${topHTML('Study Hub', 'Learn · Flashcards · Fill-in pages · Quiz')}
+    <h2 class="picker-h">Pick a class</h2>
+    <p class="picker-sub">Each class keeps its own progress on this device.</p>
+    <div class="courses">${cards}
+      <div class="course soon"><div style="font-weight:600;color:var(--muted)">More classes</div><div style="font-size:13px;margin-top:4px">New classes show up here as they’re added.</div></div>
+    </div>`;
+  document.querySelectorAll('.course[data-c]').forEach(b=>b.onclick=()=>{ location.hash=b.dataset.c; });
+}
+
+function renderHome(){
+  const all = courseStats(C);
+  const groupTot = g => setsIn(g).reduce((a,s)=>{ const x=setStats(s); a.n+=x.n; a.m+=x.m; a.l+=x.l; return a; }, {n:0,m:0,l:0});
+  const cardFor = (s,k) => {
+    const st=SETS[s], x=setStats(s), done=x.m===x.n, ents=st.entries;
+    return `<button class="set" data-set="${s}">
+      <span class="badge ${done?'done':''}">${done?'Mastered':x.m+'/'+x.n}</span>
+      <div class="ord">Set ${k+1}</div>
+      <h3>${esc(st.label)}</h3>
+      <div class="meta">${esc(entryName(ents[0]))} → ${esc(entryName(ents[ents.length-1]))}</div>
+      ${pbar(x)}
+    </button>`;
+  };
+  const groups = C.groups.map(g=>`
+    <div class="sechead"><h2>${esc(g.title)}</h2><span>${esc(g.sub)}</span></div>
+    <div class="grid">${setsIn(g.k).map(cardFor).join('')}
+      <button class="set all" data-all="${g.k}">
+        <div class="ord">Mixed</div><h3>All ${setsIn(g.k).reduce((a,s)=>a+SETS[s].entries.length,0)} ${esc(g.unit||'cards')}</h3>
+        <div class="meta">Rounds of 10 pulled from every set</div>${pbar(groupTot(g.k))}
+      </button>
+    </div>`).join('');
+  $('#app').innerHTML = `
+    ${topHTML(esc(C.code)+' · '+esc(C.name), `<a href="#" style="color:var(--electric-2);text-decoration:none">← All classes</a> · ${esc(C.topic)}`)}
+    <div class="hero">
+      <div><div class="big">${all.n?Math.round(all.m/all.n*100):0}%</div><div class="lbl">mastered</div></div>
+      <div class="bar">${pbar(all)}
+        <div class="legend"><span class="lm">${all.m} mastered</span><span class="ll">${all.l} learning</span><span>${all.n-all.m-all.l} not studied</span></div>
+      </div>
+      ${C.exam?`<div style="width:100%">${examHTML(C)}</div>`:''}
+    </div>
+    ${C.quiz?`<button class="qzcard" id="quizCard">
+      <div><div class="ord">Test yourself</div><h3>Quiz</h3>
+      <div class="meta">Multiple choice · Matching · Short &amp; long written · True/False</div></div>
+      <span class="btn primary">Start →</span>
+    </button>`:''}
+    ${groups}
+    ${PAGES.length?`<div class="sechead"><h2>${esc(C.pages.title)}</h2><span>${esc(C.pages.sub)}</span></div>
+    <div class="grid pages">${pageCardsHTML()}</div>`:''}
+    <div class="foot"><span>Progress is saved in this browser.</span><button class="btn ghost small" id="resetAll">Reset ${esc(C.code)} progress</button></div>`;
+  document.querySelectorAll('.set[data-set]').forEach(b=>b.onclick=()=>{ location.hash=C.id+'/set-'+(+b.dataset.set+1); });
+  document.querySelectorAll('.set[data-all]').forEach(b=>b.onclick=()=>{ location.hash=C.id+'/all-'+b.dataset.all; });
+  document.querySelectorAll('.pagecard').forEach(b=>b.onclick=()=>{ location.hash=C.id+'/page-'+b.dataset.page; });
+  const qc=$('#quizCard'); if(qc) qc.onclick=()=>{ location.hash=C.id+'/quiz'; };
+  $('#resetAll').onclick=()=>confirmBox(`Reset all ${C.code} progress?`,'Every set goes back to "not studied" and saved page answers are cleared.',()=>{
+    DB.courses[C.id] = {}; const id=C.id; C=null; useCourse(id); save(); render(); });
+}
+
+function headerHTML(){
+  const title = S.mode==='all' ? groupOf(S.group).title+' · All' : groupOf(S.group).title+' · '+setLabel(S.setIdx);
+  return `<div class="lhead">
+    <button class="btn ghost small" id="back">← ${esc(C.code)}</button>
+    <div class="title">${esc(title)}</div>
+    ${S.view==='learn'&&(S.phase==='answer'||S.phase==='feedback') ? `<div class="round">${S.trace?'Tracing':'Round '+S.round}</div>`:''}
+    <div class="spacer"></div>
+    <div class="tabs">
+      <button data-v="learn" class="${S.view==='learn'?'on':''}">Learn</button>
+      <button data-v="cards" class="${S.view==='cards'?'on':''}">Flashcards</button>
+      <button data-v="review" class="${S.view==='review'?'on':''}">Review list</button>
+    </div>
+  </div>`;
+}
+function progressHTML(){
+  const segs = S.queue.map((_,k)=>{
+    if(k<S.results.length && S.results[k]!==undefined) return `<i class="${S.results[k]?'ok':'bad'}"></i>`;
+    return `<i class="${k===S.pos?'cur':''}"></i>`;
+  }).join('');
+  const pool=S.pool, m=pool.filter(p=>level(p.s,p.i)>=2).length, l=pool.filter(p=>level(p.s,p.i)<2&&seen(p.s,p.i)).length;
+  return `<div class="progressrow"><div class="segs">${segs}</div>
+    <div class="counts"><span>Question ${Math.min(S.pos+1,S.queue.length)} of ${S.queue.length}</span><span><b style="color:var(--electric-2)">${m}</b> mastered · <b style="color:var(--orange-2)">${l}</b> learning · ${pool.length-m-l} new</span></div></div>`;
+}
+function bindHeader(){
+  $('#back').onclick=()=>{ location.hash=C.id; };
+  document.querySelectorAll('.lhead .tabs button').forEach(b=>b.onclick=()=>{ S.view=b.dataset.v; render(); });
+}
+/* number + optional title + optional written prompt, shared by Learn and Trace */
+function qHeadHTML(p, e, suffix){
+  return `<div><div class="qnum"><small>${esc(setLabel(p.s))}${suffix?' · '+suffix:''}</small>${e.tag&&e.tag!=='#'?`<span style="font-size:.42em;vertical-align:.9em;margin-right:6px">${esc(e.tag)}</span>`:''}${entryNum(p.s,p.i)}</div>
+    ${e.title?`<div class="qtitle">${esc(e.title)}</div>`:''}</div>`;
+}
+function promptHTML(e){ return e.html ? `<div class="qhtml">${e.html}</div>` : ''; }
+function inputHTML(f, val, fb){
+  const attrs = `id="${f.key}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${fb?'':esc(f.ph)}" ${fb?'disabled':''}`;
+  return f.long ? `<textarea ${attrs} rows="2">${val}</textarea>` : `<input ${attrs} value="${val}">`;
+}
+
+function renderQuestion(){
+  const {p,e} = cur();
+  const fb = S.phase==='feedback';
+  if(!fb) S.lvBefore = level(p.s,p.i);
+  const fds = fieldsFor(e);
+  const fields = fds.map((f,k)=>{
+    const g = fb ? S.grades[f.key] : '';
+    let verdict = '';
+    if(fb){
+      const given = S.given[f.key]||'';
+      const diff = f.long && given.trim() && g!=='ok' ? wordDiffHTML(f.answer, given) : null;
+      const ans = diff ? diff.html : esc(f.answer);
+      if(g==='ok') verdict = `<div class="verdict"><b>✓</b> Correct</div>`;
+      else if(g==='close') verdict = `<div class="verdict"><b>≈</b><span>Almost · <span class="ans">${ans}</span></span></div>`;
+      else verdict = `<div class="verdict"><b>✗</b><span>${given?'':'No answer · '}<span class="ans">${ans}</span></span></div>`;
+    }
+    return `<div class="field ${f.wide?'wide':''} ${g}">
+      <label for="${f.key}"><span class="k">${k+1}</span>${esc(f.label)}</label>
+      ${inputHTML(f, fb ? esc(S.given[f.key]||'') : '', fb)}
+      ${verdict}
+    </div>`;
+  }).join('');
+  const nBox = fds.length;
+  const boxWord = nBox===1 ? 'Fill in 1 box' : `Fill in all ${nBox} boxes`;
+
+  let resultBox='';
+  if(fb){
+    const lvNow = level(p.s,p.i);
+    resultBox = (S.correct
+      ? `<div class="result good"><div class="ic">⚡</div><div><div class="t">${S.overridden?'Counted as correct':'Nailed it'}</div><div class="s">${lvNow>=2?'Mastered. It won’t come up again in this set.':'One more correct round to master.'}</div></div></div>`
+      : `<div class="result miss"><div class="ic">🔁</div><div><div class="t">${S.gaveUp?'Here’s the answer':'Not quite'}</div><div class="s">This one comes back next round. ${S.gaveUp?'':'Typo only? Use “I was right”.'}</div></div></div>`)
+      + (e.reveal ? `<div class="reveal">${e.reveal}</div>` : '');
+  }
+  const actions = fb
+    ? `${!S.correct && !S.gaveUp ? '<button class="btn small" id="ovr">I was right</button>':''}
+       <button class="btn primary" id="cont">Continue →</button>
+       <span class="kbd"><kbd>Enter</kbd> to continue</span>`
+    : `<button class="btn primary" id="chk">Check answer</button>
+       <button class="btn ghost" id="dk">Don’t know</button>
+       <span class="kbd"><kbd>Enter</kbd> next box · <kbd>Enter</kbd> on last box checks</span>`;
+
+  return `<div class="card" ${e.color?`style="--c:${e.color}"`:''}>
+    <div class="qtop">${qHeadHTML(p,e)}
+      <div class="qhint">${boxWord}<br><span style="color:var(--dim)">${prefs.strict?'Strict: exact spelling, caps & punctuation':'Caps, punctuation & accents ignored'}</span></div></div>
+    ${fb?'':promptHTML(e)}
+    <div class="fields">${fields}</div>
+    ${resultBox}
+    <div class="actions">${actions}</div>
+  </div>`;
+}
+
+function renderLearn(){
+  let body='';
+  if(S.trace && S.phase==='answer'){
+    body = progressHTML() + renderTrace();
+  } else if(S.phase==='answer'||S.phase==='feedback'){
+    body = progressHTML() + renderQuestion();
+  } else if(S.phase==='summary'){
+    const rowFor = (q, sm, tag) => { const e=SETS[q.s].entries[q.i];
+      return `<div class="row"><div class="n">${entryNum(q.s,q.i)}</div><div><div class="nm">${esc(entryName(e))}</div><div class="sm">${S.mode==='all'?esc(setLabel(q.s))+' · ':''}${sm}</div></div>${tag}</div>`; };
+    if(S.trace){
+      const more = S.pool.filter(q=>!traced(q.s,q.i)).length;
+      body = `<div class="card sum"><h2>Traced ${S.queue.length} card${S.queue.length===1?'':'s'}</h2>
+        <p>${more ? `${more} more to trace, then the quiz rounds start.` : 'Now quiz yourself: same cards, no grey text.'}</p>
+        <div class="list">${S.queue.map(q=>rowFor(q,'traced','<span class="lvl n">Traced</span>')).join('')}</div>
+        <div class="actions"><button class="btn primary" id="nextR">${more?'Keep tracing →':'Start quizzing →'}</button><span class="kbd"><kbd>Enter</kbd></span></div></div>`;
+    } else {
+      const ok = S.results.filter(Boolean).length, rem = remaining().length;
+      const rows = S.queue.map((q,k)=>{ const lv=level(q.s,q.i);
+        return rowFor(q, S.results[k]?'✓ correct':'✗ missed', lv>=2?'<span class="lvl m">Mastered</span>':(S.results[k]?'<span class="lvl l">Familiar</span>':'<span class="lvl l">Still learning</span>')); }).join('');
+      body = `<div class="card sum"><h2>Round ${S.round} done</h2>
+        <p>${ok} / ${S.queue.length} correct this round · ${rem} left to master</p>
+        ${progressBlock()}
+        <div class="list">${rows}</div>
+        <div class="actions"><button class="btn primary" id="nextR">Continue to round ${S.round+1} →</button><span class="kbd"><kbd>Enter</kbd></span></div></div>`;
+    }
+  } else if(S.phase==='done'){
+    const nextSet = S.mode==='set' && S.setIdx+1<SETS.length && GRP(S.setIdx+1)===GRP(S.setIdx) ? S.setIdx+1 : null;
+    body = `<div class="card sum" style="text-align:center">
+      <div class="confetti">🏆</div><h2>${S.mode==='all'?'Everything mastered':esc(setLabel(S.setIdx))+' mastered'}</h2>
+      <p>All ${S.pool.length} answered correctly in two separate rounds.</p>
+      <div class="actions" style="justify-content:center">
+        <button class="btn" id="again">Study again from scratch</button>
+        ${nextSet!==null?`<button class="btn orange" id="nextSet">Next: ${esc(setLabel(nextSet))} →</button>`:''}
+        <button class="btn ghost" id="home">${esc(C.code)} home</button>
+      </div></div>`;
+  }
+  return headerHTML() + body;
+}
+function progressBlock(){
+  const pool=S.pool, n=pool.length, m=pool.filter(p=>level(p.s,p.i)>=2).length, l=pool.filter(p=>level(p.s,p.i)<2&&seen(p.s,p.i)).length;
+  return `${pbar({n,m,l})}<div class="legend"><span class="lm">${m} mastered</span><span class="ll">${l} learning</span><span>${n-m-l} new</span></div>`;
+}
+
+function renderReview(){
+  const sets = S.mode==='all' ? setsIn(S.group) : [S.setIdx];
+  const html = sets.map(s=>`
+    ${S.mode==='all'?`<h3 style="font-family:'Space Grotesk';margin:18px 0 10px;color:var(--orange)">${esc(setLabel(s))}</h3>`:''}
+    <div class="rev">${SETS[s].entries.map((e,i)=>`
+      <div class="rcard" ${e.color?`style="border-left:5px solid ${e.color}"`:''}><div class="n">${entryNum(s,i)}</div><div>
+        ${e.title?`<div class="nm">${esc(e.title)}</div>`:''}
+        ${e.reveal ? `<div class="rh">${e.reveal}</div>` : fieldsFor(e).map(f=> f.type==='name'
+          ? `<div class="nm">${esc(f.answer)}</div>`
+          : `<div class="ln"><span>${esc(f.label)}</span>${esc(f.answer)}</div>`).join('')}
+      </div></div>`).join('')}</div>`).join('');
+  return headerHTML() + `
+    <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:14px">
+      <label class="toggle"><input type="checkbox" id="optShuffle" ${prefs.order==='shuffle'?'checked':''}> Shuffle question order</label>
+      <label class="toggle"><input type="checkbox" id="optStrict" ${prefs.strict?'checked':''}> Strict grading (exact caps & punctuation)</label>
+      <label class="toggle"><input type="checkbox" id="optTrace" ${prefs.trace!==false?'checked':''}> Trace new cards first</label>
+      <span class="spacer"></span>
+      <button class="btn small" id="resetSet">Reset ${S.mode==='all'?'all':'this set'}</button>
+    </div>` + html;
+}
+
+__FLASHCARDS__
+__PAGES__
+__QUIZ__
+function render(){
+  if(!C){ renderPicker(); return; }
+  if(!S){ renderHome(); return; }
+  $('#app').innerHTML = S.view==='review' ? renderReview() : S.view==='cards' ? renderCards() : renderLearn();
+  bindHeader();
+  if(S.view==='cards'){ bindCards(); return; }
+  if(S.view==='review'){
+    $('#optShuffle').onchange=e=>{ prefs.order=e.target.checked?'shuffle':'order'; save(); };
+    $('#optStrict').onchange=e=>{ prefs.strict=e.target.checked; save(); };
+    $('#optTrace').onchange=e=>{ prefs.trace=e.target.checked; save(); };
+    $('#resetSet').onclick=()=>confirmBox('Reset progress?','These cards go back to "new" and Learn restarts at round 1.',()=>{
+      S.pool.forEach(p=>delete prog[pid(p.s,p.i)]); save(); startSession(S.mode,S.setIdx,S.group); S.view='learn'; render(); });
+    return;
+  }
+  if(S.trace && S.phase==='answer'){ bindTrace(); return; }
+  if(S.phase==='answer'){
+    const inputs=[...document.querySelectorAll('.field input:not(:disabled), .field textarea:not(:disabled)')];
+    inputs.forEach((inp,k)=>{
+      if(inp.tagName==='TEXTAREA'){ const grow=()=>{ inp.style.height='auto'; inp.style.height=inp.scrollHeight+'px'; }; inp.addEventListener('input',grow); grow(); }
+      inp.addEventListener('keydown',ev=>{
+        if(ev.key==='Enter'){ ev.preventDefault(); ev.stopPropagation(); if(k<inputs.length-1) inputs[k+1].focus(); else check(false); }
+      });
+    });
+    if(inputs[0]) inputs[0].focus();
+    $('#chk').onclick=()=>check(false);
+    $('#dk').onclick=()=>check(true);
+  } else if(S.phase==='feedback'){
+    document.querySelectorAll('.field textarea').forEach(t=>{ t.style.height='auto'; t.style.height=t.scrollHeight+'px'; });
+    $('#cont').onclick=cont; $('#cont').focus();
+    const o=$('#ovr'); if(o) o.onclick=override;
+  } else if(S.phase==='summary'){
+    $('#nextR').onclick=nextRound; $('#nextR').focus();
+  } else if(S.phase==='done'){
+    $('#again').onclick=()=>{ S.pool.forEach(p=>delete prog[pid(p.s,p.i)]); save(); startSession(S.mode,S.setIdx,S.group); };
+    const ns=$('#nextSet'); if(ns) ns.onclick=()=>{ location.hash=C.id+'/set-'+(S.setIdx+2); };
+    $('#home').onclick=()=>{ location.hash=C.id; };
+  }
+}
+
+function confirmBox(title,msg,onYes,yesLabel){
+  $('#modal').innerHTML=`<div class="modal"><div class="box"><h3>${esc(title)}</h3><p>${esc(msg)}</p>
+    <div class="actions" style="margin:0"><button class="btn orange" id="yes">${esc(yesLabel||'Reset')}</button><button class="btn ghost" id="no">Cancel</button></div></div></div>`;
+  $('#no').onclick=()=>$('#modal').innerHTML='';
+  $('#yes').onclick=()=>{ $('#modal').innerHTML=''; onYes(); };
+}
+
+/* ================= ROUTING =================
+   #                    → pick a class
+   #<course>            → class home
+   #<course>/set-N      · #<course>/all-<group> · #<course>/page-N · #<course>/quiz */
+function route(){
+  const h = decodeURIComponent(location.hash.replace(/^#\/?/,''));
+  const [cid, sub=''] = h.split('/');
+  window.scrollTo(0,0);
+  if(!cid || !useCourse(cid)){ C=null; S=null; H=null; if(cid) history.replaceState(null,'',location.pathname); renderPicker(); return; }
+  let m;
+  if(sub==='quiz' && C.quiz){ S=null; H=null; if(QZ) renderQuiz(); else renderQuizSetup(); return; }
+  if((m = sub.match(/^set-(\d+)$/)) && +m[1]>=1 && +m[1]<=SETS.length){ H=null; QZ=null; startSession('set', +m[1]-1); return; }
+  if((m = sub.match(/^all-(\w+)$/)) && setsIn(m[1]).length){ H=null; QZ=null; startSession('all', null, m[1]); return; }
+  if((m = sub.match(/^page-(\d+)$/)) && page(+m[1])){ S=null; QZ=null; startSheet(+m[1]); return; }
+  S=null; H=null; QZ=null; renderHome();
+}
+window.addEventListener('hashchange', route);
+document.addEventListener('keydown', ev=>{
+  if(ev.key!=='Enter' || !S || S.view!=='learn') return;
+  if(document.activeElement && document.activeElement.tagName==='BUTTON') return;
+  if(S.phase==='feedback'){ ev.preventDefault(); cont(); }
+  else if(S.phase==='summary'){ ev.preventDefault(); nextRound(); }
+});
+route();
+</script>
+</body>
+</html>
