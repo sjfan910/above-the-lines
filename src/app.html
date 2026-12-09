@@ -48,7 +48,8 @@ function fieldsFor(e){
     const M = C.fields[l.t] || {label:l.t, ph:''};
     let label = M.label;
     if(M.multi && count[l.t]>1) label += ' '+(seen[l.t]=(seen[l.t]||0)+1);
-    return {key:'f'+idx, type:l.t, label, ph:M.ph||'', answer:l.a, long:!!M.long || l.a.length>70, wide:!!(M.wide||M.long) || l.a.length>40};
+    const accept = String(l.a).split('|'), answer = accept[0];
+    return {key:'f'+idx, type:l.t, label, ph:M.ph||'', answer, accept, long:!!M.long || answer.length>70, wide:!!(M.wide||M.long) || answer.length>40};
   });
   const small = f.filter(x=>!x.wide);
   if(small.length%2===1) small[small.length-1].wide = true;
@@ -89,6 +90,10 @@ function lev(a,b){
   let prev=Array.from({length:n+1},(_,j)=>j), cur=new Array(n+1);
   for(let i=1;i<=m;i++){ cur[0]=i; for(let j=1;j<=n;j++){ cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1)); } [prev,cur]=[cur,prev]; }
   return prev[n];
+}
+function gradeAny(f, given){
+  const r = (f.accept||[f.answer]).map(a=>grade(f.type, given, a));
+  return r.includes('ok') ? 'ok' : r.includes('close') ? 'close' : 'bad';
 }
 function grade(type, given, answer){
   const a=norm(answer,prefs.strict), g=norm(given,prefs.strict);
@@ -147,7 +152,7 @@ function check(giveUp){
   const grades = {}, given = {};
   fieldsFor(e).forEach(f=>{
     const v = giveUp ? '' : ($('#'+f.key)?.value||'');
-    given[f.key]=v; grades[f.key]=grade(f.type,v,f.answer);
+    given[f.key]=v; grades[f.key]=gradeAny(f,v);
   });
   const allOk = Object.values(grades).every(g=>g==='ok');
   S.grades=grades; S.given=given; S.correct=allOk; S.gaveUp=!!giveUp; S.phase='feedback';
@@ -205,18 +210,29 @@ function renderHome(){
       <span class="badge ${done?'done':''}">${done?'Mastered':x.m+'/'+x.n}</span>
       <div class="ord">Set ${k+1}</div>
       <h3>${esc(st.label)}</h3>
-      <div class="meta">${esc(entryName(ents[0]))} → ${esc(entryName(ents[ents.length-1]))}</div>
+      <div class="meta">${st.meta ? esc(st.meta) : esc(entryName(ents[0]))+' → '+esc(entryName(ents[ents.length-1]))}</div>
       ${pbar(x)}
     </button>`;
   };
-  const groups = C.groups.map(g=>`
-    <div class="sechead"><h2>${esc(g.title)}</h2><span>${esc(g.sub)}</span></div>
-    <div class="grid">${setsIn(g.k).map(cardFor).join('')}
-      <button class="set all" data-all="${g.k}">
+  const learnGrid = g => `<div class="grid">${setsIn(g.k).map(cardFor).join('')}
+      ${setsIn(g.k).length>1?`<button class="set all" data-all="${g.k}">
         <div class="ord">Mixed</div><h3>All ${setsIn(g.k).reduce((a,s)=>a+SETS[s].entries.length,0)} ${esc(g.unit||'cards')}</h3>
         <div class="meta">Rounds of 10 pulled from every set</div>${pbar(groupTot(g.k))}
-      </button>
-    </div>`).join('');
+      </button>`:''}
+    </div>`;
+  const pagesGrid = sec => pagesIn(sec).length ? `<div class="grid pages">${pageCardsHTML(sec)}</div>` : '';
+  let groups;
+  if(C.home){
+    groups = `<div class="jump">${C.home.map((b,i)=>`<button class="chip" data-jump="${i}">${esc(b.short||b.title)}</button>`).join('')}</div>`
+      + C.home.map((b,i)=>`<section class="area" id="area${i}">
+        <div class="sechead area-h"><h2>${esc(b.title)}</h2><span>${esc(b.sub||'')}</span></div>
+        ${(b.learn||[]).map(k=>{ const g=groupOf(k); return `<div class="subhead"><h3>Learn · ${esc(g.title)}</h3><span>${esc(g.sub||'')}</span></div>${learnGrid(g)}`; }).join('')}
+        ${b.pages && pagesIn(b.pages).length ? `<div class="subhead"><h3>Pages</h3><span>${esc(b.pagesSub||'Read · Key words · Full page')}</span></div>${pagesGrid(b.pages)}` : ''}
+      </section>`).join('');
+  } else {
+    groups = C.groups.map(g=>`<div class="sechead"><h2>${esc(g.title)}</h2><span>${esc(g.sub)}</span></div>${learnGrid(g)}`).join('')
+      + (PAGES.length ? `<div class="sechead"><h2>${esc(C.pages.title)}</h2><span>${esc(C.pages.sub)}</span></div>${pagesGrid('sdg')}` : '');
+  }
   $('#app').innerHTML = `
     ${topHTML(esc(C.code)+' · '+esc(C.name), `<a href="#" style="color:var(--electric-2);text-decoration:none">← All classes</a> · ${esc(C.topic)}`)}
     <div class="hero">
@@ -232,12 +248,11 @@ function renderHome(){
       <span class="btn primary">Start →</span>
     </button>`:''}
     ${groups}
-    ${PAGES.length?`<div class="sechead"><h2>${esc(C.pages.title)}</h2><span>${esc(C.pages.sub)}</span></div>
-    <div class="grid pages">${pageCardsHTML()}</div>`:''}
     <div class="foot"><span>Progress is saved in this browser.</span><button class="btn ghost small" id="resetAll">Reset ${esc(C.code)} progress</button></div>`;
   document.querySelectorAll('.set[data-set]').forEach(b=>b.onclick=()=>{ location.hash=C.id+'/set-'+(+b.dataset.set+1); });
   document.querySelectorAll('.set[data-all]').forEach(b=>b.onclick=()=>{ location.hash=C.id+'/all-'+b.dataset.all; });
   document.querySelectorAll('.pagecard').forEach(b=>b.onclick=()=>{ location.hash=C.id+'/page-'+b.dataset.page; });
+  document.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>{ const el=document.getElementById('area'+b.dataset.jump); if(el) el.scrollIntoView({behavior:'smooth', block:'start'}); });
   const qc=$('#quizCard'); if(qc) qc.onclick=()=>{ location.hash=C.id+'/quiz'; };
   $('#resetAll').onclick=()=>confirmBox(`Reset all ${C.code} progress?`,'Every set goes back to "not studied" and saved page answers are cleared.',()=>{
     DB.courses[C.id] = {}; const id=C.id; C=null; useCourse(id); save(); render(); });
@@ -458,7 +473,7 @@ function route(){
   if(sub==='quiz' && C.quiz){ S=null; H=null; if(QZ) renderQuiz(); else renderQuizSetup(); return; }
   if((m = sub.match(/^set-(\d+)$/)) && +m[1]>=1 && +m[1]<=SETS.length){ H=null; QZ=null; startSession('set', +m[1]-1); return; }
   if((m = sub.match(/^all-(\w+)$/)) && setsIn(m[1]).length){ H=null; QZ=null; startSession('all', null, m[1]); return; }
-  if((m = sub.match(/^page-(\d+)$/)) && page(+m[1])){ S=null; QZ=null; startSheet(+m[1]); return; }
+  if((m = sub.match(/^page-([\w-]+)$/)) && page(m[1])){ S=null; QZ=null; startSheet(m[1]); return; }
   S=null; H=null; QZ=null; renderHome();
 }
 window.addEventListener('hashchange', route);

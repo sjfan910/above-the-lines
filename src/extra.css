@@ -77,3 +77,12 @@ u.kw{text-decoration:underline;text-decoration-color:#1f8bff;text-decoration-thi
 .qz-ctx{display:block;font-size:12px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
 .qz-ctx b{color:var(--muted)}
 .verdict .ans{font-family:inherit;font-size:inherit;font-weight:600;color:var(--text);margin:0}
+/* home grouped by exam part */
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 4px}
+.chip{font:600 13px Inter,sans-serif;padding:7px 12px;border-radius:99px;border:1px solid var(--mid-4);background:var(--mid-2);color:var(--text);cursor:pointer}
+.chip:hover{border-color:var(--electric);color:var(--electric-2)}
+.area{margin-top:34px;padding-top:6px;border-top:1px solid var(--mid-3);scroll-margin-top:12px}
+.area-h h2{font-size:24px}
+.subhead{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:18px 0 10px}
+.subhead h3{font-family:'Space Grotesk';font-size:16px;margin:0;color:var(--orange-2)}
+.subhead span{color:var(--muted);font-size:13px}

@@ -71,11 +71,14 @@ function block(b){
   return '';
 }
 
-function page(n){ return PAGES.find(p=>p.n===n); }
+function page(n){ return PAGES.find(p=>String(p.n)===String(n)); }
+function secOf(pg){ return pg.sec || 'sdg'; }
+function secInfo(k){ return (C.pages.sections||[]).find(x=>x.k===k) || {k, title:C.pages.title, kicker:C.pages.kicker}; }
+function pagesIn(k){ return PAGES.filter(p=>secOf(p)===k); }
 function shKey(){ return H.n+'-'+H.mode; }
 function valKey(){ return shKey()+'-'+H.blanks.length; }
 function startSheet(n){
-  H = { n, mode:CS.sh.mode||'read', blanks:[], peek:false };
+  H = { n:String(n), mode:CS.sh.mode||'read', blanks:[], peek:false };
   renderSheet();
 }
 function renderSheet(){
@@ -83,13 +86,13 @@ function renderSheet(){
   H.blanks=[]; H.peek=false;
   const paper = sh.blocks.map(block).join('');
   const best = CS.sh.best[shKey()], read = H.mode==='read';
-  const i = PAGES.indexOf(sh), prev = PAGES[i-1], next = PAGES[i+1];
+  const SEC = pagesIn(secOf(sh)), si = secInfo(secOf(sh)), i = SEC.indexOf(sh), prev = SEC[i-1], next = SEC[i+1];
   $('#app').innerHTML = `
     <div class="lhead">
       <button class="btn ghost small" id="back">← ${esc(C.code)}</button>
-      <div class="title">${esc(C.pages.title)}</div>
+      <div class="title">${esc(si.title)}</div>
       <div class="spacer"></div>
-      <div class="tabs pgtabs" id="shtabs">${PAGES.map(s=>`<button data-n="${s.n}" class="${s.n===H.n?'on':''}" ${s.color?`style="--c:${s.color}"`:''} title="${esc(s.name)}">${esc(s.tab)}</button>`).join('')}</div>
+      <div class="tabs pgtabs" id="shtabs">${SEC.map(s=>`<button data-n="${s.n}" class="${String(s.n)===H.n?'on':''}" ${s.color?`style="--c:${s.color}"`:''} title="${esc(s.name)}">${esc(s.tab)}</button>`).join('')}</div>
     </div>
     <div class="shbar">
       <div class="tabs" id="shmode">${MODES.map(m=>`<button data-m="${m.k}" class="${H.mode===m.k?'on':''}">${m.label}</button>`).join('')}</div>
@@ -173,13 +176,13 @@ function checkSheet(){
   $('#retry').disabled = ok===H.blanks.length;
   const firstBad=document.querySelector('.paper .blank.bad'); if(firstBad) firstBad.scrollIntoView({block:'center',behavior:'smooth'});
 }
-function pageCardsHTML(){
-  return PAGES.map(s=>{
+function pageCardsHTML(sec){
+  return pagesIn(sec||'sdg').map(s=>{
     const bf=CS.sh.best[s.n+'-full'], bk=CS.sh.best[s.n+'-key'];
     const tag = bf!=null ? `Full ${Math.round(bf*100)}%` : bk!=null ? `Key ${Math.round(bk*100)}%` : 'New';
     return `<button class="set mini pagecard" data-page="${s.n}" ${s.color?`style="--c:${s.color}"`:''}>
       <span class="badge ${bf===1||bk===1?'done':''}">${tag}</span>
-      <div class="ord">${esc(s.n===0?'Overview':C.pages.kicker)}</div><h3>${esc(s.card)}</h3>
+      <div class="ord">${esc(s.n===0?'Overview':secInfo(secOf(s)).kicker||C.pages.kicker)}</div><h3>${esc(s.card)}</h3>
       <div class="meta">${esc(s.name)}</div></button>`;
   }).join('');
 }

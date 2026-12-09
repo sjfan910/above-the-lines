@@ -98,7 +98,7 @@ function gradeQ(q, a){
   if(q.type==='match'){ if(!a) return 0; let k=0; q.key.forEach((r,i)=>{ if(a[i]===r) k++; }); return k/q.key.length; }
   if(q.type==='short'){
     if(q.digits) return (a||'').replace(/\D/g,'')===String(q.ans).replace(/\D/g,'') ? 1 : 0;
-    const g = grade('short', a||'', q.ans); return g==='ok' ? 1 : g==='close' ? 0.99 : 0;
+    const g = gradeAny({type:'short', accept:q.alts||[q.ans]}, a||''); return g==='ok' ? 1 : g==='close' ? 0.99 : 0;
   }
   if(q.type==='long'){ const x=norm(q.ans,false), y=norm(a||'',false); if(!y) return 0; const sim = 1-lev(x,y)/Math.max(x.length,y.length); return sim>=0.97?1:sim>=0.9?0.99:0; }
   return 0;
@@ -130,7 +130,8 @@ function renderQuizSetup(){
   $('#qzGo').onclick=()=>{
     const val = nm => [...document.querySelectorAll(`input[name=${nm}]:checked`)].map(x=>x.value);
     const types=val('qt'), topics=val('qs'), items=val('qi').map(v=>isNaN(+v)?v:+v);
-    if(!types.length||!topics.length||!items.length){ $('#qzErr').textContent=`Pick at least one question type, one topic and one ${Q.itemsLabel.replace(/s$/,'')}.`; return; }
+    const needItems = topics.some(k=>(Q.topics.find(t=>t.k===k)||{}).items);
+    if(!types.length||!topics.length||(needItems && !items.length)){ $('#qzErr').textContent=`Pick at least one question type, one topic and one ${Q.itemsLabel.replace(/s$/,'')}.`; return; }
     CS.quiz={n,types,topics,items}; save();
     QZ = buildQuiz({n,types,topics,items});
     if(!QZ.qs.length){ $('#qzErr').textContent='No questions for that mix. Try adding a topic.'; return; }

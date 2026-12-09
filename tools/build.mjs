@@ -19,10 +19,10 @@ const HEAD_TAGS = `<meta name="description" content="Quizlet-style Learn, flashc
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">`;
 
-// every course: <id>.data.js (if any) then <id>.js
+// every course: all *.data.js files first (shared data), then the course files that use them
 const cdir = new URL('src/courses/', root);
-const files = readdirSync(cdir).filter(f => f.endsWith('.js')).sort((a, b) => {
-  const k = f => f.replace(/\.data\.js$/, '.0').replace(/\.js$/, '.1'); return k(a) < k(b) ? -1 : 1; });
+const files = readdirSync(cdir).filter(f => f.endsWith('.js'))
+  .sort((a, b) => (a.endsWith('.data.js') ? 0 : 1) - (b.endsWith('.data.js') ? 0 : 1) || (a < b ? -1 : 1));
 const courses = files.map(f => R('src/courses/' + f)).join('\n');
 
 const parts = {
