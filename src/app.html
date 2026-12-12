@@ -197,7 +197,13 @@ function override(){
   if(S.phase!=='feedback' || S.correct) return;
   const {p} = cur();
   setLevel(p.s,p.i, Math.min(2,(S.lvBefore||0)+1));
-  S.results[S.pos]=true; S.correct=true; S.overridden=true; S.dread=false;
+  S.results[S.pos]=true; S.correct=true; S.overridden=true; S.dread=false; S.markedWrong=false;
+  render();
+}
+function markWrong(){
+  if(S.phase!=='feedback' || !S.correct) return;
+  const {p} = cur();
+  setLevel(p.s,p.i,0); S.results[S.pos]=false; S.correct=false; S.markedWrong=true; S.overridden=false;
   render();
 }
 function cont(){
@@ -205,7 +211,7 @@ function cont(){
   if(S.dread){ S.phase='retrace'; render(); return; }
   S.pos++;
   if(S.pos>=S.queue.length){ S.phase='summary'; render(); return; }
-  S.phase='answer'; S.grades=null; S.overridden=false; render();
+  S.phase='answer'; S.grades=null; S.overridden=false; S.markedWrong=false; render();
 }
 
 /* ================= VIEWS ================= */
@@ -355,6 +361,8 @@ function renderQuestion(){
     const lvNow = level(p.s,p.i);
     resultBox = (S.correct
       ? `<div class="result good"><div class="ic">⚡</div><div><div class="t">${S.overridden?'Counted as correct':Object.values(S.grades).includes('close')?'Close enough, counted':'Nailed it'}</div><div class="s">${lvNow>=2?'Mastered. It won’t come up again in this set.':'One more correct round to master.'}</div></div></div>`
+      : S.markedWrong
+      ? `<div class="result miss"><div class="ic">🔁</div><div><div class="t">Counted as wrong</div><div class="s">This one comes back next round.</div></div></div>`
       : S.dread
       ? `<div class="result miss"><div class="ic">✍️</div><div><div class="t">${S.gaveUp?'Here’s the answer':'Way off'}</div><div class="s">You’ll trace the answer once before moving on, and it comes back next round.</div></div></div>`
       : `<div class="result miss"><div class="ic">🔁</div><div><div class="t">${S.gaveUp?'Here’s the answer':'Not quite'}</div><div class="s">This one comes back next round. ${S.gaveUp?'':'Typo only? Use “I was right”.'}</div></div></div>`)
@@ -362,6 +370,7 @@ function renderQuestion(){
   }
   const actions = fb
     ? `${!S.correct && !S.gaveUp ? '<button class="btn small" id="ovr">I was right</button>':''}
+       ${S.correct && !S.overridden && Object.values(S.grades).includes('close') ? '<button class="btn small" id="wrong">I was wrong</button>':''}
        <button class="btn primary" id="cont">${S.dread?'Trace it →':'Continue →'}</button>
        <span class="kbd"><kbd>Enter</kbd> to continue</span>`
     : `<button class="btn primary" id="chk">Check answer</button>
@@ -477,6 +486,7 @@ function render(){
     document.querySelectorAll('.field textarea').forEach(t=>{ t.style.height='auto'; t.style.height=t.scrollHeight+'px'; });
     $('#cont').onclick=cont; $('#cont').focus();
     const o=$('#ovr'); if(o) o.onclick=override;
+    const w=$('#wrong'); if(w) w.onclick=markWrong;
   } else if(S.phase==='summary'){
     $('#nextR').onclick=nextRound; $('#nextR').focus();
   } else if(S.phase==='done'){

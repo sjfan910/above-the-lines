@@ -93,7 +93,8 @@ function buildQuiz(cfg, onlyQs){
 }
 
 /* ---------- grading ---------- */
-function gradeQ(q, a){
+function gradeQ(q, a, i){
+  if(i!=null && QZ && QZ.wrong && QZ.wrong[i]) return 0;   // you marked a close answer as wrong
   if(q.type==='mc' || q.type==='tf') return a===q.correct ? 1 : 0;
   if(q.type==='match'){ if(!a) return 0; let k=0; q.key.forEach((r,i)=>{ if(a[i]===r) k++; }); return k/q.key.length; }
   if(q.type==='short'){
@@ -141,10 +142,10 @@ function renderQuizSetup(){
 function qzAnswered(i){ const a=QZ.answers[i], q=QZ.qs[i]; if(q.type==='match') return a && a.every(x=>x!=null&&x!==''); return a!=null && a!==''; }
 function renderQuiz(){
   const done = QZ.submitted;
-  let score=0; if(done) QZ.qs.forEach((q,i)=>score+=Math.min(1,gradeQ(q,QZ.answers[i])));
+  let score=0; if(done) QZ.qs.forEach((q,i)=>score+=Math.min(1,gradeQ(q,QZ.answers[i],i)));
   const pct = done ? Math.round(score/QZ.qs.length*100) : 0;
   const cards = QZ.qs.map((q,i)=>quizCard(q,i,done)).join('');
-  const byType = {}; if(done) QZ.qs.forEach((q,i)=>{ const t=byType[q.type] ||= {n:0,s:0}; t.n++; t.s+=Math.min(1,gradeQ(q,QZ.answers[i])); });
+  const byType = {}; if(done) QZ.qs.forEach((q,i)=>{ const t=byType[q.type] ||= {n:0,s:0}; t.n++; t.s+=Math.min(1,gradeQ(q,QZ.answers[i],i)); });
   $('#app').innerHTML = `
     <div class="lhead"><button class="btn ghost small" id="back">← ${esc(C.code)}</button><div class="title">Quiz</div><div class="spacer"></div><button class="btn small ghost" id="qzNew">New quiz</button></div>
     ${done?`<div class="card qz-result"><div class="qz-score">${pct}%</div><div><h2>${pct>=90?'Excellent':pct>=70?'Solid':pct>=50?'Getting there':'Keep studying'}</h2>
@@ -156,14 +157,15 @@ function renderQuiz(){
   $('#back').onclick=()=>{ location.hash=C.id; };
   $('#qzNew').onclick=()=>{ QZ=null; renderQuizSetup(); };
   if(done){
-    const m=$('#qzMissed'); if(m) m.onclick=()=>{ const miss=QZ.qs.filter((q,i)=>gradeQ(q,QZ.answers[i])<0.99); QZ=buildQuiz(QZ.cfg, miss.map(q=>({...q, opts:q.opts?shuffle(q.opts):q.opts}))); QZ.qs.forEach(q=>{ if(q.type==='mc') q.correct=q.opts.indexOf(q.ans); }); renderQuiz(); window.scrollTo(0,0); };
+    document.querySelectorAll('.qz-wrong').forEach(b=>b.onclick=()=>{ (QZ.wrong ||= {})[+b.dataset.i]=true; const y=window.scrollY; renderQuiz(); window.scrollTo(0,y); });
+    const m=$('#qzMissed'); if(m) m.onclick=()=>{ const miss=QZ.qs.filter((q,i)=>gradeQ(q,QZ.answers[i],i)<0.99); QZ=buildQuiz(QZ.cfg, miss.map(q=>({...q, opts:q.opts?shuffle(q.opts):q.opts}))); QZ.qs.forEach(q=>{ if(q.type==='mc') q.correct=q.opts.indexOf(q.ans); }); renderQuiz(); window.scrollTo(0,0); };
     $('#qzAgain').onclick=()=>{ QZ=buildQuiz(QZ.cfg); renderQuiz(); window.scrollTo(0,0); };
     return;
   }
   bindQuiz();
 }
 function quizCard(q,i,done){
-  const a = QZ.answers[i], g = done ? gradeQ(q,a) : null;
+  const a = QZ.answers[i], g = done ? gradeQ(q,a,i) : null;
   const state = done ? (g>=0.99?'ok':g>0?'part':'bad') : '';
   const typeLabel = QZ_TYPES.find(t=>t.k===q.type).label;
   let body = '';
@@ -171,9 +173,9 @@ function quizCard(q,i,done){
   if(q.type==='tf') body = `<div class="qz-stmt">${q.stmt}</div><div class="qz-opts tf">${[true,false].map(v=>`<button class="qz-opt ${a===v?'chosen':''} ${done&&v===q.correct?'right':''} ${done&&a===v&&v!==q.correct?'wrong':''}" data-i="${i}" data-v="${v}" ${done?'disabled':''}>${v?'True':'False'}</button>`).join('')}</div>
     ${done&&!q.correct?`<div class="qz-ans">Correct answer: <b>${esc(q.ans)}</b></div>`:''}`;
   if(q.type==='short') body = `<input class="qz-in ${state}" data-i="${i}" value="${esc(a||'')}" placeholder="Type your answer" autocomplete="off" spellcheck="false" ${q.digits?'inputmode="numeric"':''} ${done?'disabled':''}>
-    ${done&&g<1?`<div class="qz-ans">${g>=0.99?'≈ Close enough · ':''}Answer: <b>${esc(q.ans)}</b></div>`:''}`;
+    ${done&&g<1?`<div class="qz-ans">${g>=0.99?'≈ Close enough · ':''}Answer: <b>${esc(q.ans)}</b>${g>=0.99?` <button class="btn small ghost qz-wrong" data-i="${i}">I was wrong</button>`:''}</div>`:''}`;
   if(q.type==='long'){ body = `<textarea class="qz-in long ${state}" data-i="${i}" rows="3" placeholder="Write it out word for word" spellcheck="false" ${done?'disabled':''}>${esc(a||'')}</textarea>`;
-    if(done && g<1){ const d = (a||'').trim() ? wordDiffHTML(q.ans, a) : null; body += `<div class="qz-ans long">${d?`<span class="dh">${g>=0.99?'≈ Almost · ':''}${d.miss} word${d.miss===1?'':'s'} wrong or missing:</span> ${d.html}`:`Answer: ${esc(q.ans)}`}</div>`; } }
+    if(done && g<1){ const d = (a||'').trim() ? wordDiffHTML(q.ans, a) : null; body += `<div class="qz-ans long">${d?`<span class="dh">${g>=0.99?'≈ Almost · ':''}${d.miss} word${d.miss===1?'':'s'} wrong or missing:</span> ${d.html}`:`Answer: ${esc(q.ans)}`}${g>=0.99?` <button class="btn small ghost qz-wrong" data-i="${i}">I was wrong</button>`:''}</div>`; } }
   if(q.type==='match'){
     const L='ABCDEFG';
     body = `<div class="qz-match"><div class="qz-left">${q.left.map((l,r)=>{ const v=a?a[r]:null, ok=done&&v===q.key[r];
