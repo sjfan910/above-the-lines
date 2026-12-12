@@ -83,7 +83,18 @@ function norm(str, strict){
   if(strict) return t;
   t = t.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase()
        .replace(/&/g,' and ').replace(/[^a-z0-9\s]/g,' ').replace(/\s+/g,' ').trim();
-  return t;
+  return spellCanon(t);
+}
+/* UK and US spellings grade the same: both sides are mapped to one form before comparing */
+function spellCanon(t){
+  return t.replace(/programme/g,'program').replace(/\btonnes\b/g,'tons').replace(/\btowards\b/g,'toward').replace(/\bageing\b/g,'aging')
+    .replace(/\bgrey\b/g,'gray').replace(/judgement/g,'judgment').replace(/\b(def|off|lic|pret)ence(s)?\b/g,'$1ense$2').replace(/\bmould/g,'mold')
+    .replace(/\bper cent\b/g,'percent')
+    .replace(/\b([a-z]{3,})is(e|ed|es|ing|er|ers|ation|ations)\b/g,'$1iz$2')
+    .replace(/\b([a-z]{3,})ys(e|ed|es|ing)\b/g,'$1yz$2')
+    .replace(/\b([a-z]{2,})our(s|ed|ing|able|al|ite|ites)?\b/g,'$1or$2')
+    .replace(/\b([a-z]{2,})(t|b)re(s)?\b/g,'$1$2er$3').replace(/\b([a-z]{2,})(t|b)red\b/g,'$1$2ered')
+    .replace(/ae/g,'e').replace(/oe/g,'e').replace(/ll/g,'l');
 }
 function lev(a,b){
   const m=a.length,n=b.length; if(!m) return n; if(!n) return m;
@@ -98,10 +109,21 @@ function gradeAny(f, given){
 function grade(type, given, answer){
   const a=norm(answer,prefs.strict), g=norm(given,prefs.strict);
   if(a===g) return 'ok';
-  if(!prefs.strict && a.replace(/\s/g,'')===g.replace(/\s/g,'')) return 'ok';
   if(!g) return 'bad';
-  const sim = 1 - lev(a,g)/Math.max(a.length,g.length);
-  return (sim>=0.85 && a.length>=6) ? 'close' : 'bad';
+  if(prefs.strict) return (a.length>=6 && 1-lev(a,g)/Math.max(a.length,g.length)>=0.85) ? 'close' : 'bad';
+  if(a.replace(/\s/g,'')===g.replace(/\s/g,'')) return 'ok';
+  // numbers must be right: no leniency if the digits differ
+  if(a.replace(/\D/g,'') !== g.replace(/\D/g,'')) return 'bad';
+  const strip = x => x.replace(/\b(the|a|an)\b/g,' ').replace(/\s+/g,' ').trim();
+  const sa = strip(a), sg = strip(g);
+  if(sa===sg || sa.replace(/\s/g,'')===sg.replace(/\s/g,'')) return 'ok';
+  if(sa.length>=4 && 1-lev(sa,sg)/Math.max(sa.length,sg.length)>=0.75) return 'close';
+  const aw = sa.split(' '), gw = sg.split(' ');
+  const near = (w,x) => w===x || (w.length>=5 && lev(w,x)<=1) || (w.length>=8 && lev(w,x)<=2);
+  const hit = aw.filter(w=>gw.some(x=>near(w,x))).length;
+  if(aw.length>=2 && hit/aw.length>=0.8 && gw.length<=aw.length+3) return 'close';        // word order, a missing minor word
+  if(aw.length>=2 && aw.length<=3 && gw.length===1 && gw[0].length>=4 && near(aw[aw.length-1], gw[0])) return 'close';   // surname only
+  return 'bad';
 }
 
 /* ================= HELPERS ================= */
@@ -154,7 +176,7 @@ function check(giveUp){
     const v = giveUp ? '' : ($('#'+f.key)?.value||'');
     given[f.key]=v; grades[f.key]=gradeAny(f,v);
   });
-  const allOk = Object.values(grades).every(g=>g==='ok');
+  const allOk = Object.values(grades).every(g=>g!=='bad');   // near-misses count
   S.grades=grades; S.given=given; S.correct=allOk; S.gaveUp=!!giveUp; S.phase='feedback';
   applyResult(allOk);
   render();
@@ -325,7 +347,7 @@ function renderQuestion(){
   if(fb){
     const lvNow = level(p.s,p.i);
     resultBox = (S.correct
-      ? `<div class="result good"><div class="ic">⚡</div><div><div class="t">${S.overridden?'Counted as correct':'Nailed it'}</div><div class="s">${lvNow>=2?'Mastered. It won’t come up again in this set.':'One more correct round to master.'}</div></div></div>`
+      ? `<div class="result good"><div class="ic">⚡</div><div><div class="t">${S.overridden?'Counted as correct':Object.values(S.grades).includes('close')?'Close enough, counted':'Nailed it'}</div><div class="s">${lvNow>=2?'Mastered. It won’t come up again in this set.':'One more correct round to master.'}</div></div></div>`
       : `<div class="result miss"><div class="ic">🔁</div><div><div class="t">${S.gaveUp?'Here’s the answer':'Not quite'}</div><div class="s">This one comes back next round. ${S.gaveUp?'':'Typo only? Use “I was right”.'}</div></div></div>`)
       + (e.reveal ? `<div class="reveal">${e.reveal}</div>` : '');
   }
@@ -339,7 +361,7 @@ function renderQuestion(){
 
   return `<div class="card" ${e.color?`style="--c:${e.color}"`:''}>
     <div class="qtop">${qHeadHTML(p,e)}
-      <div class="qhint">${boxWord}<br><span style="color:var(--dim)">${prefs.strict?'Strict: exact spelling, caps & punctuation':'Caps, punctuation & accents ignored'}</span></div></div>
+      <div class="qhint">${boxWord}<br><span style="color:var(--dim)">${prefs.strict?'Strict: exact spelling, caps & punctuation':'Lenient: caps, punctuation, small typos and UK/US spellings ignored'}</span></div></div>
     ${fb?'':promptHTML(e)}
     <div class="fields">${fields}</div>
     ${resultBox}

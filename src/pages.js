@@ -107,7 +107,7 @@ function renderSheet(){
     <div class="paper ${sh.font==='sans'?'sans':''}" ${sh.color?`style="--c:${sh.color}"`:''}>${paper}</div>
     <div class="pgnav">${prev?`<button class="btn small" id="pgPrev">← ${esc(prev.card)}</button>`:'<span></span>'}${next?`<button class="btn small" id="pgNext">${esc(next.card)} →</button>`:'<span></span>'}</div>
     <div class="shfoot">${read ? 'Underlined = key terms. Switch to <b>Key words</b> to fill them in, or <b>Full page</b> to write everything from memory.'
-      : 'Tip: <kbd>Enter</kbd> jumps to the next box. Caps, punctuation and accents are ignored. A small typo counts but is shown (≈).'}</div>`;
+      : 'Tip: <kbd>Enter</kbd> jumps to the next box. Caps, punctuation, small typos and UK/US spellings are ignored; near-misses count and are marked ≈.'}</div>`;
   $('#back').onclick=()=>{ location.hash=C.id; };
   document.querySelectorAll('#shtabs button').forEach(b=>b.onclick=()=>{ location.hash=C.id+'/page-'+b.dataset.n; });
   document.querySelectorAll('#shmode button').forEach(b=>b.onclick=()=>{ CS.sh.mode=b.dataset.m; save(); H.mode=b.dataset.m; renderSheet(); });
@@ -135,14 +135,7 @@ function clearMark(i){
   el.classList.remove('ok','bad','close');
   const nx=el.nextElementSibling; if(nx && nx.classList.contains('ans')) nx.remove();
 }
-function gradeBlank(given, ans){
-  const a=norm(ans,false), g=norm(given,false);
-  if(!g) return 'bad';
-  if(a===g || a.replace(/\s/g,'')===g.replace(/\s/g,'')) return 'ok';
-  const sim = 1 - lev(a,g)/Math.max(a.length,g.length);
-  const need = a.length>120 ? 0.97 : 0.85;
-  return (sim>=need && a.length>=6) ? 'close' : 'bad';
-}
+function gradeBlank(given, ans){ return grade('blank', given, ans); }
 /* word diff: answer with wrong/missing words highlighted */
 function wordDiffHTML(ans, given){
   const A=ans.split(/\s+/).filter(Boolean), G=given.split(/\s+/).filter(Boolean);

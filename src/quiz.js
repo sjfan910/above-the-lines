@@ -17,7 +17,7 @@ function kind(a){
   if(/^SDG \d+$/.test(s)) return 'sdg';
   if(/%/.test(s) && /\d/.test(s)) return 'pct';
   if(/\$/.test(s)) return 'money';
-  if(/\d/.test(s) && /\b(million|billion|hectares|tons|kg|minutes|years)\b/i.test(s)) return 'count';
+  if(/\d/.test(s) && /\b(million|billion|hectares|tons|tonnes|kg|minutes|years)\b/i.test(s)) return 'count';
   if(/\b\d+[ -]in[ -]\d+\b|^\d+\/\d+$|\b(half|quarter|third)\b/i.test(s)) return 'ratio';
   if(/^(19|20)\d\d(\s*[–-]\s*(19|20)?\d\d)?$/.test(s) || /^(19|20)\d\d (to|and) (19|20)\d\d$/.test(s)) return 'year';
   if(/\d/.test(s)) return 'num';
@@ -100,7 +100,7 @@ function gradeQ(q, a){
     if(q.digits) return (a||'').replace(/\D/g,'')===String(q.ans).replace(/\D/g,'') ? 1 : 0;
     const g = gradeAny({type:'short', accept:q.alts||[q.ans]}, a||''); return g==='ok' ? 1 : g==='close' ? 0.99 : 0;
   }
-  if(q.type==='long'){ const x=norm(q.ans,false), y=norm(a||'',false); if(!y) return 0; const sim = 1-lev(x,y)/Math.max(x.length,y.length); return sim>=0.97?1:sim>=0.9?0.99:0; }
+  if(q.type==='long'){ const g = grade('long', a||'', q.ans); return g==='ok' ? 1 : g==='close' ? 0.99 : 0; }
   return 0;
 }
 
