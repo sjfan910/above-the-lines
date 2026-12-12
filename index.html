@@ -1470,6 +1470,10 @@ function lev(a,b){
   for(let i=1;i<=m;i++){ cur[0]=i; for(let j=1;j<=n;j++){ cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1)); } [prev,cur]=[cur,prev]; }
   return prev[n];
 }
+function fieldScore(f, given){
+  const g = norm(given,false); if(!g) return 0;
+  return Math.max(...(f.accept||[f.answer]).map(a=>{ const x=norm(a,false); if(grade(f.type,given,a)!=='bad') return 1; return Math.max(0, 1-lev(x,g)/Math.max(x.length,g.length)); }));
+}
 function gradeAny(f, given){
   const r = (f.accept||[f.answer]).map(a=>grade(f.type, given, a));
   return r.includes('ok') ? 'ok' : r.includes('close') ? 'close' : 'bad';
@@ -1537,7 +1541,7 @@ function nextRound(){
 function traced(s,i){ return seen(s,i) || !!(prog[pid(s,i)]||{}).tr; }
 function markTraced(s,i){ if(!traced(s,i)){ prog[pid(s,i)] = Object.assign({lv:0}, prog[pid(s,i)]||{}, {tr:1}); save(); } }
 function traceDisplay(f){ return f.answer; }
-function renderTrace(){
+function renderTrace(again){
   const {p,e} = cur(), fds = fieldsFor(e);
   const fields = fds.map((f,k)=>`<div class="field ${f.wide?'wide':''}">
       <label for="${f.key}"><span class="k">${k+1}</span>${f.label}</label>
@@ -1545,13 +1549,14 @@ function renderTrace(){
       <textarea id="${f.key}" class="tr-in" rows="1" data-k="${k}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Trace: ${esc(traceDisplay(f))}"></textarea></div>
     </div>`).join('');
   return `<div class="card trace-card">
-    <div class="qtop">${qHeadHTML(p,e,'Trace')}
-      <div class="qhint"><b style="color:var(--orange-2)">First look: trace it</b><br>Type over the grey text<br><span style="color:var(--dim)">Each box turns blue when it matches</span></div></div>
+    <div class="qtop">${qHeadHTML(p,e,again?'Trace again':'Trace')}
+      <div class="qhint"><b style="color:var(--orange-2)">${again?'That was way off: trace it once':'First look: trace it'}</b><br>Type over the grey text<br><span style="color:var(--dim)">Each box turns blue when it matches</span></div></div>
+    ${promptHTML(e)}
     <div class="fields">${fields}</div>
     <div class="actions">
       <button class="btn primary" id="trNext" disabled>Next →</button>
       <button class="btn ghost" id="trSkip">Skip this card</button>
-      <button class="btn ghost small" id="trSkipAll">Skip tracing for this round</button>
+      ${again?'':'<button class="btn ghost small" id="trSkipAll">Skip tracing for this round</button>'}
       <span class="kbd"><kbd>Enter</kbd> next box · <kbd>Enter</kbd> when done</span>
     </div></div>`;
 }
@@ -1584,9 +1589,10 @@ function bindTrace(){
   if(tas[0]) tas[0].focus();
   $('#trNext').onclick=traceNext;
   $('#trSkip').onclick=traceNext;
-  $('#trSkipAll').onclick=()=>{ S.queue.forEach(q=>markTraced(q.s,q.i)); S.trace=false; nextRound(); };
+  const sa=$('#trSkipAll'); if(sa) sa.onclick=()=>{ S.queue.forEach(q=>markTraced(q.s,q.i)); S.trace=false; nextRound(); };
 }
 function traceNext(){
+  if(S.phase==='retrace'){ S.dread=false; S.phase='feedback'; cont(); return; }   // back to the round, result stays “missed”
   const {p} = cur(); markTraced(p.s,p.i); S.results[S.pos]=true;
   S.pos++;
   if(S.pos>=S.queue.length){ S.phase='summary'; render(); return; }
@@ -1604,6 +1610,8 @@ function check(giveUp){
     given[f.key]=v; grades[f.key]=gradeAny(f,v);
   });
   const allOk = Object.values(grades).every(g=>g!=='bad');   // near-misses count
+  const fds = fieldsFor(e), avg = fds.reduce((t,f)=>t+fieldScore(f, given[f.key]),0)/Math.max(1,fds.length);
+  S.dread = !allOk && (!!giveUp || avg < 0.5);              // way off → trace it before moving on
   S.grades=grades; S.given=given; S.correct=allOk; S.gaveUp=!!giveUp; S.phase='feedback';
   applyResult(allOk);
   render();
@@ -1618,11 +1626,12 @@ function override(){
   if(S.phase!=='feedback' || S.correct) return;
   const {p} = cur();
   setLevel(p.s,p.i, Math.min(2,(S.lvBefore||0)+1));
-  S.results[S.pos]=true; S.correct=true; S.overridden=true;
+  S.results[S.pos]=true; S.correct=true; S.overridden=true; S.dread=false;
   render();
 }
 function cont(){
   if(S.phase!=='feedback') return;
+  if(S.dread){ S.phase='retrace'; render(); return; }
   S.pos++;
   if(S.pos>=S.queue.length){ S.phase='summary'; render(); return; }
   S.phase='answer'; S.grades=null; S.overridden=false; render();
@@ -1712,7 +1721,7 @@ function headerHTML(){
   return `<div class="lhead">
     <button class="btn ghost small" id="back">← ${esc(C.code)}</button>
     <div class="title">${esc(title)}</div>
-    ${S.view==='learn'&&(S.phase==='answer'||S.phase==='feedback') ? `<div class="round">${S.trace?'Tracing':'Round '+S.round}</div>`:''}
+    ${S.view==='learn'&&(S.phase==='answer'||S.phase==='feedback'||S.phase==='retrace') ? `<div class="round">${S.trace?'Tracing':'Round '+S.round}</div>`:''}
     <div class="spacer"></div>
     <div class="tabs">
       <button data-v="learn" class="${S.view==='learn'?'on':''}">Learn</button>
@@ -1775,12 +1784,14 @@ function renderQuestion(){
     const lvNow = level(p.s,p.i);
     resultBox = (S.correct
       ? `<div class="result good"><div class="ic">⚡</div><div><div class="t">${S.overridden?'Counted as correct':Object.values(S.grades).includes('close')?'Close enough, counted':'Nailed it'}</div><div class="s">${lvNow>=2?'Mastered. It won’t come up again in this set.':'One more correct round to master.'}</div></div></div>`
+      : S.dread
+      ? `<div class="result miss"><div class="ic">✍️</div><div><div class="t">${S.gaveUp?'Here’s the answer':'Way off'}</div><div class="s">You’ll trace the answer once before moving on, and it comes back next round.</div></div></div>`
       : `<div class="result miss"><div class="ic">🔁</div><div><div class="t">${S.gaveUp?'Here’s the answer':'Not quite'}</div><div class="s">This one comes back next round. ${S.gaveUp?'':'Typo only? Use “I was right”.'}</div></div></div>`)
       + (e.reveal ? `<div class="reveal">${e.reveal}</div>` : '');
   }
   const actions = fb
     ? `${!S.correct && !S.gaveUp ? '<button class="btn small" id="ovr">I was right</button>':''}
-       <button class="btn primary" id="cont">Continue →</button>
+       <button class="btn primary" id="cont">${S.dread?'Trace it →':'Continue →'}</button>
        <span class="kbd"><kbd>Enter</kbd> to continue</span>`
     : `<button class="btn primary" id="chk">Check answer</button>
        <button class="btn ghost" id="dk">Don’t know</button>
@@ -1798,7 +1809,9 @@ function renderQuestion(){
 
 function renderLearn(){
   let body='';
-  if(S.trace && S.phase==='answer'){
+  if(S.phase==='retrace'){
+    body = progressHTML() + renderTrace(true);
+  } else if(S.trace && S.phase==='answer'){
     body = progressHTML() + renderTrace();
   } else if(S.phase==='answer'||S.phase==='feedback'){
     body = progressHTML() + renderQuestion();
@@ -2368,7 +2381,7 @@ function render(){
       S.pool.forEach(p=>delete prog[pid(p.s,p.i)]); save(); startSession(S.mode,S.setIdx,S.group); S.view='learn'; render(); });
     return;
   }
-  if(S.trace && S.phase==='answer'){ bindTrace(); return; }
+  if(S.phase==='retrace' || (S.trace && S.phase==='answer')){ bindTrace(); return; }
   if(S.phase==='answer'){
     const inputs=[...document.querySelectorAll('.field input:not(:disabled), .field textarea:not(:disabled)')];
     inputs.forEach((inp,k)=>{
